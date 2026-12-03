@@ -1,1 +1,1477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechArt & Sports — Order & Quote System</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  * { -webkit-tap-highlight-color: transparent; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+  @media print {
+    .no-print { display: none !important; }
+    body { background: white !important; }
+    .print-page { box-shadow: none !important; margin: 0 !important; }
+    @page { size: A4; margin: 15mm; }
+  }
+  input, select, textarea { font-size: 16px; } /* prevent iOS zoom */
+  .fade-in { animation: fadeIn .2s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px);} to { opacity: 1; transform: none;} }
+</style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+<div id="app"></div>
+<div id="modalRoot"></div>
 
+<script>
+/* ============================================================
+   UTILITIES
+============================================================ */
+const DB_KEY = 'techart_db_v1';
+const SESSION_KEY = 'techart_session';
+
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function uid() { return Math.random().toString(36).slice(2, 10); }
+function cur(n) {
+  const symbols = { GHS: 'GHS', NGN: '₦', USD: '$' };
+  const c = db?.settings?.currency || 'GHS';
+  const v = Number(n || 0);
+  return `${symbols[c] || c} ${v.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 })}`;
+}
+function normalizePhone(p) {
+  if (!p) return '';
+  p = String(p).replace(/[^\d]/g, '');
+  const cc = db?.settings?.countryCode || '233';
+  if (p.startsWith('0')) p = cc + p.slice(1);
+  else if (p.length <= 10) p = cc + p;
+  return p;
+}
+function readFileAsDataURL(file) {
+  return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(file); });
+}
+function downloadFile(name, content, mime) {
+  const blob = new Blob([content], { type: mime });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+function toast(msg, type = 'ok') {
+  const t = document.createElement('div');
+  t.className = `fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] px-4 py-2 rounded-lg text-white text-sm shadow-lg fade-in ${type === 'err' ? 'bg-red-600' : 'bg-gray-900'}`;
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 2500);
+}
+
+/* ============================================================
+   DATABASE (localStorage)
+============================================================ */
+let db = null;
+let session = null;
+
+function seedDB() {
+  const Q = (type, text, opts = {}) => ({ id: 'q' + uid(), type, text, required: false, ...opts });
+  const shirtForm = {
+    id: 'f' + uid(),
+    slug: 'shirt-order',
+    title: 'Shirt Order Form',
+    description: 'Custom shirts for tech, art, sport & corporate. Instant quote in 60 seconds.',
+    welcome: 'Fill this short form to get an instant quote on WhatsApp.',
+    thankYou: 'Thank you! Your quote is ready. Check WhatsApp for your PDF quote.',
+    active: true,
+    isOrderForm: true,
+    questions: [
+      Q('short', 'Full Name', { required: true }),
+      Q('phone', 'Phone / WhatsApp Number', { required: true }),
+      Q('dropdown', 'Shirt Type', { required: true, options: [
+        { label: 'T-Shirt', price: 100 }, { label: 'Polo', price: 150 },
+        { label: 'Long Sleeve', price: 180 }, { label: 'Senator', price: 250 },
+        { label: 'Corporate Shirt', price: 200 }
+      ]}),
+      Q('dropdown', 'Size', { required: true, options: ['S','M','L','XL','XXL','Custom Measurement'].map(l => ({ label: l, price: 0 })) }),
+      Q('short', 'Colour', { required: true }),
+      Q('dropdown', 'Fabric', { required: true, options: ['Cotton','Linen','Ankara','Silk','Other'].map(l => ({ label: l, price: 0 })) }),
+      Q('number', 'Quantity', { required: true, isQuantity: true, min: 1 }),
+      Q('file', 'Design / Logo Upload', { help: 'Optional — attach a design or logo' }),
+      Q('long', 'Notes / Measurements', { help: 'Any special instructions' }),
+      Q('dropdown', 'Delivery Option', { required: true, isDelivery: true, options: [
+        { label: 'Pickup - Free', price: 0 },
+        { label: 'Accra Delivery', price: 30 },
+        { label: 'Outside Accra', price: 60 }
+      ]}),
+      Q('short', 'Delivery Location', { showIf: { q: null, values: [] } }),
+      Q('date', 'Date Needed', { required: true })
+    ]
+  };
+  // wire showIf to the delivery question
+  shirtForm.questions[10].showIf = { q: shirtForm.questions[9].id, values: ['Accra Delivery', 'Outside Accra'] };
+
+  return {
+    settings: {
+      businessName: 'TechArt & Sports',
+      logo: '',
+      phone: '0509835215',
+      address: 'Accra, Ghana',
+      adminWhatsApp: '233509835215',
+      countryCode: '233',
+      currency: 'GHS',
+      paymentMethods: ['Cash', 'MoMo', 'Bank Transfer'],
+      admin: { email: 'admin@techart.com', password: 'admin123' }
+    },
+    forms: [shirtForm],
+    orders: [],
+    counter: 0
+  };
+}
+
+function loadDB() {
+  const raw = localStorage.getItem(DB_KEY);
+  if (raw) { try { db = JSON.parse(raw); } catch (e) { db = null; } }
+  if (!db) { db = seedDB(); saveDB(); }
+  if (!db.orders) db.orders = [];
+  if (!db.forms) db.forms = [];
+  if (typeof db.counter !== 'number') db.counter = 0;
+}
+function saveDB() {
+  try { localStorage.setItem(DB_KEY, JSON.stringify(db)); }
+  catch (e) { alert('Browser storage is full. Please delete some old orders (or files) and try again.'); }
+}
+
+/* ============================================================
+   PRICING ENGINE
+============================================================ */
+function calcFromAnswers(form, answers) {
+  let unit = 0, qty = 1, delivery = 0;
+  form.questions.forEach(q => {
+    const val = answers[q.id];
+    if (q.isQuantity) { qty = Math.max(1, parseInt(val) || 1); return; }
+    if (q.isDelivery) {
+      const opt = q.options?.find(o => o.label === val);
+      if (opt) delivery = opt.price || 0;
+      return;
+    }
+    if ((q.type === 'dropdown' || q.type === 'radio') && q.options && val) {
+      const opt = q.options.find(o => o.label === val);
+      if (opt && opt.price) unit += opt.price;
+    }
+  });
+  return { unit, qty, delivery, total: unit * qty + delivery };
+}
+
+function calcFromDOM(form) {
+  const answers = {};
+  form.questions.forEach(q => {
+    if (q.type === 'checkbox') {
+      answers[q.id] = [...document.querySelectorAll(`input[name="${q.id}"]:checked`)].map(e => e.value);
+    } else if (q.type === 'radio' || q.type === 'yesno') {
+      const c = document.querySelector(`input[name="${q.id}"]:checked`);
+      answers[q.id] = c ? c.value : '';
+    } else if (q.type === 'file') {
+      const f = document.querySelector(`input[name="${q.id}"]`);
+      answers[q.id] = f?.files?.[0]?.name || '';
+    } else {
+      const el = document.querySelector(`[name="${q.id}"]`);
+      answers[q.id] = el ? el.value : '';
+    }
+  });
+  return { answers, calc: calcFromAnswers(form, answers) };
+}
+
+/* ============================================================
+   WHATSAPP
+============================================================ */
+function orderSummaryText(order) {
+  const form = db.forms.find(f => f.id === order.formId);
+  if (!form) return Object.entries(order.answers || {}).map(([k, v]) => `• ${k}: ${v}`).join('\n');
+  return form.questions
+    .filter(q => q.type !== 'file' && order.answers[q.id] && String(order.answers[q.id]).trim())
+    .map(q => {
+      const v = Array.isArray(order.answers[q.id]) ? order.answers[q.id].join(', ') : order.answers[q.id];
+      return `• ${q.text}: ${v}`;
+    }).join('\n');
+}
+
+function adminWhatsAppURL(order) {
+  const lines = [
+    `🆕 *NEW ORDER — ${order.quoteNumber}*`,
+    ``,
+    `👤 Name: ${order.customerName}`,
+    `📞 Phone: ${order.customerPhone}`,
+    `📋 Form: ${order.formTitle}`,
+    ``,
+    `*ORDER DETAILS*`,
+    orderSummaryText(order),
+    ``,
+    `💰 *TOTAL: ${cur(order.total)}*`,
+    `💳 Payment: ${order.paymentStatus}`,
+    ``,
+    `🔗 View in dashboard:`,
+    `${location.origin}${location.pathname}#/admin/orders`
+  ];
+  return `https://wa.me/${normalizePhone(db.settings.adminWhatsApp)}?text=${encodeURIComponent(lines.join('\n'))}`;
+}
+
+function customerWhatsAppURL(order) {
+  const lines = [
+    `Hi ${order.customerName},`,
+    ``,
+    `Thank you for your order with *${db.settings.businessName}*! 🙌`,
+    ``,
+    `Your Quote: *${order.quoteNumber}*`,
+    `Total: *${cur(order.total)}*`,
+    ``,
+    `*ORDER SUMMARY*`,
+    orderSummaryText(order),
+    ``,
+    `📄 View & print your PDF quote:`,
+    `${location.origin}${location.pathname}#/quote/${order.quoteNumber}`,
+    ``,
+    `Reply *YES* to confirm this order.`,
+    `Quote valid for 7 days.`,
+    ``,
+    `— ${db.settings.businessName}`,
+    db.settings.phone ? `📞 ${db.settings.phone}` : ''
+  ];
+  return `https://wa.me/${normalizePhone(order.customerPhone)}?text=${encodeURIComponent(lines.join('\n'))}`;
+}
+
+/* ============================================================
+   ROUTER
+============================================================ */
+function render() {
+  const app = document.getElementById('app');
+  const hash = location.hash.slice(1) || '/';
+  const parts = hash.split('/').filter(Boolean);
+
+  if (parts[0] === 'order' && parts[1]) return renderCustomerForm(app, parts[1]);
+  if (parts[0] === 'thank-you' && parts[1]) return renderThankYou(app, parts[1]);
+  if (parts[0] === 'quote' && parts[1]) return renderQuote(app, parts[1]);
+  if (parts[0] === 'admin') {
+    if (!session) return renderLogin(app);
+    if (parts[1] === 'orders') return renderOrders(app);
+    if (parts[1] === 'forms') return renderForms(app);
+    if (parts[1] === 'form' && parts[2]) return renderFormBuilder(app, parts[2]);
+    if (parts[1] === 'customers') return renderCustomers(app);
+    if (parts[1] === 'settings') return renderSettings(app);
+    return renderDashboard(app);
+  }
+  renderLanding(app);
+}
+
+/* ============================================================
+   LANDING PAGE
+============================================================ */
+function renderLanding(app) {
+  app.innerHTML = `
+    <div class="min-h-screen bg-gradient-to-br from-black via-gray-900 to-black text-white flex items-center justify-center p-6">
+      <div class="max-w-md w-full text-center fade-in">
+        <div class="h-16 w-16 rounded-2xl bg-[#25D366] flex items-center justify-center font-bold text-3xl mx-auto mb-4">T</div>
+        <h1 class="text-3xl font-bold mb-1">${esc(db.settings.businessName)}</h1>
+        <p class="text-gray-400 mb-8 text-sm">Tech Art & Sports (Tennis) — Order & Quote System</p>
+        <div class="space-y-3">
+          ${db.forms.filter(f => f.active).map(f => `
+            <a href="#/order/${esc(f.slug)}" class="block bg-white text-black py-3.5 rounded-xl font-semibold hover:bg-green-50 transition">${esc(f.title)} →</a>
+          `).join('') || '<p class="text-gray-500">No active forms</p>'}
+          <a href="#/admin" class="block border border-gray-700 py-3 rounded-xl text-gray-300 hover:bg-gray-800 transition text-sm">🔒 Admin Login</a>
+        </div>
+        <p class="text-xs text-gray-600 mt-10">Powered by TechArt Order System</p>
+      </div>
+    </div>`;
+}
+
+/* ============================================================
+   CUSTOMER FORM
+============================================================ */
+function renderQuestion(q) {
+  const id = 'ans_' + q.id;
+  const req = q.required ? 'required' : '';
+  const star = q.required ? '<span class="text-red-500 ml-0.5">*</span>' : '';
+  let input = '';
+  const base = 'w-full border border-gray-300 rounded-lg px-3 py-2.5 focus:ring-2 focus:ring-[#25D366] focus:border-transparent outline-none bg-white';
+  switch (q.type) {
+    case 'short': input = `<input type="text" id="${id}" name="${q.id}" ${req} class="${base}">`; break;
+    case 'long': input = `<textarea id="${id}" name="${q.id}" rows="3" ${req} class="${base}"></textarea>`; break;
+    case 'number': input = `<input type="number" id="${id}" name="${q.id}" min="${q.min || 1}" ${req} class="${base}">`; break;
+    case 'phone': input = `<input type="tel" id="${id}" name="${q.id}" placeholder="0509835215" ${req} class="${base}">`; break;
+    case 'email': input = `<input type="email" id="${id}" name="${q.id}" ${req} class="${base}">`; break;
+    case 'date': input = `<input type="date" id="${id}" name="${q.id}" ${req} class="${base}">`; break;
+    case 'time': input = `<input type="time" id="${id}" name="${q.id}" ${req} class="${base}">`; break;
+    case 'dropdown':
+      input = `<select id="${id}" name="${q.id}" ${req} class="${base}">
+        <option value="">— Select —</option>
+        ${(q.options || []).map(o => `<option value="${esc(o.label)}">${esc(o.label)}${o.price ? '  (+' + cur(o.price) + ')' : ''}</option>`).join('')}
+      </select>`; break;
+    case 'radio':
+      input = `<div class="space-y-2">${(q.options || []).map(o => `
+        <label class="flex items-center gap-3 p-2.5 border rounded-lg cursor-pointer hover:bg-gray-50">
+          <input type="radio" name="${q.id}" value="${esc(o.label)}" ${req} class="w-4 h-4 accent-[#25D366]">
+          <span class="flex-1">${esc(o.label)}</span>
+          ${o.price ? `<span class="text-sm font-semibold">${cur(o.price)}</span>` : ''}
+        </label>`).join('')}</div>`; break;
+    case 'checkbox':
+      input = `<div class="space-y-2">${(q.options || []).map(o => `
+        <label class="flex items-center gap-3 p-2.5 border rounded-lg cursor-pointer hover:bg-gray-50">
+          <input type="checkbox" name="${q.id}" value="${esc(o.label)}" class="w-4 h-4 accent-[#25D366]">
+          <span>${esc(o.label)}</span>
+        </label>`).join('')}</div>`; break;
+    case 'yesno':
+      input = `<div class="flex gap-3">
+        <label class="flex-1 flex items-center gap-2 p-2.5 border rounded-lg cursor-pointer"><input type="radio" name="${q.id}" value="Yes" ${req} class="accent-[#25D366]"> Yes</label>
+        <label class="flex-1 flex items-center gap-2 p-2.5 border rounded-lg cursor-pointer"><input type="radio" name="${q.id}" value="No" ${req} class="accent-[#25D366]"> No</label>
+      </div>`; break;
+    case 'file':
+      input = `<input type="file" id="${id}" name="${q.id}" accept="image/*,application/pdf" class="${base} text-sm file:mr-3 file:py-1 file:px-3 file:rounded file:border-0 file:bg-gray-100 file:text-gray-700">`; break;
+    case 'location':
+      input = `<input type="text" id="${id}" name="${q.id}" placeholder="e.g. East Legon, Accra" ${req} class="${base}">`; break;
+  }
+  return `<div class="bg-white rounded-xl shadow-sm p-4 fade-in" data-qid="${q.id}">
+    <label class="block font-medium text-gray-900 mb-2">${esc(q.text)}${star}</label>
+    ${q.help ? `<div class="text-xs text-gray-500 mb-2">${esc(q.help)}</div>` : ''}
+    ${input}
+  </div>`;
+}
+
+function renderCustomerForm(app, slug) {
+  const form = db.forms.find(f => f.slug === slug && f.active);
+  if (!form) {
+    app.innerHTML = `<div class="min-h-screen flex items-center justify-center p-6 text-center">
+      <div><div class="text-5xl mb-3">🔍</div><h1 class="text-xl font-bold">Form not found</h1>
+      <p class="text-gray-500 mt-2">This form may be inactive or the link is wrong.</p>
+      <a href="#/" class="inline-block mt-4 text-[#25D366] font-semibold">← Back home</a></div></div>`;
+    return;
+  }
+  const s = db.settings;
+  app.innerHTML = `
+    <div class="min-h-screen bg-gray-50 pb-28">
+      <header class="bg-black text-white sticky top-0 z-20 shadow">
+        <div class="max-w-2xl mx-auto flex items-center gap-3 px-4 py-3">
+          ${s.logo
+            ? `<img src="${esc(s.logo)}" class="h-9 w-9 rounded-lg object-cover bg-white">`
+            : `<div class="h-9 w-9 rounded-lg bg-[#25D366] flex items-center justify-center font-bold">T</div>`}
+          <div class="min-w-0">
+            <div class="font-bold leading-tight truncate">${esc(s.businessName)}</div>
+            <div class="text-xs text-gray-400 truncate">${esc(form.title)}</div>
+          </div>
+        </div>
+      </header>
+
+      <main class="max-w-2xl mx-auto px-4 pt-4">
+        <div class="bg-white rounded-xl shadow-sm p-5 mb-4">
+          <h1 class="text-xl font-bold text-gray-900">${esc(form.title)}</h1>
+          <p class="text-sm text-gray-600 mt-1">${esc(form.description || '')}</p>
+          ${form.welcome ? `<p class="text-sm text-[#25D366] mt-2 font-medium">${esc(form.welcome)}</p>` : ''}
+        </div>
+
+        <form id="orderForm" class="space-y-3" novalidate>
+          ${form.questions.map(renderQuestion).join('')}
+        </form>
+      </main>
+
+      <!-- Sticky total + submit -->
+      <div class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 shadow-2xl z-30 no-print">
+        <div class="max-w-2xl mx-auto px-4 py-3">
+          <div class="flex items-center justify-between mb-2">
+            <div>
+              <div class="text-xs text-gray-500">Estimated Total</div>
+              <div id="totalDisplay" class="text-2xl font-bold text-gray-900">${cur(0)}</div>
+            </div>
+            <div id="totalBreakdown" class="text-xs text-gray-500 text-right"></div>
+          </div>
+          <button type="button" id="submitBtn"
+            class="w-full bg-[#25D366] hover:bg-[#1eb955] text-white font-semibold py-3 rounded-xl transition disabled:opacity-50">
+            Submit Order & Get Quote
+          </button>
+        </div>
+      </div>
+    </div>`;
+
+  setupCustomerForm(form);
+}
+
+function setupCustomerForm(form) {
+  const formEl = document.getElementById('orderForm');
+  const totalEl = document.getElementById('totalDisplay');
+  const breakdownEl = document.getElementById('totalBreakdown');
+  const submitBtn = document.getElementById('submitBtn');
+
+  const recalc = () => {
+    const { calc } = calcFromDOM(form);
+    totalEl.textContent = cur(calc.total);
+    if (calc.unit > 0) {
+      breakdownEl.innerHTML = `${cur(calc.unit)} × ${calc.qty}${calc.delivery ? ' + ' + cur(calc.delivery) + ' delivery' : ''}`;
+    } else {
+      breakdownEl.textContent = calc.delivery ? `Delivery: ${cur(calc.delivery)}` : 'Select options to see price';
+    }
+    // showIf logic
+    form.questions.forEach(q => {
+      if (!q.showIf || !q.showIf.q) return;
+      const container = document.querySelector(`[data-qid="${q.id}"]`);
+      if (!container) return;
+      const target = form.questions.find(x => x.id === q.showIf.q);
+      let val = '';
+      if (target && (target.type === 'radio' || target.type === 'yesno')) {
+        val = document.querySelector(`input[name="${q.showIf.q}"]:checked`)?.value || '';
+      } else {
+        val = document.querySelector(`[name="${q.showIf.q}"]`)?.value || '';
+      }
+      const show = q.showIf.values.includes(val);
+      container.style.display = show ? '' : 'none';
+    });
+  };
+
+  formEl.addEventListener('input', recalc);
+  formEl.addEventListener('change', recalc);
+  recalc();
+
+  submitBtn.onclick = async () => {
+    // Validate
+    for (const q of form.questions) {
+      // Skip hidden showIf questions
+      if (q.showIf && q.showIf.q) {
+        const target = form.questions.find(x => x.id === q.showIf.q);
+        let val = '';
+        if (target && (target.type === 'radio' || target.type === 'yesno')) {
+          val = document.querySelector(`input[name="${q.showIf.q}"]:checked`)?.value || '';
+        } else {
+          val = document.querySelector(`[name="${q.showIf.q}"]`)?.value || '';
+        }
+        if (!q.showIf.values.includes(val)) continue;
+      }
+      if (!q.required) continue;
+      let filled = false;
+      if (q.type === 'checkbox') filled = document.querySelectorAll(`input[name="${q.id}"]:checked`).length > 0;
+      else if (q.type === 'radio' || q.type === 'yesno') filled = !!document.querySelector(`input[name="${q.id}"]:checked`);
+      else if (q.type === 'file') filled = true;
+      else filled = !!document.querySelector(`[name="${q.id}"]`)?.value?.trim();
+      if (!filled) {
+        toast('Please fill: ' + q.text, 'err');
+        document.querySelector(`[data-qid="${q.id}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Creating your quote…';
+
+    // Collect answers + files
+    const { answers, calc } = calcFromDOM(form);
+    const files = {};
+    for (const q of form.questions) {
+      if (q.type === 'file') {
+        const f = document.querySelector(`input[name="${q.id}"]`)?.files?.[0];
+        if (f) {
+          if (f.size < 500 * 1024) files[q.id] = await readFileAsDataURL(f);
+          else files[q.id] = 'File too large to embed: ' + f.name;
+        }
+      }
+    }
+
+    // Create order
+    db.counter = (db.counter || 0) + 1;
+    const quoteNumber = 'QT-' + String(db.counter).padStart(3, '0');
+    const nameQ = form.questions.find(q => /name/i.test(q.text) && q.type !== 'file');
+    const phoneQ = form.questions.find(q => q.type === 'phone');
+
+    const order = {
+      id: 'o' + Date.now() + uid(),
+      quoteNumber,
+      formId: form.id,
+      formTitle: form.title,
+      answers,
+      files,
+      customerName: (nameQ && answers[nameQ.id]) || 'Customer',
+      customerPhone: (phoneQ && answers[phoneQ.id]) || '',
+      total: calc.total,
+      unit: calc.unit,
+      qty: calc.qty,
+      delivery: calc.delivery,
+      status: 'New',
+      paymentStatus: 'Unpaid',
+      createdAt: new Date().toISOString()
+    };
+    db.orders.unshift(order);
+    saveDB();
+
+    // Open admin WhatsApp notification (best-effort, from user gesture)
+    try {
+      const w = window.open(adminWhatsAppURL(order), '_blank');
+      if (w) w.opener = null;
+    } catch (e) { /* popup blocked – fine */ }
+
+    location.hash = '#/thank-you/' + order.quoteNumber;
+  };
+}
+
+/* ============================================================
+   THANK YOU PAGE
+============================================================ */
+function renderThankYou(app, quoteNumber) {
+  const order = db.orders.find(o => o.quoteNumber === quoteNumber);
+  if (!order) {
+    app.innerHTML = `<div class="min-h-screen flex items-center justify-center p-6"><div class="text-center"><div class="text-5xl mb-3">⚠️</div><h1 class="text-xl font-bold">Order not found</h1><a href="#/" class="text-[#25D366] mt-3 inline-block">← Home</a></div></div>`;
+    return;
+  }
+  const form = db.forms.find(f => f.id === order.formId);
+  app.innerHTML = `
+    <div class="min-h-screen bg-gray-50 py-8 px-4">
+      <div class="max-w-lg mx-auto">
+        <div class="text-center mb-6 fade-in">
+          <div class="h-16 w-16 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-3">
+            <svg class="w-9 h-9 text-[#25D366]" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          </div>
+          <h1 class="text-2xl font-bold text-gray-900">Order Received!</h1>
+          <p class="text-gray-600 mt-1">Your quote is ready.</p>
+          <div class="inline-block mt-3 bg-black text-white px-4 py-1.5 rounded-full text-sm font-bold tracking-wide">${esc(order.quoteNumber)}</div>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-sm p-5 mb-4 fade-in">
+          <div class="flex justify-between items-center pb-3 border-b">
+            <span class="text-gray-500 text-sm">Customer</span>
+            <span class="font-medium">${esc(order.customerName)}</span>
+          </div>
+          <div class="flex justify-between items-center py-3 border-b">
+            <span class="text-gray-500 text-sm">Phone</span>
+            <span class="font-medium">${esc(order.customerPhone)}</span>
+          </div>
+          <div class="flex justify-between items-center py-3 border-b">
+            <span class="text-gray-500 text-sm">Date</span>
+            <span class="font-medium">${new Date(order.createdAt).toLocaleDateString()}</span>
+          </div>
+          <div class="pt-3">
+            <div class="text-xs text-gray-500 mb-2">Order Details</div>
+            ${form ? form.questions.filter(q => q.type !== 'file' && order.answers[q.id] && String(order.answers[q.id]).trim()).map(q => `
+              <div class="flex justify-between text-sm py-1">
+                <span class="text-gray-600">${esc(q.text)}</span>
+                <span class="font-medium text-right ml-4">${esc(Array.isArray(order.answers[q.id]) ? order.answers[q.id].join(', ') : order.answers[q.id])}</span>
+              </div>
+            `).join('') : ''}
+          </div>
+          <div class="flex justify-between items-center pt-4 mt-3 border-t-2 border-black">
+            <span class="font-bold text-lg">TOTAL</span>
+            <span class="font-bold text-2xl">${cur(order.total)}</span>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <a href="#/quote/${order.quoteNumber}" class="block text-center bg-black text-white py-3.5 rounded-xl font-semibold hover:bg-gray-800 transition">
+            🖨️ Print / Download Quote (PDF)
+          </a>
+          <a href="${customerWhatsAppURL(order)}" target="_blank" rel="noopener" class="block text-center bg-[#25D366] hover:bg-[#1eb955] text-white py-3.5 rounded-xl font-semibold transition">
+            💬 Send Quote to My WhatsApp
+          </a>
+          <a href="#/order/${form ? form.slug : 'shirt-order'}" class="block text-center border border-gray-300 py-3 rounded-xl text-gray-700 hover:bg-gray-50 transition">
+            🔁 Order Again
+          </a>
+        </div>
+
+        <p class="text-center text-xs text-gray-400 mt-6">Quote valid for 7 days · Payment: Unpaid</p>
+      </div>
+    </div>`;
+}
+
+/* ============================================================
+   PRINTABLE QUOTE (A4)
+============================================================ */
+function renderQuote(app, quoteNumber) {
+  const order = db.orders.find(o => o.quoteNumber === quoteNumber);
+  if (!order) { app.innerHTML = '<div class="p-8 text-center">Quote not found.</div>'; return; }
+  const form = db.forms.find(f => f.id === order.formId);
+  const s = db.settings;
+  const rows = form
+    ? form.questions
+        .filter(q => q.type !== 'file' && order.answers[q.id] && String(order.answers[q.id]).trim())
+        .map(q => {
+          const v = Array.isArray(order.answers[q.id]) ? order.answers[q.id].join(', ') : order.answers[q.id];
+          return `<tr>
+            <td style="padding:10px 12px;border-bottom:1px solid #eee;color:#555;font-size:12px;">${esc(q.text)}</td>
+            <td style="padding:10px 12px;border-bottom:1px solid #eee;font-weight:500;text-align:right;">${esc(v)}</td>
+          </tr>`;
+        }).join('')
+    : '';
+
+  const deliveryQ = form?.questions.find(q => q.isDelivery);
+  const deliveryVal = deliveryQ ? order.answers[deliveryQ.id] : '';
+
+  app.innerHTML = `
+    <div class="bg-gray-200 min-h-screen py-6 px-2 print:bg-white print:py-0 print:px-0">
+      <div class="no-print max-w-[210mm] mx-auto mb-3 flex flex-wrap gap-2 px-4">
+        <button onclick="window.print()" class="bg-black text-white px-4 py-2 rounded-lg text-sm font-semibold">🖨️ Print / Save PDF</button>
+        <a href="#/thank-you/${order.quoteNumber}" class="bg-white border px-4 py-2 rounded-lg text-sm">← Back</a>
+        <a href="${customerWhatsAppURL(order)}" target="_blank" class="bg-[#25D366] text-white px-4 py-2 rounded-lg text-sm font-semibold ml-auto">💬 WhatsApp</a>
+      </div>
+
+      <div class="print-page bg-white mx-auto shadow-lg" style="width:210mm;min-height:297mm;padding:18mm 16mm;box-sizing:border-box;font-family:-apple-system,Segoe UI,Roboto,sans-serif;color:#111;">
+        <!-- Header -->
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:14px;border-bottom:2px solid #111;">
+          <div style="display:flex;gap:12px;align-items:center;">
+            ${s.logo
+              ? `<img src="${esc(s.logo)}" style="width:56px;height:56px;object-fit:cover;border-radius:8px;border:1px solid #eee;">`
+              : `<div style="width:56px;height:56px;border-radius:8px;background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:24px;">T</div>`}
+            <div>
+              <div style="font-size:20px;font-weight:800;line-height:1.1;">${esc(s.businessName)}</div>
+              <div style="font-size:11px;color:#666;margin-top:2px;">Tech Art &amp; Sports (Tennis)</div>
+              <div style="font-size:11px;color:#666;">${esc(s.phone)} · ${esc(s.address)}</div>
+            </div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:22px;font-weight:800;letter-spacing:1px;">QUOTE</div>
+            <div style="font-size:14px;font-weight:600;margin-top:2px;">${esc(order.quoteNumber)}</div>
+            <div style="font-size:11px;color:#666;margin-top:2px;">Date: ${new Date(order.createdAt).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}</div>
+          </div>
+        </div>
+
+        <!-- Bill To -->
+        <div style="display:flex;gap:24px;margin-top:18px;margin-bottom:22px;">
+          <div style="flex:1;">
+            <div style="font-size:10px;letter-spacing:1px;color:#888;text-transform:uppercase;margin-bottom:4px;">Bill To</div>
+            <div style="font-weight:700;font-size:14px;">${esc(order.customerName)}</div>
+            <div style="font-size:12px;color:#555;">${esc(order.customerPhone)}</div>
+          </div>
+          <div style="flex:1;text-align:right;">
+            <div style="font-size:10px;letter-spacing:1px;color:#888;text-transform:uppercase;margin-bottom:4px;">Payment Status</div>
+            <div style="display:inline-block;background:${order.paymentStatus === 'Paid' ? '#dcfce7' : '#fee2e2'};color:${order.paymentStatus === 'Paid' ? '#166534' : '#991b1b'};padding:3px 10px;border-radius:999px;font-size:11px;font-weight:700;">${esc(order.paymentStatus).toUpperCase()}</div>
+            <div style="font-size:11px;color:#888;margin-top:6px;">Valid until: ${new Date(new Date(order.createdAt).getTime() + 7 * 86400000).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}</div>
+          </div>
+        </div>
+
+        <!-- Items -->
+        <table style="width:100%;border-collapse:collapse;margin-bottom:18px;">
+          <thead>
+            <tr style="background:#f5f5f5;">
+              <th style="text-align:left;padding:10px 12px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:#444;border-bottom:2px solid #ddd;">Description</th>
+              <th style="text-align:right;padding:10px 12px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:#444;border-bottom:2px solid #ddd;">Details</th>
+            </tr>
+          </thead>
+          <tbody>${rows || '<tr><td colspan="2" style="padding:12px;color:#999;">No items</td></tr>'}</tbody>
+        </table>
+
+        <!-- Totals -->
+        <div style="display:flex;justify-content:flex-end;margin-bottom:22px;">
+          <table style="border-collapse:collapse;min-width:240px;">
+            ${order.unit ? `<tr><td style="padding:6px 12px;font-size:12px;color:#555;">Unit Price</td><td style="padding:6px 12px;font-size:12px;text-align:right;">${cur(order.unit)}</td></tr>` : ''}
+            ${order.qty ? `<tr><td style="padding:6px 12px;font-size:12px;color:#555;">Quantity</td><td style="padding:6px 12px;font-size:12px;text-align:right;">${order.qty}</td></tr>` : ''}
+            ${order.delivery ? `<tr><td style="padding:6px 12px;font-size:12px;color:#555;">Delivery${deliveryVal ? ' (' + esc(deliveryVal) + ')' : ''}</td><td style="padding:6px 12px;font-size:12px;text-align:right;">${cur(order.delivery)}</td></tr>` : ''}
+            <tr><td style="padding:10px 12px;font-size:14px;font-weight:800;border-top:2px solid #111;">TOTAL</td><td style="padding:10px 12px;font-size:16px;font-weight:800;text-align:right;border-top:2px solid #111;">${cur(order.total)}</td></tr>
+          </table>
+        </div>
+
+        <!-- Notes -->
+        <div style="background:#fafafa;border-left:3px solid #25D366;padding:10px 14px;font-size:12px;color:#555;margin-bottom:22px;">
+          <div style="font-weight:700;color:#111;margin-bottom:4px;">Terms &amp; Notes</div>
+          <div>• Quote is valid for 7 days from issue date.</div>
+          <div>• Payment methods: ${esc((s.paymentMethods || []).join(', '))}.</div>
+          <div>• 50% deposit required to begin production.</div>
+        </div>
+
+        <!-- Footer -->
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:36px;padding-top:16px;border-top:1px solid #eee;">
+          <div style="font-size:11px;color:#888;">
+            <div>Thank you for your business!</div>
+            <div style="margin-top:3px;">${esc(s.businessName)} · ${esc(s.phone)}</div>
+          </div>
+          <div style="text-align:center;font-size:11px;color:#555;">
+            <div style="border-bottom:1px solid #999;width:160px;height:34px;"></div>
+            <div style="margin-top:4px;">Authorized Signature</div>
+          </div>
+        </div>
+      </div>
+    </div>`;
+}
+
+/* ============================================================
+   LOGIN
+============================================================ */
+function renderLogin(app) {
+  app.innerHTML = `
+    <div class="min-h-screen flex items-center justify-center bg-gray-900 p-4">
+      <div class="bg-white rounded-2xl shadow-2xl p-6 w-full max-w-sm fade-in">
+        <div class="text-center mb-6">
+          <div class="h-14 w-14 rounded-2xl bg-[#25D366] flex items-center justify-center font-bold text-2xl mx-auto mb-3">T</div>
+          <h1 class="font-bold text-xl text-gray-900">Admin Login</h1>
+          <p class="text-sm text-gray-500">${esc(db.settings.businessName)}</p>
+        </div>
+        <form id="loginForm" class="space-y-3">
+          <input type="email" id="loginEmail" placeholder="Email" class="w-full border rounded-lg px-3 py-2.5 outline-none focus:ring-2 focus:ring-[#25D366]" required>
+          <input type="password" id="loginPassword" placeholder="Password" class="w-full border rounded-lg px-3 py-2.5 outline-none focus:ring-2 focus:ring-[#25D366]" required>
+          <button type="submit" class="w-full bg-black text-white py-2.5 rounded-lg font-semibold">Login</button>
+          <div id="loginErr" class="text-red-600 text-sm text-center hidden"></div>
+        </form>
+        <p class="text-xs text-gray-400 mt-4 text-center leading-relaxed">Demo credentials<br><b>admin@techart.com</b> / <b>admin123</b></p>
+        <a href="#/" class="block text-center text-xs text-gray-500 mt-3">← Back to store</a>
+      </div>
+    </div>`;
+  document.getElementById('loginForm').onsubmit = (e) => {
+    e.preventDefault();
+    const email = document.getElementById('loginEmail').value.trim();
+    const pw = document.getElementById('loginPassword').value;
+    if (email === db.settings.admin.email && pw === db.settings.admin.password) {
+      session = { email };
+      localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+      location.hash = '#/admin/dashboard';
+      render();
+    } else {
+      const err = document.getElementById('loginErr');
+      err.textContent = 'Invalid email or password';
+      err.classList.remove('hidden');
+    }
+  };
+}
+function logout() {
+  session = null;
+  localStorage.removeItem(SESSION_KEY);
+  location.hash = '#/';
+  render();
+}
+
+/* ============================================================
+   ADMIN SHELL
+============================================================ */
+function navItem(href, label, active) {
+  return `<a href="#/admin/${href}" class="px-3 py-2 rounded-t-lg text-sm whitespace-nowrap ${active === href ? 'bg-gray-100 text-black font-semibold' : 'text-gray-300 hover:bg-gray-800'}">${label}</a>`;
+}
+function adminShell(content, active) {
+  return `
+    <div class="min-h-screen bg-gray-100">
+      <header class="bg-black text-white sticky top-0 z-30 shadow-lg">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+          <a href="#/admin/dashboard" class="flex items-center gap-3">
+            <div class="h-8 w-8 rounded-lg bg-[#25D366] flex items-center justify-center font-bold">T</div>
+            <div class="font-bold text-sm">${esc(db.settings.businessName)} <span class="text-gray-500 font-normal">· Admin</span></div>
+          </a>
+          <button onclick="logout()" class="text-xs bg-gray-800 hover:bg-gray-700 px-3 py-1.5 rounded-lg">Logout</button>
+        </div>
+        <nav class="max-w-6xl mx-auto px-2 flex gap-1 overflow-x-auto">
+          ${navItem('dashboard', 'Dashboard', active)}
+          ${navItem('orders', 'Orders', active)}
+          ${navItem('forms', 'Forms', active)}
+          ${navItem('customers', 'Customers', active)}
+          ${navItem('settings', 'Settings', active)}
+        </nav>
+      </header>
+      <main class="max-w-6xl mx-auto p-4 pb-16">${content}</main>
+    </div>`;
+}
+
+/* ============================================================
+   DASHBOARD
+============================================================ */
+function computeStats() {
+  const now = new Date();
+  const startOfDay = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const weekAgo = new Date(startOfDay); weekAgo.setDate(weekAgo.getDate() - 7);
+  const monthAgo = new Date(startOfDay); monthAgo.setMonth(monthAgo.getMonth() - 1);
+  const orders = db.orders;
+  const after = (o, d) => new Date(o.createdAt) >= d;
+
+  const today = orders.filter(o => after(o, startOfDay));
+  const week = orders.filter(o => after(o, weekAgo));
+  const month = orders.filter(o => after(o, monthAgo));
+  const totalSales = orders.reduce((s, o) => s + (o.total || 0), 0);
+  const pending = orders.filter(o => ['New', 'In Progress'].includes(o.status)).length;
+  const paid = orders.filter(o => o.paymentStatus === 'Paid').length;
+  const unpaid = orders.filter(o => o.paymentStatus !== 'Paid').length;
+
+  const counts = {};
+  orders.forEach(o => {
+    const form = db.forms.find(f => f.id === o.formId);
+    if (!form) return;
+    const q = form.questions.find(q => (q.type === 'dropdown' || q.type === 'radio') && !q.isDelivery && q.options?.some(op => op.price));
+    if (!q) return;
+    const v = o.answers[q.id];
+    if (v) counts[v] = (counts[v] || 0) + 1;
+  });
+  const most = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
+
+  return { today, week, month, totalSales, pending, paid, unpaid, most };
+}
+
+function renderDashboard(app) {
+  const s = computeStats();
+  const stat = (label, value, sub, color = 'text-gray-900') => `
+    <div class="bg-white rounded-xl shadow-sm p-4">
+      <div class="text-xs text-gray-500 uppercase tracking-wide">${label}</div>
+      <div class="text-2xl font-bold ${color} mt-1">${value}</div>
+      ${sub ? `<div class="text-xs text-gray-400 mt-1">${sub}</div>` : ''}
+    </div>`;
+
+  const recent = db.orders.slice(0, 5);
+
+  const content = `
+    <h1 class="text-2xl font-bold mb-4">Dashboard</h1>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
+      ${stat('Orders Today', s.today.length)}
+      ${stat('This Week', s.week.length)}
+      ${stat('This Month', s.month.length)}
+      ${stat('Total Sales', cur(s.totalSales), db.orders.length + ' orders')}
+      ${stat('Pending', s.pending, 'New + In Progress', s.pending ? 'text-orange-600' : 'text-gray-900')}
+      ${stat('Paid', s.paid, 'orders', 'text-green-600')}
+      ${stat('Unpaid', s.unpaid, 'orders', s.unpaid ? 'text-red-600' : 'text-gray-900')}
+      ${stat('Top Item', s.most ? s.most[0] : '—', s.most ? s.most[1] + ' orders' : 'no data')}
+    </div>
+
+    <div class="bg-white rounded-xl shadow-sm p-4">
+      <div class="flex justify-between items-center mb-3">
+        <h2 class="font-bold">Recent Orders</h2>
+        <a href="#/admin/orders" class="text-sm text-[#25D366] font-semibold">View all →</a>
+      </div>
+      ${recent.length ? recent.map(o => `
+        <div class="flex items-center justify-between py-3 border-b last:border-0">
+          <div class="min-w-0">
+            <div class="font-semibold text-sm">${esc(o.quoteNumber)} · ${esc(o.customerName)}</div>
+            <div class="text-xs text-gray-500 truncate">${esc(o.formTitle)} · ${new Date(o.createdAt).toLocaleDateString()}</div>
+          </div>
+          <div class="text-right shrink-0 ml-3">
+            <div class="font-bold text-sm">${cur(o.total)}</div>
+            <span class="text-xs px-2 py-0.5 rounded-full ${o.paymentStatus === 'Paid' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}">${o.paymentStatus}</span>
+          </div>
+        </div>`).join('') : '<p class="text-gray-500 text-sm py-4">No orders yet. Share your form link to get started.</p>'}
+    </div>`;
+  app.innerHTML = adminShell(content, 'dashboard');
+}
+
+/* ============================================================
+   ORDERS
+============================================================ */
+let orderFilters = { search: '', status: '', payment: '', dateFrom: '', dateTo: '' };
+
+function statusColor(s) {
+  return ({ New: 'bg-blue-100 text-blue-700', 'In Progress': 'bg-orange-100 text-orange-700', Ready: 'bg-purple-100 text-purple-700', Delivered: 'bg-green-100 text-green-700', Cancelled: 'bg-gray-200 text-gray-600' })[s] || 'bg-gray-100';
+}
+function payColor(p) {
+  return ({ Paid: 'bg-green-100 text-green-700', Unpaid: 'bg-red-100 text-red-700', Partial: 'bg-yellow-100 text-yellow-700' })[p] || 'bg-gray-100';
+}
+
+function renderOrders(app) {
+  const content = `
+    <div class="flex justify-between items-center mb-4">
+      <h1 class="text-2xl font-bold">Orders</h1>
+      <span class="text-sm text-gray-500">${db.orders.length} total</span>
+    </div>
+    <div class="bg-white rounded-xl shadow-sm p-4 mb-4">
+      <div class="grid grid-cols-2 md:grid-cols-6 gap-2">
+        <input id="fSearch" placeholder="Search name/phone/quote" value="${esc(orderFilters.search)}" class="col-span-2 border rounded-lg px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#25D366]">
+        <select id="fStatus" class="border rounded-lg px-3 py-2 text-sm">
+          <option value="">All Status</option>
+          ${['New','In Progress','Ready','Delivered','Cancelled'].map(s => `<option ${orderFilters.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+        </select>
+        <select id="fPayment" class="border rounded-lg px-3 py-2 text-sm">
+          <option value="">All Payment</option>
+          ${['Unpaid','Paid','Partial'].map(s => `<option ${orderFilters.payment === s ? 'selected' : ''}>${s}</option>`).join('')}
+        </select>
+        <input type="date" id="fFrom" value="${orderFilters.dateFrom}" class="border rounded-lg px-2 py-2 text-sm">
+        <input type="date" id="fTo" value="${orderFilters.dateTo}" class="border rounded-lg px-2 py-2 text-sm">
+      </div>
+      <div class="flex flex-wrap gap-2 mt-3">
+        <button onclick="exportCSV()" class="text-xs bg-green-600 hover:bg-green-700 text-white px-3 py-1.5 rounded-lg">📥 Export CSV</button>
+        <button onclick="exportReport()" class="text-xs bg-gray-800 hover:bg-gray-900 text-white px-3 py-1.5 rounded-lg">🖨️ Print Report</button>
+        <button onclick="deleteOld()" class="text-xs bg-red-600 hover:bg-red-700 text-white px-3 py-1.5 rounded-lg ml-auto">🗑️ Delete Old (30+ days)</button>
+      </div>
+    </div>
+    <div id="ordersList"></div>`;
+  app.innerHTML = adminShell(content, 'orders');
+
+  ['fSearch','fStatus','fPayment','fFrom','fTo'].forEach(id => {
+    document.getElementById(id).addEventListener('input', (e) => {
+      const map = { fSearch: 'search', fStatus: 'status', fPayment: 'payment', fFrom: 'dateFrom', fTo: 'dateTo' };
+      orderFilters[map[id]] = e.target.value;
+      updateOrdersList();
+    });
+    document.getElementById(id).addEventListener('change', (e) => {
+      const map = { fSearch: 'search', fStatus: 'status', fPayment: 'payment', fFrom: 'dateFrom', fTo: 'dateTo' };
+      orderFilters[map[id]] = e.target.value;
+      updateOrdersList();
+    });
+  });
+  updateOrdersList();
+}
+
+function getFilteredOrders() {
+  let list = db.orders.slice();
+  const f = orderFilters;
+  if (f.search) {
+    const s = f.search.toLowerCase();
+    list = list.filter(o => (o.customerName + ' ' + o.customerPhone + ' ' + o.quoteNumber + ' ' + JSON.stringify(o.answers)).toLowerCase().includes(s));
+  }
+  if (f.status) list = list.filter(o => o.status === f.status);
+  if (f.payment) list = list.filter(o => o.paymentStatus === f.payment);
+  if (f.dateFrom) list = list.filter(o => new Date(o.createdAt) >= new Date(f.dateFrom));
+  if (f.dateTo) { const d = new Date(f.dateTo); d.setDate(d.getDate() + 1); list = list.filter(o => new Date(o.createdAt) < d); }
+  return list;
+}
+
+function updateOrdersList() {
+  const el = document.getElementById('ordersList');
+  if (!el) return;
+  const list = getFilteredOrders();
+  if (!list.length) { el.innerHTML = '<div class="bg-white rounded-xl p-8 text-center text-gray-500 text-sm">No orders match your filters.</div>'; return; }
+  el.innerHTML = list.map(orderCard).join('');
+}
+
+function orderCard(o) {
+  return `
+    <div class="bg-white rounded-xl shadow-sm p-4 mb-3">
+      <div class="flex justify-between items-start gap-3 flex-wrap">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="font-bold text-gray-900">${esc(o.quoteNumber)}</span>
+            <span class="text-xs px-2 py-0.5 rounded-full ${statusColor(o.status)}">${o.status}</span>
+            <span class="text-xs px-2 py-0.5 rounded-full ${payColor(o.paymentStatus)}">${o.paymentStatus}</span>
+          </div>
+          <div class="text-sm text-gray-800 mt-1 font-medium">${esc(o.customerName)}</div>
+          <div class="text-xs text-gray-500">${esc(o.customerPhone)} · ${new Date(o.createdAt).toLocaleString()}</div>
+        </div>
+        <div class="text-right">
+          <div class="text-lg font-bold">${cur(o.total)}</div>
+          <div class="text-xs text-gray-400">${esc(o.formTitle)}</div>
+        </div>
+      </div>
+      <div class="mt-3 flex flex-wrap gap-1.5 items-center">
+        <button onclick="viewOrder('${o.id}')" class="text-xs bg-gray-100 hover:bg-gray-200 px-3 py-1.5 rounded-lg">👁️ View</button>
+        <a href="#/quote/${o.quoteNumber}" target="_blank" class="text-xs bg-gray-100 hover:bg-gray-200 px-3 py-1.5 rounded-lg">🖨️ Quote</a>
+        <a href="${customerWhatsAppURL(o)}" target="_blank" class="text-xs bg-[#25D366] hover:bg-[#1eb955] text-white px-3 py-1.5 rounded-lg">💬 WhatsApp</a>
+        <select onchange="setOrderField('${o.id}','status',this.value)" class="text-xs border rounded-lg px-2 py-1.5">
+          ${['New','In Progress','Ready','Delivered','Cancelled'].map(s => `<option ${o.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+        </select>
+        <select onchange="setOrderField('${o.id}','paymentStatus',this.value)" class="text-xs border rounded-lg px-2 py-1.5">
+          ${['Unpaid','Paid','Partial'].map(s => `<option ${o.paymentStatus === s ? 'selected' : ''}>${s}</option>`).join('')}
+        </select>
+        <button onclick="deleteOrder('${o.id}')" class="text-xs bg-red-100 hover:bg-red-200 text-red-700 px-3 py-1.5 rounded-lg ml-auto">Delete</button>
+      </div>
+    </div>`;
+}
+
+function setOrderField(id, field, value) {
+  const o = db.orders.find(x => x.id === id);
+  if (!o) return;
+  o[field] = value;
+  saveDB();
+  toast('Order updated');
+}
+function deleteOrder(id) {
+  if (!confirm('Delete this order permanently?')) return;
+  db.orders = db.orders.filter(o => o.id !== id);
+  saveDB();
+  updateOrdersList();
+  toast('Order deleted');
+}
+function deleteOld() {
+  const cutoff = Date.now() - 30 * 86400000;
+  const count = db.orders.filter(o => new Date(o.createdAt).getTime() < cutoff).length;
+  if (!count) { toast('No old orders to delete'); return; }
+  if (!confirm(`Delete ${count} order(s) older than 30 days? This cannot be undone.`)) return;
+  db.orders = db.orders.filter(o => new Date(o.createdAt).getTime() >= cutoff);
+  saveDB();
+  updateOrdersList();
+  toast(count + ' old order(s) deleted');
+}
+
+/* ------- Order details modal ------- */
+function viewOrder(id) {
+  const o = db.orders.find(x => x.id === id);
+  if (!o) return;
+  const form = db.forms.find(f => f.id === o.formId);
+  const rows = form ? form.questions.map(q => {
+    const raw = o.answers[q.id];
+    const shown = Array.isArray(raw) ? raw.join(', ') : (raw || '—');
+    const fileData = o.files?.[q.id];
+    return `<tr class="border-b"><td class="py-2 pr-4 text-xs text-gray-500 align-top">${esc(q.text)}</td>
+      <td class="py-2 text-sm">${esc(String(shown))}
+      ${fileData && fileData.startsWith('data:image') ? `<br><img src="${fileData}" class="mt-2 max-w-[160px] rounded border">` : ''}
+      ${fileData && fileData.startsWith('data:application/pdf') ? `<br><a href="${fileData}" download="design.pdf" class="text-[#25D366] text-xs">Download PDF</a>` : ''}
+      ${fileData && !fileData.startsWith('data:') ? `<br><span class="text-xs text-gray-400">${esc(fileData)}</span>` : ''}
+      </td></tr>`;
+  }).join('') : '';
+
+  document.getElementById('modalRoot').innerHTML = `
+    <div class="fixed inset-0 bg-black/60 z-50 flex items-start justify-center p-4 overflow-y-auto" onclick="if(event.target===this)closeModal()">
+      <div class="bg-white rounded-2xl w-full max-w-lg my-8 fade-in">
+        <div class="flex justify-between items-center p-4 border-b sticky top-0 bg-white rounded-t-2xl">
+          <div>
+            <div class="font-bold">${esc(o.quoteNumber)}</div>
+            <div class="text-xs text-gray-500">${new Date(o.createdAt).toLocaleString()}</div>
+          </div>
+          <button onclick="closeModal()" class="text-gray-400 hover:text-black text-2xl leading-none">×</button>
+        </div>
+        <div class="p-4">
+          <div class="flex justify-between items-center mb-3">
+            <div>
+              <div class="font-semibold">${esc(o.customerName)}</div>
+              <div class="text-sm text-gray-500">${esc(o.customerPhone)}</div>
+            </div>
+            <div class="text-right">
+              <div class="font-bold text-xl">${cur(o.total)}</div>
+              <div class="flex gap-1 justify-end mt-1">
+                <span class="text-xs px-2 py-0.5 rounded-full ${statusColor(o.status)}">${o.status}</span>
+                <span class="text-xs px-2 py-0.5 rounded-full ${payColor(o.paymentStatus)}">${o.paymentStatus}</span>
+              </div>
+            </div>
+          </div>
+          <table class="w-full">${rows}</table>
+          <div class="flex gap-2 mt-4 flex-wrap">
+            <a href="#/quote/${o.quoteNumber}" class="flex-1 text-center bg-black text-white py-2 rounded-lg text-sm font-semibold">🖨️ Print Quote</a>
+            <a href="${customerWhatsAppURL(o)}" target="_blank" class="flex-1 text-center bg-[#25D366] text-white py-2 rounded-lg text-sm font-semibold">💬 WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </div>`;
+}
+function closeModal() { document.getElementById('modalRoot').innerHTML = ''; }
+
+/* ------- Export ------- */
+function exportCSV() {
+  const list = getFilteredOrders();
+  if (!list.length) { toast('No orders to export'); return; }
+  const rows = [['Quote#','Date','Customer','Phone','Form','Total','Status','Payment','Answers']];
+  list.forEach(o => rows.push([o.quoteNumber, new Date(o.createdAt).toISOString(), o.customerName, o.customerPhone, o.formTitle, o.total, o.status, o.paymentStatus, JSON.stringify(o.answers)]));
+  const csv = rows.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\n');
+  downloadFile('orders-' + new Date().toISOString().slice(0, 10) + '.csv', csv, 'text/csv');
+  toast('CSV exported');
+}
+function exportReport() {
+  const list = getFilteredOrders();
+  const win = window.open('', '_blank');
+  win.document.write(`<html><head><title>Orders Report</title>
+    <style>body{font-family:Arial,sans-serif;padding:20px;font-size:12px}h1{font-size:18px}table{width:100%;border-collapse:collapse;margin-top:12px}th,td{padding:6px 8px;border:1px solid #ddd;text-align:left}th{background:#f0f0f0}.total{font-weight:bold;text-align:right;margin-top:12px;font-size:14px}</style>
+    </head><body>
+    <h1>${esc(db.settings.businessName)} — Orders Report</h1>
+    <p>Generated ${new Date().toLocaleString()} · ${list.length} orders</p>
+    <table><thead><tr><th>Quote#</th><th>Date</th><th>Customer</th><th>Phone</th><th>Form</th><th>Total</th><th>Status</th><th>Payment</th></tr></thead><tbody>
+    ${list.map(o => `<tr><td>${esc(o.quoteNumber)}</td><td>${new Date(o.createdAt).toLocaleDateString()}</td><td>${esc(o.customerName)}</td><td>${esc(o.customerPhone)}</td><td>${esc(o.formTitle)}</td><td>${cur(o.total)}</td><td>${o.status}</td><td>${o.paymentStatus}</td></tr>`).join('')}
+    </tbody></table>
+    <div class="total">Grand Total: ${cur(list.reduce((s, o) => s + o.total, 0))}</div>
+    </body></html>`);
+  win.document.close();
+  setTimeout(() => win.print(), 300);
+}
+
+/* ============================================================
+   CUSTOMERS
+============================================================ */
+function renderCustomers(app) {
+  const map = {};
+  db.orders.forEach(o => {
+    const key = normalizePhone(o.customerPhone) || o.customerPhone || 'unknown';
+    if (!map[key]) map[key] = { name: o.customerName, phone: o.customerPhone, orders: 0, spent: 0, last: o.createdAt };
+    map[key].orders++;
+    map[key].spent += o.total || 0;
+    if (new Date(o.createdAt) > new Date(map[key].last)) map[key].last = o.createdAt;
+  });
+  const list = Object.values(map).sort((a, b) => new Date(b.last) - new Date(a.last));
+
+  const content = `
+    <h1 class="text-2xl font-bold mb-1">Customers</h1>
+    <p class="text-sm text-gray-500 mb-4">${list.length} unique customers</p>
+    ${list.length ? list.map(c => `
+      <div class="bg-white rounded-xl shadow-sm p-4 mb-2 flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <div class="font-semibold">${esc(c.name)}</div>
+          <div class="text-sm text-gray-500">${esc(c.phone)}</div>
+          <div class="text-xs text-gray-400 mt-1">Last: ${new Date(c.last).toLocaleDateString()}</div>
+        </div>
+        <div class="text-right shrink-0">
+          <div class="font-bold">${cur(c.spent)}</div>
+          <div class="text-xs text-gray-500">${c.orders} order${c.orders > 1 ? 's' : ''}</div>
+        </div>
+        <a href="https://wa.me/${normalizePhone(c.phone)}" target="_blank" class="shrink-0 bg-[#25D366] text-white text-xs px-3 py-2 rounded-lg">💬</a>
+      </div>`).join('') : '<div class="bg-white rounded-xl p-8 text-center text-gray-500 text-sm">No customers yet — they appear after the first order.</div>'}`;
+  app.innerHTML = adminShell(content, 'customers');
+}
+
+/* ============================================================
+   FORMS LIST
+============================================================ */
+function renderForms(app) {
+  const content = `
+    <div class="flex justify-between items-center mb-4">
+      <h1 class="text-2xl font-bold">Forms</h1>
+      <button onclick="createForm()" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg text-sm font-semibold">+ New Form</button>
+    </div>
+    <div class="space-y-2">
+      ${db.forms.map(f => `
+        <div class="bg-white rounded-xl shadow-sm p-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="min-w-0">
+            <div class="font-semibold flex items-center gap-2">
+              ${esc(f.title)}
+              ${f.active ? '<span class="text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded-full">Active</span>' : '<span class="text-xs bg-gray-200 text-gray-600 px-2 py-0.5 rounded-full">Inactive</span>'}
+            </div>
+            <div class="text-xs text-gray-500 mt-0.5">${f.questions.length} questions · <code>#/order/${esc(f.slug)}</code></div>
+          </div>
+          <div class="flex gap-1.5 flex-wrap">
+            <a href="#/order/${esc(f.slug)}" target="_blank" class="text-xs bg-gray-100 hover:bg-gray-200 px-3 py-1.5 rounded-lg">Preview</a>
+            <a href="#/admin/form/${f.id}" class="text-xs bg-black text-white px-3 py-1.5 rounded-lg">Edit</a>
+            <button onclick="duplicateForm('${f.id}')" class="text-xs bg-gray-100 hover:bg-gray-200 px-3 py-1.5 rounded-lg">Duplicate</button>
+            <button onclick="deleteForm('${f.id}')" class="text-xs bg-red-100 hover:bg-red-200 text-red-700 px-3 py-1.5 rounded-lg">Delete</button>
+          </div>
+        </div>`).join('') || '<div class="bg-white rounded-xl p-8 text-center text-gray-500 text-sm">No forms yet.</div>'}
+    </div>`;
+  app.innerHTML = adminShell(content, 'forms');
+}
+
+function createForm() {
+  const id = 'f' + uid();
+  const slug = 'form-' + uid();
+  db.forms.push({
+    id, slug, title: 'Untitled Form', description: '', welcome: '', thankYou: '',
+    active: false, isOrderForm: true, questions: []
+  });
+  saveDB();
+  location.hash = '#/admin/form/' + id;
+  render();
+}
+function duplicateForm(id) {
+  const f = db.forms.find(x => x.id === id);
+  if (!f) return;
+  const copy = JSON.parse(JSON.stringify(f));
+  copy.id = 'f' + uid();
+  copy.slug = f.slug + '-copy-' + uid().slice(0, 4);
+  copy.title = f.title + ' (Copy)';
+  copy.active = false;
+  db.forms.push(copy);
+  saveDB();
+  render();
+  toast('Form duplicated');
+}
+function deleteForm(id) {
+  if (!confirm('Delete this form? Existing orders will be kept.')) return;
+  db.forms = db.forms.filter(f => f.id !== id);
+  saveDB();
+  render();
+  toast('Form deleted');
+}
+
+/* ============================================================
+   FORM BUILDER
+============================================================ */
+function renderFormBuilder(app, formId) {
+  const form = db.forms.find(f => f.id === formId);
+  if (!form) { app.innerHTML = adminShell('<div>Form not found</div>', 'forms'); return; }
+  const shareURL = `${location.origin}${location.pathname}#/order/${form.slug}`;
+  const content = `
+    <div class="flex justify-between items-center mb-4">
+      <h1 class="text-xl font-bold">Edit Form</h1>
+      <a href="#/admin/forms" class="text-sm text-gray-600">← Back</a>
+    </div>
+    <div class="bg-white rounded-xl shadow-sm p-4 mb-4 space-y-3">
+      <div>
+        <label class="text-xs font-medium text-gray-600">Form Title</label>
+        <input id="fbTitle" value="${esc(form.title)}" class="w-full border rounded-lg px-3 py-2 mt-1">
+      </div>
+      <div>
+        <label class="text-xs font-medium text-gray-600">Description</label>
+        <textarea id="fbDesc" rows="2" class="w-full border rounded-lg px-3 py-2 mt-1">${esc(form.description || '')}</textarea>
+      </div>
+      <div>
+        <label class="text-xs font-medium text-gray-600">Welcome Message</label>
+        <input id="fbWelcome" value="${esc(form.welcome || '')}" class="w-full border rounded-lg px-3 py-2 mt-1">
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="text-xs font-medium text-gray-600">Slug (URL)</label>
+          <input id="fbSlug" value="${esc(form.slug)}" class="w-full border rounded-lg px-3 py-2 mt-1">
+        </div>
+        <div class="flex items-end">
+          <label class="flex items-center gap-2 pb-2.5"><input type="checkbox" id="fbActive" ${form.active ? 'checked' : ''} class="w-4 h-4 accent-[#25D366]"> Active</label>
+        </div>
+      </div>
+      <div class="text-xs text-gray-500 break-all bg-gray-50 p-2 rounded">🔗 Share link: <code>${esc(shareURL)}</code></div>
+      <button onclick="saveFormMeta('${form.id}')" class="bg-black text-white px-4 py-2 rounded-lg text-sm font-semibold">Save Details</button>
+    </div>
+    <div class="flex justify-between items-center mb-2">
+      <h2 class="font-bold">Questions (${form.questions.length})</h2>
+      <button onclick="openQuestionModal('${form.id}', null)" class="bg-green-600 hover:bg-green-700 text-white px-3 py-1.5 rounded-lg text-sm font-semibold">+ Add Question</button>
+    </div>
+    <div id="questionsList" class="space-y-2"></div>`;
+  app.innerHTML = adminShell(content, 'forms');
+  renderQuestions(form);
+}
+
+function renderQuestions(form) {
+  const el = document.getElementById('questionsList');
+  if (!el) return;
+  el.innerHTML = form.questions.map((q, i) => `
+    <div class="bg-white rounded-xl shadow-sm p-3 flex items-center gap-2">
+      <div class="flex flex-col">
+        <button onclick="moveQ('${form.id}', ${i}, -1)" class="text-gray-400 hover:text-black text-xs leading-none p-0.5" ${i === 0 ? 'disabled' : ''}>▲</button>
+        <button onclick="moveQ('${form.id}', ${i}, 1)" class="text-gray-400 hover:text-black text-xs leading-none p-0.5" ${i === form.questions.length - 1 ? 'disabled' : ''}>▼</button>
+      </div>
+      <div class="flex-1 min-w-0">
+        <div class="font-medium text-sm truncate">${esc(q.text)} ${q.required ? '<span class="text-red-500">*</span>' : ''}</div>
+        <div class="text-xs text-gray-500">
+          ${q.type}${q.options ? ' · ' + q.options.length + ' options' : ''}${q.isQuantity ? ' · quantity' : ''}${q.isDelivery ? ' · delivery' : ''}${q.showIf ? ' · conditional' : ''}
+        </div>
+      </div>
+      <button onclick="openQuestionModal('${form.id}', '${q.id}')" class="text-xs bg-gray-100 hover:bg-gray-200 px-2.5 py-1.5 rounded-lg">Edit</button>
+      <button onclick="deleteQ('${form.id}', '${q.id}')" class="text-xs bg-red-100 hover:bg-red-200 text-red-700 px-2.5 py-1.5 rounded-lg">✕</button>
+    </div>`).join('') || '<div class="text-gray-500 text-sm p-6 bg-white rounded-xl text-center">No questions yet. Click <b>+ Add Question</b> to start.</div>';
+}
+
+function moveQ(formId, idx, dir) {
+  const form = db.forms.find(f => f.id === formId);
+  const target = idx + dir;
+  if (target < 0 || target >= form.questions.length) return;
+  [form.questions[idx], form.questions[target]] = [form.questions[target], form.questions[idx]];
+  saveDB();
+  renderQuestions(form);
+}
+function deleteQ(formId, qId) {
+  if (!confirm('Delete this question?')) return;
+  const form = db.forms.find(f => f.id === formId);
+  form.questions = form.questions.filter(q => q.id !== qId);
+  saveDB();
+  renderQuestions(form);
+}
+function saveFormMeta(formId) {
+  const form = db.forms.find(f => f.id === formId);
+  const slug = document.getElementById('fbSlug').value.trim().replace(/\s+/g, '-').toLowerCase();
+  if (!slug) { toast('Slug required', 'err'); return; }
+  if (db.forms.some(f => f.id !== formId && f.slug === slug)) { toast('Slug already in use', 'err'); return; }
+  form.title = document.getElementById('fbTitle').value.trim() || 'Untitled Form';
+  form.description = document.getElementById('fbDesc').value.trim();
+  form.welcome = document.getElementById('fbWelcome').value.trim();
+  form.slug = slug;
+  form.active = document.getElementById('fbActive').checked;
+  saveDB();
+  toast('Form saved');
+  render();
+}
+
+/* ------- Question editor modal ------- */
+function openQuestionModal(formId, qId) {
+  const form = db.forms.find(f => f.id === formId);
+  const existing = qId ? form.questions.find(x => x.id === qId) : null;
+  const q = existing ? JSON.parse(JSON.stringify(existing)) : { id: 'q' + uid(), type: 'short', text: '', required: false, options: [] };
+
+  const types = [
+    ['short','Short Answer'],['long','Paragraph'],['number','Number'],['phone','Phone Number'],
+    ['email','Email'],['dropdown','Dropdown'],['radio','Multiple Choice'],['checkbox','Checkboxes'],
+    ['yesno','Yes / No'],['date','Date'],['time','Time'],['file','File Upload'],['location','Location']
+  ];
+
+  document.getElementById('modalRoot').innerHTML = `
+    <div class="fixed inset-0 bg-black/60 z-50 flex items-start justify-center p-4 overflow-y-auto" onclick="if(event.target===this)closeModal()">
+      <div class="bg-white rounded-2xl w-full max-w-lg my-8 fade-in">
+        <div class="flex justify-between items-center p-4 border-b">
+          <h2 class="font-bold">${existing ? 'Edit' : 'Add'} Question</h2>
+          <button onclick="closeModal()" class="text-gray-400 hover:text-black text-2xl leading-none">×</button>
+        </div>
+        <div class="p-4 space-y-3">
+          <div>
+            <label class="text-xs font-medium text-gray-600">Question Text *</label>
+            <input id="qmText" value="${esc(q.text)}" class="w-full border rounded-lg px-3 py-2 mt-1" placeholder="e.g. Shirt Type">
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="text-xs font-medium text-gray-600">Type</label>
+              <select id="qmType" class="w-full border rounded-lg px-3 py-2 mt-1">
+                ${types.map(([v, l]) => `<option value="${v}" ${q.type === v ? 'selected' : ''}>${l}</option>`).join('')}
+              </select>
+            </div>
+            <div class="flex items-end pb-2.5">
+              <label class="flex items-center gap-2 text-sm"><input type="checkbox" id="qmRequired" ${q.required ? 'checked' : ''} class="w-4 h-4 accent-[#25D366]"> Required</label>
+            </div>
+          </div>
+          <div>
+            <label class="text-xs font-medium text-gray-600">Help Text (optional)</label>
+            <input id="qmHelp" value="${esc(q.help || '')}" class="w-full border rounded-lg px-3 py-2 mt-1">
+          </div>
+
+          <div id="qmOptionsWrap" class="hidden">
+            <label class="text-xs font-medium text-gray-600">Options — label + price (for dropdown/radio/checkbox)</label>
+            <div id="qmOptions" class="space-y-2 mt-1"></div>
+            <button type="button" onclick="addOptionRow()" class="text-sm text-green-600 mt-2 font-semibold">+ Add Option</button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <label class="flex items-center gap-2 text-sm"><input type="checkbox" id="qmQuantity" ${q.isQuantity ? 'checked' : ''} class="w-4 h-4 accent-[#25D366]"> Quantity field</label>
+            <label class="flex items-center gap-2 text-sm"><input type="checkbox" id="qmDelivery" ${q.isDelivery ? 'checked' : ''} class="w-4 h-4 accent-[#25D366]"> Delivery fee</label>
+          </div>
+        </div>
+        <div class="flex gap-2 p-4 border-t">
+          <button onclick="closeModal()" class="flex-1 border rounded-lg py-2 text-sm">Cancel</button>
+          <button onclick="saveQuestion('${formId}', ${existing ? `'${existing.id}'` : 'null'})" class="flex-1 bg-black text-white rounded-lg py-2 text-sm font-semibold">Save Question</button>
+        </div>
+      </div>
+    </div>`;
+
+  const typeSel = document.getElementById('qmType');
+  const optsWrap = document.getElementById('qmOptionsWrap');
+  const toggleOpts = () => {
+    const show = ['dropdown','radio','checkbox'].includes(typeSel.value);
+    optsWrap.classList.toggle('hidden', !show);
+  };
+  typeSel.onchange = toggleOpts;
+  toggleOpts();
+
+  (q.options || []).forEach(o => addOptionRow(o.label, o.price));
+  if (['dropdown','radio','checkbox'].includes(q.type) && (!q.options || q.options.length === 0)) addOptionRow();
+}
+
+function addOptionRow(label = '', price = '') {
+  const el = document.getElementById('qmOptions');
+  const row = document.createElement('div');
+  row.className = 'flex gap-2 option-row';
+  row.innerHTML = `
+    <input placeholder="Label" value="${esc(label)}" class="flex-1 border rounded-lg px-2 py-1.5 text-sm opt-label">
+    <input type="number" placeholder="Price" value="${price}" class="w-24 border rounded-lg px-2 py-1.5 text-sm opt-price">
+    <button type="button" onclick="this.parentElement.remove()" class="text-red-500 px-2 font-bold">×</button>`;
+  el.appendChild(row);
+}
+
+function saveQuestion(formId, qId) {
+  const form = db.forms.find(f => f.id === formId);
+  const text = document.getElementById('qmText').value.trim();
+  if (!text) { toast('Question text required', 'err'); return; }
+  const type = document.getElementById('qmType').value;
+  const help = document.getElementById('qmHelp').value.trim();
+  const required = document.getElementById('qmRequired').checked;
+  const isQuantity = document.getElementById('qmQuantity').checked;
+  const isDelivery = document.getElementById('qmDelivery').checked;
+  const hasOptions = ['dropdown','radio','checkbox'].includes(type);
+  const options = hasOptions ? [...document.querySelectorAll('#qmOptions .option-row')].map(row => ({
+    label: row.querySelector('.opt-label').value.trim(),
+    price: parseFloat(row.querySelector('.opt-price').value) || 0
+  })).filter(o => o.label) : undefined;
+
+  if (qId) {
+    const q = form.questions.find(x => x.id === qId);
+    Object.assign(q, { text, type, help, required, isQuantity, isDelivery });
+    if (hasOptions) q.options = options; else delete q.options;
+    // clear showIf for other questions pointing at this if type changed
+  } else {
+    const q = { id: 'q' + uid(), text, type, help, required, isQuantity, isDelivery };
+    if (hasOptions) q.options = options;
+    form.questions.push(q);
+  }
+  saveDB();
+  closeModal();
+  render();
+  toast('Question saved');
+}
+
+/* ============================================================
+   SETTINGS
+============================================================ */
+function renderSettings(app) {
+  const s = db.settings;
+  const content = `
+    <h1 class="text-2xl font-bold mb-4">Settings</h1>
+    <div class="bg-white rounded-xl shadow-sm p-4 space-y-3 mb-4">
+      <h2 class="font-bold text-sm uppercase text-gray-500">Business Info</h2>
+      <div><label class="text-xs font-medium text-gray-600">Business Name</label>
+        <input id="sName" value="${esc(s.businessName)}" class="w-full border rounded-lg px-3 py-2 mt-1"></div>
+      <div class="grid grid-cols-2 gap-3">
+        <div><label class="text-xs font-medium text-gray-600">Phone</label>
+          <input id="sPhone" value="${esc(s.phone)}" class="w-full border rounded-lg px-3 py-2 mt-1"></div>
+        <div><label class="text-xs font-medium text-gray-600">Currency</label>
+          <select id="sCurrency" class="w-full border rounded-lg px-3 py-2 mt-1">
+            ${['GHS','NGN','USD'].map(c => `<option ${s.currency === c ? 'selected' : ''}>${c}</option>`).join('')}
+          </select></div>
+      </div>
+      <div><label class="text-xs font-medium text-gray-600">Address</label>
+        <input id="sAddress" value="${esc(s.address)}" class="w-full border rounded-lg px-3 py-2 mt-1"></div>
+      <div>
+        <label class="text-xs font-medium text-gray-600">Logo (PNG/JPG)</label>
+        <div class="flex items-center gap-3 mt-1">
+          ${s.logo ? `<img src="${esc(s.logo)}" class="h-12 w-12 rounded-lg object-cover border">` : `<div class="h-12 w-12 rounded-lg bg-gray-100 flex items-center justify-center text-gray-400 text-xs">No logo</div>`}
+          <input type="file" id="sLogo" accept="image/*" class="text-sm">
+          ${s.logo ? `<button onclick="removeLogo()" class="text-xs text-red-600">Remove</button>` : ''}
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-sm p-4 space-y-3 mb-4">
+      <h2 class="font-bold text-sm uppercase text-gray-500">WhatsApp</h2>
+      <div class="grid grid-cols-2 gap-3">
+        <div><label class="text-xs font-medium text-gray-600">Admin WhatsApp (with country code)</label>
+          <input id="sAdminWA" value="${esc(s.adminWhatsApp)}" placeholder="233509835215" class="w-full border rounded-lg px-3 py-2 mt-1"></div>
+        <div><label class="text-xs font-medium text-gray-600">Country Code</label>
+          <input id="sCC" value="${esc(s.countryCode || '233')}" class="w-full border rounded-lg px-3 py-2 mt-1"></div>
+      </div>
+      <p class="text-xs text-gray-500">Order alerts will be sent to this WhatsApp number. Customer quotes will go to the number they enter on the form.</p>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-sm p-4 space-y-3 mb-4">
+      <h2 class="font-bold text-sm uppercase text-gray-500">Payment Methods</h2>
+      <input id="sPayMethods" value="${esc((s.paymentMethods || []).join(', '))}" placeholder="Cash, MoMo, Bank Transfer" class="w-full border rounded-lg px-3 py-2">
+    </div>
+
+    <div class="bg-white rounded-xl shadow-sm p-4 space-y-3 mb-4">
+      <h2 class="font-bold text-sm uppercase text-gray-500">Admin Login</h2>
+      <div class="grid grid-cols-2 gap-3">
+        <div><label class="text-xs font-medium text-gray-600">Email</label>
+          <input id="sAdminEmail" value="${esc(s.admin.email)}" class="w-full border rounded-lg px-3 py-2 mt-1"></div>
+        <div><label class="text-xs font-medium text-gray-600">Password</label>
+          <input id="sAdminPw" type="text" value="${esc(s.admin.password)}" class="w-full border rounded-lg px-3 py-2 mt-1"></div>
+      </div>
+    </div>
+
+    <button onclick="saveSettings()" class="w-full bg-black text-white py-3 rounded-xl font-semibold mb-3">Save Settings</button>
+
+    <div class="bg-red-50 border border-red-200 rounded-xl p-4">
+      <h2 class="font-bold text-sm text-red-700 mb-2">Danger Zone</h2>
+      <p class="text-xs text-red-600 mb-2">Permanently delete all orders and reset quote numbering. Customers and forms are kept.</p>
+      <button onclick="resetOrders()" class="text-xs bg-red-600 text-white px-3 py-1.5 rounded-lg">Delete All Orders</button>
+      <button onclick="resetAll()" class="text-xs bg-red-600 text-white px-3 py-1.5 rounded-lg ml-2">Reset Everything (factory)</button>
+    </div>`;
+
+  app.innerHTML = adminShell(content, 'settings');
+
+  document.getElementById('sLogo').addEventListener('change', async (e) => {
+    const f = e.target.files[0];
+    if (!f) return;
+    if (f.size > 300 * 1024) { toast('Logo must be under 300KB', 'err'); return; }
+    db.settings.logo = await readFileAsDataURL(f);
+    saveDB();
+    renderSettings(app);
+    toast('Logo updated');
+  });
+}
+function removeLogo() { db.settings.logo = ''; saveDB(); render(); }
+function saveSettings() {
+  const s = db.settings;
+  s.businessName = document.getElementById('sName').value.trim();
+  s.phone = document.getElementById('sPhone').value.trim();
+  s.currency = document.getElementById('sCurrency').value;
+  s.address = document.getElementById('sAddress').value.trim();
+  s.adminWhatsApp = document.getElementById('sAdminWA').value.trim();
+  s.countryCode = document.getElementById('sCC').value.trim() || '233';
+  s.paymentMethods = document.getElementById('sPayMethods').value.split(',').map(x => x.trim()).filter(Boolean);
+  s.admin.email = document.getElementById('sAdminEmail').value.trim();
+  s.admin.password = document.getElementById('sAdminPw').value;
+  saveDB();
+  toast('Settings saved');
+  render();
+}
+function resetOrders() {
+  if (!confirm('Delete ALL orders permanently?')) return;
+  db.orders = [];
+  db.counter = 0;
+  saveDB();
+  toast('All orders deleted');
+  render();
+}
+function resetAll() {
+  if (!confirm('Reset EVERYTHING — forms, orders, settings will revert to defaults. Continue?')) return;
+  localStorage.removeItem(DB_KEY);
+  db = seedDB();
+  saveDB();
+  toast('Factory reset complete');
+  logout();
+}
+
+/* ============================================================
+   BOOT
+============================================================ */
+function boot() {
+  loadDB();
+  try { session = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'); } catch (e) { session = null; }
+  render();
+  window.addEventListener('hashchange', () => { closeModal(); render(); });
+  window.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+}
+boot();
+</script>
+</body>
+</html>
