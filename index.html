@@ -418,16 +418,17 @@
   <div class="admin-panel" id="adminPanel">
     <h3><i class="fas fa-shield-alt"></i> Admin access</h3>
     <div class="admin-login" id="adminLogin">
-      <input type="text" id="adminUser" placeholder="Username">
-      <input type="password" id="adminPass" placeholder="Password">
-      <button id="adminLoginBtn">Log in</button>
+      <p style="font-size:0.9rem; color:#c9b9a4; width:100%;">Sign in with your approved Google account to manage products and view uploaded designs.</p>
+      <button id="googleSignInBtn" style="background:#ffffff; color:#1f1a14; display:flex; align-items:center; gap:0.6rem;">
+        <i class="fab fa-google" style="color:#db4437;"></i> Sign in with Google
+      </button>
       <span class="error-msg" id="adminError"></span>
     </div>
     <div class="admin-controls" id="adminControls">
       <div class="admin-toolbar">
         <div class="left">
-          <span><i class="fas fa-check-circle" style="color:#6fbf8b;"></i> Logged in as <strong>RUBIX</strong></span>
-          <span class="firebase-badge"><i class="fab fa-google"></i> Firebase Gmail co-admins — coming soon</span>
+          <span><i class="fas fa-check-circle" style="color:#6fbf8b;"></i> Logged in as <strong id="adminEmailDisplay">admin</strong></span>
+          <span class="firebase-badge"><i class="fab fa-google"></i> Firebase secured</span>
         </div>
         <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
           <button id="addProductBtn"><i class="fas fa-plus"></i> Add product</button>
@@ -467,8 +468,8 @@
       </div>
 
       <p class="admin-note">
-        <strong>Storage note:</strong> Uploaded design files are saved on <em>this</em> device/browser (via IndexedDB) so you can download them from the Uploaded docs tab.<br>
-        <strong>Firebase coming:</strong> Gmail-based admin & co-admin sign-in will sync uploads securely across all devices.
+        <strong>Persistence:</strong> All product changes (prices, fees, images) are saved in your browser via <em>localStorage</em> and will survive page refreshes.<br>
+        <strong>Firebase:</strong> Admin access is secured with Google Sign-In. Only accounts with the <code>admin</code> custom claim can log in.
       </p>
     </div>
   </div>
@@ -544,7 +545,7 @@
             <p style="font-size:0.75rem; color:#a08d75; margin-top:0.4rem;">
               Max 10MB. We'll confirm via WhatsApp.<br>
               <strong style="color:#b05e4b;">📎 Also attach this file in the WhatsApp chat after ordering.</strong><br>
-              <strong style="color:#1f7a4c;">💾 The admin will receive a backup copy in the Uploaded docs tab.</strong>
+              <strong style="color:#1f7a4c;">💾 A backup copy is saved for the admin in the Uploaded docs tab.</strong>
             </p>
           </div>
         </div>
@@ -588,10 +589,32 @@
 
 <div class="toast" id="toastMessage">Item added to cart</div>
 
+<!-- Firebase SDK (compat version) -->
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+
 <script>
   (function() {
-    // ---------- PRODUCT CATALOG ----------
-    const PRODUCTS = [
+    // ============================================================
+    // 1. YOUR FIREBASE CONFIG (from rubix-studios-print project)
+    // ============================================================
+    const firebaseConfig = {
+      apiKey: "AIzaSyDhJnMLF0YWzFEFGIA0O_Al9el10M4sXsg",
+      authDomain: "rubix-studios-print.firebaseapp.com",
+      projectId: "rubix-studios-print",
+      storageBucket: "rubix-studios-print.firebasestorage.app",
+      messagingSenderId: "372823942880",
+      appId: "1:372823942880:web:0ab52a9d9cf87ec9cad285",
+      measurementId: "G-SCQWR4NLQX"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+
+    // ============================================================
+    // 2. PRODUCT DATA — persists via localStorage
+    // ============================================================
+    const DEFAULT_PRODUCTS = [
       { id: 1, name: 'Art Paper A4', category: 'Paper', price: 1.00, unit: 'GHC', feeEnabled: false, feeMinQty: 12, feeAmount: 50.00, image: null },
       { id: 2, name: 'Art Paper A4 (F&B)', category: 'Paper', price: 1.80, unit: 'PS', feeEnabled: false, feeMinQty: 12, feeAmount: 50.00, image: null },
       { id: 3, name: 'Art Paper A3', category: 'Paper', price: 2.00, unit: 'GHC', feeEnabled: false, feeMinQty: 12, feeAmount: 50.00, image: null },
@@ -652,13 +675,20 @@
       { id: 58, name: 'A3', category: 'UV DTF', price: 34.00, unit: 'GHC', feeEnabled: false, feeMinQty: 12, feeAmount: 50.00, image: null }
     ];
 
-    // ---------- STATE ----------
+    let PRODUCTS = JSON.parse(localStorage.getItem('rubixProducts')) || DEFAULT_PRODUCTS;
+
+    function saveProducts() {
+      localStorage.setItem('rubixProducts', JSON.stringify(PRODUCTS));
+    }
+
+    // ============================================================
+    // 3. STATE & DOM
+    // ============================================================
     let cart = [];
     let isAdminLoggedIn = false;
     let nextProductId = Math.max(...PRODUCTS.map(p => p.id)) + 1;
     let searchQuery = '';
 
-    // DOM
     const productGrid = document.getElementById('productGrid');
     const categoryBar = document.getElementById('categoryBar');
     const cartCountSpan = document.getElementById('cartCount');
@@ -668,22 +698,21 @@
     const searchInput = document.getElementById('searchInput');
     const searchSuggestions = document.getElementById('searchSuggestions');
 
-    // Admin DOM
     const adminToggle = document.getElementById('adminToggle');
     const adminPanel = document.getElementById('adminPanel');
     const adminLogin = document.getElementById('adminLogin');
     const adminControls = document.getElementById('adminControls');
-    const adminUser = document.getElementById('adminUser');
-    const adminPass = document.getElementById('adminPass');
-    const adminLoginBtn = document.getElementById('adminLoginBtn');
     const adminError = document.getElementById('adminError');
     const adminLogoutBtn = document.getElementById('adminLogoutBtn');
     const adminProductBody = document.getElementById('adminProductBody');
     const addProductBtn = document.getElementById('addProductBtn');
     const adminDocsContainer = document.getElementById('adminDocsContainer');
     const docCountSpan = document.getElementById('docCount');
+    const adminEmailDisplay = document.getElementById('adminEmailDisplay');
 
-    // ---------- INDEXEDDB HELPERS (for uploaded docs) ----------
+    // ============================================================
+    // 4. INDEXEDDB HELPERS (for uploaded docs)
+    // ============================================================
     const DB_NAME = 'rubixStudioDB';
     const DB_VERSION = 1;
     const STORE_NAME = 'uploads';
@@ -735,7 +764,9 @@
       });
     }
 
-    // ---------- HELPERS ----------
+    // ============================================================
+    // 5. HELPERS
+    // ============================================================
     function showToast(msg) {
       toastMessage.textContent = msg;
       toastMessage.classList.add('show');
@@ -779,7 +810,9 @@
       return filtered;
     }
 
-    // ---------- RENDER PRODUCTS ----------
+    // ============================================================
+    // 6. RENDER PRODUCTS
+    // ============================================================
     function renderProducts(category = 'all') {
       const filtered = getFilteredProducts(category);
       if (filtered.length === 0) {
@@ -859,7 +892,9 @@
       });
     }
 
-    // ---------- SEARCH ----------
+    // ============================================================
+    // 7. SEARCH
+    // ============================================================
     function renderSearchSuggestions(query) {
       if (!query.trim()) { searchSuggestions.classList.remove('visible'); return; }
       const q = query.toLowerCase().trim();
@@ -905,7 +940,9 @@
     searchInput.addEventListener('blur', () => setTimeout(() => searchSuggestions.classList.remove('visible'), 200));
     searchInput.addEventListener('focus', () => { if (searchQuery.trim()) renderSearchSuggestions(searchQuery); });
 
-    // ---------- CART ----------
+    // ============================================================
+    // 8. CART
+    // ============================================================
     function addToCart(productId, quantity) {
       const product = PRODUCTS.find(p => p.id === productId);
       if (!product) return;
@@ -961,7 +998,9 @@
       });
     }
 
-    // ---------- CATEGORY ----------
+    // ============================================================
+    // 9. CATEGORY
+    // ============================================================
     categoryBar.addEventListener('click', (e) => {
       const btn = e.target.closest('.cat-btn');
       if (!btn) return;
@@ -970,7 +1009,9 @@
       renderProducts(btn.dataset.category);
     });
 
-    // ---------- ORDER SUBMISSION + SAVE FILE ----------
+    // ============================================================
+    // 10. ORDER SUBMISSION + SAVE FILE
+    // ============================================================
     document.getElementById('sendOrderBtn').addEventListener('click', function(e) {
       e.preventDefault();
       const name = document.getElementById('fullName').value.trim();
@@ -987,7 +1028,6 @@
 
       const { subtotal, totalFees, grandTotal } = calculateTotals();
 
-      // Build order summary string (also stored with the file)
       let itemsSummary = '';
       cart.forEach(item => {
         const lineSubtotal = item.price * item.quantity;
@@ -997,7 +1037,6 @@
         if (fee > 0) itemsSummary += `   ⚠ Small-quantity fee: ${formatPrice(fee)}\n`;
       });
 
-      // Build WhatsApp message
       let message = `*NEW ORDER — Rubix Studios Print*\n\n`;
       message += `*Customer:* ${name}\n*Phone:* ${phone}\n*Fulfilment:* ${fulfilment}\n`;
       message += `*Address/Note:* ${address || '—'}\n*Design file:* ${fileName}\n\n`;
@@ -1010,24 +1049,14 @@
 
       const waNumber = '233509835215';
       const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`;
-
-      // Open WhatsApp first (direct gesture, avoids popup blocking)
       window.open(waUrl, '_blank');
 
-      // Save file to IndexedDB for admin console
       if (fileObj) {
         addUpload({
-          fileName: fileObj.name,
-          fileType: fileObj.type,
-          fileSize: fileObj.size,
-          fileBlob: fileObj,
-          customerName: name,
-          customerPhone: phone,
-          fulfilment: fulfilment,
-          address: address,
-          orderSummary: itemsSummary,
-          total: grandTotal,
-          date: new Date().toISOString()
+          fileName: fileObj.name, fileType: fileObj.type, fileSize: fileObj.size,
+          fileBlob: fileObj, customerName: name, customerPhone: phone,
+          fulfilment: fulfilment, address: address, orderSummary: itemsSummary,
+          total: grandTotal, date: new Date().toISOString()
         }).then(() => {
           refreshDocCount();
           if (isAdminLoggedIn) renderAdminDocs();
@@ -1041,7 +1070,9 @@
       }
     });
 
-    // ---------- PRINT RECEIPT ----------
+    // ============================================================
+    // 11. PRINT RECEIPT
+    // ============================================================
     document.getElementById('printReceiptBtn').addEventListener('click', function() {
       if (cart.length === 0) { showToast('Cart is empty — nothing to print'); return; }
       const { subtotal, totalFees, grandTotal } = calculateTotals();
@@ -1105,7 +1136,9 @@
       setTimeout(() => printWindow.print(), 300);
     });
 
-    // ---------- SHARE ----------
+    // ============================================================
+    // 12. SHARE
+    // ============================================================
     function shareOptions() {
       const shareText = `Check out Rubix Studios Print — art & print price list. Order via WhatsApp: 0509835215.`;
       if (navigator.share) {
@@ -1121,44 +1154,89 @@
     document.getElementById('shareTopBtn').addEventListener('click', shareOptions);
     document.getElementById('shareBottomBtn').addEventListener('click', shareOptions);
 
-    // ---------- CART ICON ----------
+    // ============================================================
+    // 13. CART ICON
+    // ============================================================
     document.getElementById('cartIcon').addEventListener('click', () => {
       document.getElementById('orderSection').scrollIntoView({ behavior: 'smooth' });
     });
 
-    // ---------- ADMIN LOGIN ----------
+    // ============================================================
+    // 14. FIREBASE ADMIN LOGIN
+    // ============================================================
     adminToggle.addEventListener('click', () => {
       adminPanel.classList.toggle('visible');
       adminToggle.classList.toggle('active');
     });
 
-    adminLoginBtn.addEventListener('click', () => {
-      if (adminUser.value.trim() === 'RUBIX' && adminPass.value === '123456789') {
-        isAdminLoggedIn = true;
-        adminError.textContent = '';
-        adminLogin.style.display = 'none';
-        adminControls.classList.add('logged-in');
-        renderAdminTable();
-        refreshDocCount();
-        renderAdminDocs();
-        showToast('Welcome, admin RUBIX');
+    // Google Sign-In button
+    document.getElementById('googleSignInBtn').addEventListener('click', () => {
+      const provider = new firebase.auth.GoogleAuthProvider();
+      auth.signInWithPopup(provider)
+        .then((result) => {
+          const user = result.user;
+          user.getIdTokenResult()
+            .then((idTokenResult) => {
+              if (idTokenResult.claims.admin === true) {
+                isAdminLoggedIn = true;
+                adminLogin.style.display = 'none';
+                adminControls.classList.add('logged-in');
+                adminEmailDisplay.textContent = user.email;
+                renderAdminTable();
+                refreshDocCount();
+                renderAdminDocs();
+                showToast(`Welcome, admin ${user.displayName || user.email}`);
+              } else {
+                showToast('This Google account is not an admin. Ask the owner to approve it.');
+                auth.signOut();
+              }
+            })
+            .catch((error) => {
+              console.error(error);
+              showToast('Could not verify admin status: ' + error.message);
+            });
+        })
+        .catch((error) => {
+          console.error(error);
+          showToast('Google sign-in failed: ' + error.message);
+        });
+    });
+
+    // Logout
+    adminLogoutBtn.addEventListener('click', () => {
+      auth.signOut().then(() => {
+        isAdminLoggedIn = false;
+        adminLogin.style.display = 'flex';
+        adminControls.classList.remove('logged-in');
+        adminEmailDisplay.textContent = 'admin';
+        showToast('Logged out');
+      });
+    });
+
+    // Listen for auth state changes (e.g., page reload while signed in)
+    auth.onAuthStateChanged((user) => {
+      if (user) {
+        user.getIdTokenResult().then((idTokenResult) => {
+          if (idTokenResult.claims.admin === true) {
+            isAdminLoggedIn = true;
+            adminLogin.style.display = 'none';
+            adminControls.classList.add('logged-in');
+            adminEmailDisplay.textContent = user.email;
+            renderAdminTable();
+            refreshDocCount();
+            renderAdminDocs();
+          }
+        });
       } else {
-        adminError.textContent = 'Invalid username or password';
-        adminPass.value = '';
+        isAdminLoggedIn = false;
+        adminLogin.style.display = 'flex';
+        adminControls.classList.remove('logged-in');
       }
     });
 
-    adminLogoutBtn.addEventListener('click', () => {
-      isAdminLoggedIn = false;
-      adminLogin.style.display = 'flex';
-      adminControls.classList.remove('logged-in');
-      adminUser.value = '';
-      adminPass.value = '';
-      adminError.textContent = '';
-      showToast('Logged out');
-    });
-
-    // ---------- ADMIN TABS ----------
+    // ============================================================
+    // 15. ADMIN TABS
+    // ============================================================
     document.querySelectorAll('.admin-tab').forEach(tab => {
       tab.addEventListener('click', () => {
         document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
@@ -1170,7 +1248,9 @@
       });
     });
 
-    // ---------- ADMIN: PRODUCT TABLE ----------
+    // ============================================================
+    // 16. ADMIN: PRODUCT TABLE (with saveProducts persistence)
+    // ============================================================
     function renderAdminTable() {
       if (!isAdminLoggedIn) return;
       let html = '';
@@ -1219,6 +1299,7 @@
             const product = PRODUCTS.find(p => p.id === pid);
             if (product) {
               product.image = ev.target.result;
+              saveProducts();
               renderProducts(document.querySelector('.cat-btn.active')?.dataset.category || 'all');
               renderAdminTable();
               showToast(`Image updated for ${product.name}`);
@@ -1248,6 +1329,7 @@
             }
             product[field] = value;
           });
+          saveProducts();
           cart.forEach(item => {
             if (item.productId === pid) {
               item.name = product.name; item.price = product.price; item.unit = product.unit;
@@ -1267,6 +1349,7 @@
           if (!confirm(`Delete "${product.name}"? This cannot be undone.`)) return;
           const idx = PRODUCTS.findIndex(p => p.id === pid);
           if (idx > -1) PRODUCTS.splice(idx, 1);
+          saveProducts();
           cart = cart.filter(item => item.productId !== pid);
           renderProducts(document.querySelector('.cat-btn.active')?.dataset.category || 'all');
           updateCartUI();
@@ -1276,7 +1359,9 @@
       });
     }
 
-    // ---------- ADMIN: ADD PRODUCT ----------
+    // ============================================================
+    // 17. ADMIN: ADD PRODUCT
+    // ============================================================
     addProductBtn.addEventListener('click', () => {
       const name = prompt('Product name:', 'New item');
       if (!name) return;
@@ -1290,12 +1375,15 @@
         id: nextProductId++, name: name.trim(), category: category.trim(), price: price, unit: unit,
         feeEnabled: false, feeMinQty: 12, feeAmount: 50.00, image: null
       });
+      saveProducts();
       renderAdminTable();
       renderProducts(document.querySelector('.cat-btn.active')?.dataset.category || 'all');
       showToast(`Added "${name}"`);
     });
 
-    // ---------- ADMIN: UPLOADED DOCS ----------
+    // ============================================================
+    // 18. ADMIN: UPLOADED DOCS
+    // ============================================================
     async function refreshDocCount() {
       try {
         const uploads = await getAllUploads();
@@ -1378,7 +1466,9 @@
       }
     }
 
-    // ---------- INIT ----------
+    // ============================================================
+    // 19. INIT
+    // ============================================================
     renderProducts('all');
     updateCartUI();
     refreshDocCount();
