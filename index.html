@@ -20,1022 +20,361 @@
       line-height: 1.5;
     }
 
-    .container {
-      max-width: 1300px;
-      margin: 0 auto;
-    }
+    .container { max-width: 1300px; margin: 0 auto; }
 
     /* Header */
     .header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 2rem;
-      border-bottom: 2px solid #d6cdbc;
-      padding-bottom: 1.2rem;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      margin-bottom: 2rem; border-bottom: 2px solid #d6cdbc; padding-bottom: 1.2rem;
     }
-
     .brand h1 {
-      font-size: 2.2rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
+      font-size: 2.2rem; font-weight: 800; letter-spacing: -0.02em;
       background: linear-gradient(135deg, #2c2c2c 0%, #5e3c1c 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      display: inline-block;
-      margin-right: 0.75rem;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      display: inline-block; margin-right: 0.75rem;
     }
-
     .brand .tagline {
-      font-size: 0.9rem;
-      color: #7a6a55;
-      font-weight: 400;
-      letter-spacing: 0.3px;
-      border-left: 2px solid #b8aa94;
-      padding-left: 0.9rem;
+      font-size: 0.9rem; color: #7a6a55; font-weight: 400; letter-spacing: 0.3px;
+      border-left: 2px solid #b8aa94; padding-left: 0.9rem;
     }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-    }
-
+    .header-actions { display: flex; align-items: center; gap: 1rem; }
     .cart-icon {
-      background: #2c2c2c;
-      color: #f7f5f0;
-      padding: 0.6rem 1.2rem;
-      border-radius: 40px;
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.2s;
-      box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+      background: #2c2c2c; color: #f7f5f0; padding: 0.6rem 1.2rem; border-radius: 40px;
+      display: flex; align-items: center; gap: 0.6rem; font-weight: 500; cursor: pointer;
+      transition: all 0.2s; box-shadow: 0 4px 8px rgba(0,0,0,0.05);
     }
-
-    .cart-icon:hover {
-      background: #4a3a2a;
-      transform: translateY(-1px);
-    }
-
+    .cart-icon:hover { background: #4a3a2a; transform: translateY(-1px); }
     .cart-count {
-      background: #e6d9c8;
-      color: #2c2c2c;
-      border-radius: 50%;
-      width: 22px;
-      height: 22px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.8rem;
-      font-weight: 700;
+      background: #e6d9c8; color: #2c2c2c; border-radius: 50%; width: 22px; height: 22px;
+      display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 700;
     }
-
     .admin-toggle {
-      background: transparent;
-      border: 1.5px solid #b38b5d;
-      color: #4a3e31;
-      padding: 0.5rem 1.1rem;
-      border-radius: 40px;
-      font-weight: 600;
-      font-size: 0.8rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-      transition: all 0.15s;
+      background: transparent; border: 1.5px solid #b38b5d; color: #4a3e31;
+      padding: 0.5rem 1.1rem; border-radius: 40px; font-weight: 600; font-size: 0.8rem;
+      cursor: pointer; display: flex; align-items: center; gap: 0.4rem; transition: all 0.15s;
     }
+    .admin-toggle:hover { background: #b38b5d; color: white; }
+    .admin-toggle.active { background: #2c2c2c; border-color: #2c2c2c; color: #f7f5f0; }
 
-    .admin-toggle:hover {
-      background: #b38b5d;
-      color: white;
-    }
-
-    .admin-toggle.active {
-      background: #2c2c2c;
-      border-color: #2c2c2c;
-      color: #f7f5f0;
-    }
-
-    /* Search bar */
-    .search-bar {
-      margin-bottom: 1.8rem;
-      position: relative;
-    }
-
+    /* Search */
+    .search-bar { margin-bottom: 1.8rem; position: relative; }
     .search-bar input {
-      width: 100%;
-      padding: 1rem 1.5rem 1rem 3rem;
-      border-radius: 60px;
-      border: 1.5px solid #d6cdbc;
-      background: #ffffff;
-      font-size: 1rem;
-      color: #1e1e1e;
-      transition: border 0.2s, box-shadow 0.2s;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+      width: 100%; padding: 1rem 1.5rem 1rem 3rem; border-radius: 60px;
+      border: 1.5px solid #d6cdbc; background: #ffffff; font-size: 1rem; color: #1e1e1e;
+      transition: border 0.2s, box-shadow 0.2s; box-shadow: 0 4px 12px rgba(0,0,0,0.02);
     }
-
-    .search-bar input:focus {
-      outline: none;
-      border-color: #b38b5d;
-      box-shadow: 0 4px 16px rgba(179, 139, 93, 0.12);
-    }
-
-    .search-bar i {
-      position: absolute;
-      left: 1.2rem;
-      top: 50%;
-      transform: translateY(-50%);
-      color: #a08d75;
-      font-size: 1.1rem;
-    }
-
+    .search-bar input:focus { outline: none; border-color: #b38b5d; box-shadow: 0 4px 16px rgba(179, 139, 93, 0.12); }
+    .search-bar i { position: absolute; left: 1.2rem; top: 50%; transform: translateY(-50%); color: #a08d75; font-size: 1.1rem; }
     .search-suggestions {
-      position: absolute;
-      top: 100%;
-      left: 0;
-      right: 0;
-      background: #ffffff;
-      border: 1px solid #e8dfd4;
-      border-top: none;
-      border-radius: 0 0 20px 20px;
-      max-height: 250px;
-      overflow-y: auto;
-      z-index: 50;
-      display: none;
+      position: absolute; top: 100%; left: 0; right: 0; background: #ffffff;
+      border: 1px solid #e8dfd4; border-top: none; border-radius: 0 0 20px 20px;
+      max-height: 250px; overflow-y: auto; z-index: 50; display: none;
       box-shadow: 0 12px 24px rgba(0,0,0,0.06);
     }
-
-    .search-suggestions.visible {
-      display: block;
-    }
-
+    .search-suggestions.visible { display: block; }
     .suggestion-item {
-      padding: 0.7rem 1.5rem;
-      cursor: pointer;
-      font-size: 0.9rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      padding: 0.7rem 1.5rem; cursor: pointer; font-size: 0.9rem;
+      display: flex; justify-content: space-between; align-items: center;
       border-bottom: 1px solid #f5f0e9;
     }
-
-    .suggestion-item:hover {
-      background: #f7f3ed;
-    }
-
-    .suggestion-item .suggestion-cat {
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      color: #a08d75;
-      letter-spacing: 0.4px;
-    }
-
-    .no-suggestions {
-      padding: 1rem 1.5rem;
-      color: #a08d75;
-      font-style: italic;
-      font-size: 0.9rem;
-    }
+    .suggestion-item:hover { background: #f7f3ed; }
+    .suggestion-item .suggestion-cat { font-size: 0.7rem; text-transform: uppercase; color: #a08d75; letter-spacing: 0.4px; }
+    .no-suggestions { padding: 1rem 1.5rem; color: #a08d75; font-style: italic; font-size: 0.9rem; }
 
     /* Admin panel */
     .admin-panel {
-      background: #2c2c2c;
-      color: #f7f5f0;
-      border-radius: 20px;
-      padding: 1.5rem 2rem;
-      margin-bottom: 2rem;
-      display: none;
-      border-left: 6px solid #b38b5d;
+      background: #2c2c2c; color: #f7f5f0; border-radius: 20px; padding: 1.5rem 2rem;
+      margin-bottom: 2rem; display: none; border-left: 6px solid #b38b5d;
     }
-
-    .admin-panel.visible {
-      display: block;
-    }
-
-    .admin-panel h3 {
-      font-size: 1.2rem;
-      margin-bottom: 1rem;
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-    }
-
-    .admin-panel h3 i {
-      color: #d9b382;
-    }
-
-    .admin-login {
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
+    .admin-panel.visible { display: block; }
+    .admin-panel h3 { font-size: 1.2rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.6rem; }
+    .admin-panel h3 i { color: #d9b382; }
+    .admin-login { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
     .admin-login input {
-      padding: 0.7rem 1rem;
-      border-radius: 40px;
-      border: 1px solid #5a4d3e;
-      background: #3d352c;
-      color: #f7f5f0;
-      font-size: 0.9rem;
-      min-width: 180px;
+      padding: 0.7rem 1rem; border-radius: 40px; border: 1px solid #5a4d3e;
+      background: #3d352c; color: #f7f5f0; font-size: 0.9rem; min-width: 180px;
     }
-
-    .admin-login input::placeholder {
-      color: #a08d75;
-    }
-
+    .admin-login input::placeholder { color: #a08d75; }
     .admin-login button {
-      background: #b38b5d;
-      border: none;
-      padding: 0.7rem 1.6rem;
-      border-radius: 40px;
-      font-weight: 600;
-      color: #1f1a14;
-      cursor: pointer;
-      transition: background 0.15s;
+      background: #b38b5d; border: none; padding: 0.7rem 1.6rem; border-radius: 40px;
+      font-weight: 600; color: #1f1a14; cursor: pointer; transition: background 0.15s;
     }
-
-    .admin-login button:hover {
-      background: #cfa77a;
-    }
-
-    .admin-login .error-msg {
-      color: #ff9f8a;
-      font-size: 0.85rem;
-      margin-left: 0.5rem;
-    }
-
-    .admin-controls {
-      display: none;
-    }
-
-    .admin-controls.logged-in {
-      display: block;
-    }
-
+    .admin-login button:hover { background: #cfa77a; }
+    .admin-login .error-msg { color: #ff9f8a; font-size: 0.85rem; margin-left: 0.5rem; }
+    .admin-controls { display: none; }
+    .admin-controls.logged-in { display: block; }
     .admin-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 1rem;
-      padding-bottom: 0.8rem;
-      border-bottom: 1px solid #4a3e31;
+      display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between;
+      margin-bottom: 0.8rem; padding-bottom: 0.8rem; border-bottom: 1px solid #4a3e31;
     }
-
-    .admin-toolbar .left {
-      display: flex;
-      align-items: center;
-      gap: 0.8rem;
-      flex-wrap: wrap;
-    }
-
+    .admin-toolbar .left { display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; }
     .admin-toolbar button {
-      background: #b38b5d;
-      border: none;
-      padding: 0.5rem 1.2rem;
-      border-radius: 40px;
-      font-weight: 600;
-      color: #1f1a14;
-      cursor: pointer;
-      font-size: 0.8rem;
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-      transition: background 0.15s;
+      background: #b38b5d; border: none; padding: 0.5rem 1.2rem; border-radius: 40px;
+      font-weight: 600; color: #1f1a14; cursor: pointer; font-size: 0.8rem;
+      display: flex; align-items: center; gap: 0.4rem; transition: background 0.15s;
+    }
+    .admin-toolbar button:hover { background: #cfa77a; }
+    .admin-toolbar .logout-btn { background: transparent; border: 1px solid #a08d75; color: #f7f5f0; }
+    .admin-toolbar .logout-btn:hover { background: #4a3e31; }
+
+    .firebase-badge {
+      background: #4a3e31; color: #d9b382; font-size: 0.7rem; padding: 0.2rem 0.7rem;
+      border-radius: 20px; font-weight: 500; display: inline-flex; align-items: center; gap: 0.3rem;
     }
 
-    .admin-toolbar button:hover {
-      background: #cfa77a;
+    .admin-tabs {
+      display: flex; gap: 0.5rem; margin-bottom: 1rem; border-bottom: 1px solid #4a3e31;
+    }
+    .admin-tab {
+      background: transparent; border: none; color: #a08d75; padding: 0.6rem 1.2rem;
+      font-weight: 600; font-size: 0.85rem; cursor: pointer; border-bottom: 2px solid transparent;
+      transition: all 0.15s; display: flex; align-items: center; gap: 0.4rem;
+    }
+    .admin-tab:hover { color: #f7f5f0; }
+    .admin-tab.active { color: #d9b382; border-bottom-color: #b38b5d; }
+    .admin-tab .tab-count {
+      background: #b38b5d; color: #1f1a14; font-size: 0.7rem; padding: 0.1rem 0.5rem;
+      border-radius: 20px; font-weight: 700;
     }
 
-    .admin-toolbar .logout-btn {
-      background: transparent;
-      border: 1px solid #a08d75;
-      color: #f7f5f0;
+    .admin-table-wrapper { max-height: 440px; overflow-y: auto; margin-top: 0.5rem; }
+    .admin-table-wrapper table, .admin-docs-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    .admin-table-wrapper th, .admin-docs-table th {
+      text-align: left; padding: 0.5rem 0.4rem; color: #c9b9a4; font-weight: 500;
+      border-bottom: 1px solid #4a3e31; position: sticky; top: 0; background: #2c2c2c;
+      font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.3px;
     }
-
-    .admin-toolbar .logout-btn:hover {
-      background: #4a3e31;
-    }
-
-    .admin-table-wrapper {
-      max-height: 460px;
-      overflow-y: auto;
-      margin-top: 0.5rem;
-    }
-
-    .admin-table-wrapper table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.82rem;
-    }
-
-    .admin-table-wrapper th {
-      text-align: left;
-      padding: 0.5rem 0.4rem;
-      color: #c9b9a4;
-      font-weight: 500;
-      border-bottom: 1px solid #4a3e31;
-      position: sticky;
-      top: 0;
-      background: #2c2c2c;
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.3px;
-    }
-
-    .admin-table-wrapper td {
-      padding: 0.5rem 0.4rem;
-      border-bottom: 1px solid #3d352c;
-      vertical-align: middle;
+    .admin-table-wrapper td, .admin-docs-table td {
+      padding: 0.5rem 0.4rem; border-bottom: 1px solid #3d352c; vertical-align: middle;
     }
 
     .admin-table-wrapper input[type="text"],
     .admin-table-wrapper input[type="number"],
     .admin-table-wrapper select {
-      width: 100%;
-      max-width: 100px;
-      padding: 0.3rem 0.5rem;
-      border-radius: 8px;
-      border: 1px solid #5a4d3e;
-      background: #3d352c;
-      color: #f7f5f0;
-      font-size: 0.78rem;
+      width: 100%; max-width: 100px; padding: 0.3rem 0.5rem; border-radius: 8px;
+      border: 1px solid #5a4d3e; background: #3d352c; color: #f7f5f0; font-size: 0.78rem;
     }
-
-    .admin-table-wrapper .small-input {
-      max-width: 60px;
-    }
-
+    .admin-table-wrapper .small-input { max-width: 60px; }
     .admin-table-wrapper .fee-toggle {
-      width: 34px;
-      height: 20px;
-      appearance: none;
-      background: #5a4d3e;
-      border-radius: 20px;
-      position: relative;
-      cursor: pointer;
-      outline: none;
-      transition: background 0.2s;
-      margin: 0;
+      width: 34px; height: 20px; appearance: none; background: #5a4d3e; border-radius: 20px;
+      position: relative; cursor: pointer; outline: none; transition: background 0.2s; margin: 0;
     }
-
-    .admin-table-wrapper .fee-toggle:checked {
-      background: #1f7a4c;
-    }
-
+    .admin-table-wrapper .fee-toggle:checked { background: #1f7a4c; }
     .admin-table-wrapper .fee-toggle::before {
-      content: '';
-      position: absolute;
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      background: white;
-      top: 2px;
-      left: 2px;
-      transition: transform 0.2s;
+      content: ''; position: absolute; width: 16px; height: 16px; border-radius: 50%;
+      background: white; top: 2px; left: 2px; transition: transform 0.2s;
     }
+    .admin-table-wrapper .fee-toggle:checked::before { transform: translateX(14px); }
 
-    .admin-table-wrapper .fee-toggle:checked::before {
-      transform: translateX(14px);
-    }
-
-    .admin-table-wrapper .actions {
-      display: flex;
-      gap: 0.4rem;
-    }
-
+    .admin-table-wrapper .actions { display: flex; gap: 0.4rem; }
     .admin-table-wrapper .actions button {
-      background: transparent;
-      border: none;
-      color: #d9b382;
-      cursor: pointer;
-      font-size: 0.9rem;
-      padding: 4px 6px;
-      border-radius: 6px;
-      transition: background 0.1s;
+      background: transparent; border: none; color: #d9b382; cursor: pointer;
+      font-size: 0.9rem; padding: 4px 6px; border-radius: 6px; transition: background 0.1s;
     }
+    .admin-table-wrapper .actions button:hover { background: #4a3e31; }
+    .admin-table-wrapper .actions button.delete-btn { color: #ff9f8a; }
 
-    .admin-table-wrapper .actions button:hover {
-      background: #4a3e31;
-    }
-
-    .admin-table-wrapper .actions button.delete-btn {
-      color: #ff9f8a;
-    }
-
-    .admin-thumb {
-      width: 36px;
-      height: 36px;
-      border-radius: 8px;
-      object-fit: cover;
-      background: #4a3e31;
-      display: block;
-    }
-
+    .admin-thumb { width: 36px; height: 36px; border-radius: 8px; object-fit: cover; background: #4a3e31; display: block; }
     .admin-thumb-placeholder {
-      width: 36px;
-      height: 36px;
-      border-radius: 8px;
-      background: #4a3e31;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #a08d75;
-      font-size: 0.7rem;
-      cursor: pointer;
+      width: 36px; height: 36px; border-radius: 8px; background: #4a3e31;
+      display: flex; align-items: center; justify-content: center; color: #a08d75;
+      font-size: 0.7rem; cursor: pointer;
     }
+    .admin-thumb-upload { display: none; }
 
-    .admin-thumb-upload {
-      display: none;
+    .admin-docs-table td { font-size: 0.8rem; }
+    .doc-actions { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+    .doc-btn {
+      border: none; padding: 0.35rem 0.8rem; border-radius: 20px; font-size: 0.72rem;
+      font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 0.3rem;
+      transition: background 0.15s;
     }
+    .doc-btn.download { background: #1f7a4c; color: white; }
+    .doc-btn.download:hover { background: #16613c; }
+    .doc-btn.delete { background: transparent; border: 1px solid #a05e4b; color: #ff9f8a; }
+    .doc-btn.delete:hover { background: #4a2a24; }
 
-    .admin-note {
-      font-size: 0.8rem;
-      color: #a08d75;
-      margin-top: 0.8rem;
-      font-style: italic;
+    .empty-docs {
+      text-align: center; padding: 2rem 1rem; color: #a08d75; font-style: italic; font-size: 0.9rem;
     }
+    .empty-docs i { display: block; font-size: 2rem; margin-bottom: 0.6rem; color: #5a4d3e; }
 
-    /* Context & share note */
+    .admin-note { font-size: 0.78rem; color: #a08d75; margin-top: 0.9rem; font-style: italic; line-height: 1.4; }
+    .admin-note strong { color: #d9b382; font-style: normal; }
+
+    /* Context */
     .context-note {
-      background: #efe8de;
-      border-left: 6px solid #b38b5d;
-      padding: 1.2rem 1.8rem;
-      border-radius: 16px;
-      margin-bottom: 2rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      font-size: 0.95rem;
-      color: #4a3e31;
+      background: #efe8de; border-left: 6px solid #b38b5d; padding: 1.2rem 1.8rem;
+      border-radius: 16px; margin-bottom: 2rem; display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: space-between; gap: 1rem; font-size: 0.95rem; color: #4a3e31;
     }
-
     .share-btn {
-      background: #ffffff;
-      border: 1.5px solid #b38b5d;
-      color: #4a3e31;
-      padding: 0.5rem 1.3rem;
-      border-radius: 40px;
-      font-weight: 600;
-      font-size: 0.85rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      transition: all 0.15s;
-      white-space: nowrap;
+      background: #ffffff; border: 1.5px solid #b38b5d; color: #4a3e31; padding: 0.5rem 1.3rem;
+      border-radius: 40px; font-weight: 600; font-size: 0.85rem; cursor: pointer;
+      display: flex; align-items: center; gap: 0.5rem; transition: all 0.15s; white-space: nowrap;
     }
-
-    .share-btn:hover {
-      background: #b38b5d;
-      color: white;
-    }
+    .share-btn:hover { background: #b38b5d; color: white; }
 
     /* Category filter */
-    .category-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-      margin-bottom: 2rem;
-    }
-
+    .category-bar { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 2rem; }
     .cat-btn {
-      background: transparent;
-      border: 1.5px solid #cfc3b2;
-      padding: 0.6rem 1.4rem;
-      border-radius: 40px;
-      font-weight: 500;
-      color: #3d352c;
-      cursor: pointer;
-      transition: all 0.2s;
-      font-size: 0.9rem;
+      background: transparent; border: 1.5px solid #cfc3b2; padding: 0.6rem 1.4rem;
+      border-radius: 40px; font-weight: 500; color: #3d352c; cursor: pointer;
+      transition: all 0.2s; font-size: 0.9rem;
     }
-
-    .cat-btn.active {
-      background: #2c2c2c;
-      border-color: #2c2c2c;
-      color: #f7f5f0;
-    }
-
-    .cat-btn:hover {
-      background: #e3d9cd;
-      border-color: #b8aa94;
-    }
-
-    .cat-btn.active:hover {
-      background: #3f3a34;
-    }
+    .cat-btn.active { background: #2c2c2c; border-color: #2c2c2c; color: #f7f5f0; }
+    .cat-btn:hover { background: #e3d9cd; border-color: #b8aa94; }
+    .cat-btn.active:hover { background: #3f3a34; }
 
     /* Product grid */
     .product-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 1.8rem;
-      margin-bottom: 3.5rem;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.8rem; margin-bottom: 3.5rem;
     }
-
     .product-card {
-      background: #ffffff;
-      border-radius: 24px;
-      padding: 0 0 1.5rem;
+      background: #ffffff; border-radius: 24px; padding: 0 0 1.5rem;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.03), 0 2px 6px rgba(0, 0, 0, 0.02);
-      border: 1px solid #ede7de;
-      transition: transform 0.15s, box-shadow 0.2s;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
+      border: 1px solid #ede7de; transition: transform 0.15s, box-shadow 0.2s;
+      display: flex; flex-direction: column; overflow: hidden;
     }
-
-    .product-card:hover {
-      box-shadow: 0 16px 30px -8px rgba(0, 0, 0, 0.08);
-      transform: translateY(-2px);
-    }
-
+    .product-card:hover { box-shadow: 0 16px 30px -8px rgba(0, 0, 0, 0.08); transform: translateY(-2px); }
     .product-image-wrap {
-      width: 100%;
-      height: 170px;
-      background: #f0eae2;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      position: relative;
+      width: 100%; height: 170px; background: #f0eae2; display: flex;
+      align-items: center; justify-content: center; overflow: hidden; position: relative;
     }
-
-    .product-image-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
+    .product-image-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .product-image-placeholder {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.4rem;
-      color: #b8aa94;
-      font-size: 0.75rem;
+      display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
+      color: #b8aa94; font-size: 0.75rem;
     }
-
-    .product-image-placeholder i {
-      font-size: 2rem;
-      color: #cfc3b2;
-    }
-
-    .product-body {
-      padding: 1.2rem 1.5rem 0;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
-
-    .product-name {
-      font-size: 1.1rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: #1f1a14;
-      margin-bottom: 0.2rem;
-    }
-
-    .product-category {
-      font-size: 0.65rem;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: #9b8b77;
-      font-weight: 600;
-      margin-bottom: 0.6rem;
-    }
-
-    .product-price {
-      font-size: 1.2rem;
-      font-weight: 800;
-      color: #3f2e1e;
-      margin: 0.2rem 0 0.2rem;
-    }
-
-    .product-price small {
-      font-size: 0.75rem;
-      font-weight: 400;
-      color: #7a6a55;
-      margin-left: 4px;
-    }
-
+    .product-image-placeholder i { font-size: 2rem; color: #cfc3b2; }
+    .product-body { padding: 1.2rem 1.5rem 0; display: flex; flex-direction: column; flex: 1; }
+    .product-name { font-size: 1.1rem; font-weight: 700; letter-spacing: -0.02em; color: #1f1a14; margin-bottom: 0.2rem; }
+    .product-category { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.5px; color: #9b8b77; font-weight: 600; margin-bottom: 0.6rem; }
+    .product-price { font-size: 1.2rem; font-weight: 800; color: #3f2e1e; margin: 0.2rem 0 0.2rem; }
+    .product-price small { font-size: 0.75rem; font-weight: 400; color: #7a6a55; margin-left: 4px; }
     .fee-badge {
-      font-size: 0.7rem;
-      color: #b05e4b;
-      background: #fae6e1;
-      border-radius: 20px;
-      padding: 0.2rem 0.65rem;
-      display: inline-block;
-      margin-bottom: 0.5rem;
-      font-weight: 500;
+      font-size: 0.7rem; color: #b05e4b; background: #fae6e1; border-radius: 20px;
+      padding: 0.2rem 0.65rem; display: inline-block; margin-bottom: 0.5rem; font-weight: 500;
     }
-
-    .product-actions {
-      display: flex;
-      gap: 0.5rem;
-      margin-top: auto;
-      flex-wrap: wrap;
-    }
-
+    .product-actions { display: flex; gap: 0.5rem; margin-top: auto; flex-wrap: wrap; }
     .qty-selector {
-      display: flex;
-      align-items: center;
-      border: 1px solid #dbd0c2;
-      border-radius: 40px;
-      overflow: hidden;
-      background: #faf8f5;
-      flex: 1;
-      min-width: 100px;
+      display: flex; align-items: center; border: 1px solid #dbd0c2; border-radius: 40px;
+      overflow: hidden; background: #faf8f5; flex: 1; min-width: 100px;
     }
-
     .qty-selector button {
-      background: transparent;
-      border: none;
-      width: 30px;
-      height: 36px;
-      font-size: 1.1rem;
-      font-weight: 500;
-      color: #4d3e2e;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: background 0.1s;
+      background: transparent; border: none; width: 30px; height: 36px; font-size: 1.1rem;
+      font-weight: 500; color: #4d3e2e; cursor: pointer; display: flex;
+      align-items: center; justify-content: center; transition: background 0.1s;
     }
-
-    .qty-selector button:hover {
-      background: #e6ddd2;
-    }
-
-    .qty-selector span {
-      flex: 1;
-      text-align: center;
-      font-weight: 600;
-      font-size: 0.9rem;
-      color: #2c2c2c;
-    }
-
+    .qty-selector button:hover { background: #e6ddd2; }
+    .qty-selector span { flex: 1; text-align: center; font-weight: 600; font-size: 0.9rem; color: #2c2c2c; }
     .add-to-cart {
-      background: #2c2c2c;
-      color: #fff;
-      border: none;
-      padding: 0 1.2rem;
-      border-radius: 40px;
-      font-weight: 600;
-      font-size: 0.8rem;
-      letter-spacing: 0.3px;
-      cursor: pointer;
-      transition: background 0.15s;
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      height: 36px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      background: #2c2c2c; color: #fff; border: none; padding: 0 1.2rem; border-radius: 40px;
+      font-weight: 600; font-size: 0.8rem; letter-spacing: 0.3px; cursor: pointer;
+      transition: background 0.15s; display: flex; align-items: center; gap: 5px;
+      height: 36px; box-shadow: 0 2px 6px rgba(0,0,0,0.05);
     }
+    .add-to-cart:hover { background: #4d3a28; }
+    .upload-note { font-size: 0.7rem; color: #a08d75; margin-top: 0.6rem; display: flex; align-items: center; gap: 5px; }
 
-    .add-to-cart:hover {
-      background: #4d3a28;
-    }
-
-    .upload-note {
-      font-size: 0.7rem;
-      color: #a08d75;
-      margin-top: 0.6rem;
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    /* Order section */
+    /* Order */
     .order-section {
-      background: #ffffff;
-      border-radius: 28px;
-      padding: 2.2rem 2rem;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.04);
-      border: 1px solid #e8dfd4;
-      margin-top: 2rem;
+      background: #ffffff; border-radius: 28px; padding: 2.2rem 2rem;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.04); border: 1px solid #e8dfd4; margin-top: 2rem;
     }
-
-    .section-title {
-      font-size: 1.6rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 1.5rem;
-      display: flex;
-      align-items: center;
-      gap: 0.8rem;
-    }
-
-    .section-title i {
-      color: #b38b5d;
-      font-size: 1.5rem;
-    }
-
-    .cart-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-bottom: 1.5rem;
-    }
-
+    .section-title { font-size: 1.6rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.8rem; }
+    .section-title i { color: #b38b5d; font-size: 1.5rem; }
+    .cart-table { width: 100%; border-collapse: collapse; margin-bottom: 1.5rem; }
     .cart-table th {
-      text-align: left;
-      padding: 0.8rem 0.2rem;
-      font-weight: 600;
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: #8a7a66;
-      border-bottom: 1px solid #e8dfd4;
+      text-align: left; padding: 0.8rem 0.2rem; font-weight: 600; font-size: 0.8rem;
+      text-transform: uppercase; letter-spacing: 0.5px; color: #8a7a66; border-bottom: 1px solid #e8dfd4;
     }
-
-    .cart-table td {
-      padding: 0.9rem 0.2rem;
-      border-bottom: 1px solid #f0e9e0;
-      font-size: 0.95rem;
-    }
-
-    .cart-table .item-name {
-      font-weight: 500;
-    }
-
-    .cart-table .item-price {
-      font-weight: 500;
-      color: #3f2e1e;
-    }
-
-    .cart-table .fee-row td {
-      font-size: 0.85rem;
-      color: #b05e4b;
-      padding-top: 0.2rem;
-      padding-bottom: 0.2rem;
-      border-bottom: none;
-    }
-
+    .cart-table td { padding: 0.9rem 0.2rem; border-bottom: 1px solid #f0e9e0; font-size: 0.95rem; }
+    .cart-table .item-name { font-weight: 500; }
+    .cart-table .item-price { font-weight: 500; color: #3f2e1e; }
+    .cart-table .fee-row td { font-size: 0.85rem; color: #b05e4b; padding-top: 0.2rem; padding-bottom: 0.2rem; border-bottom: none; }
     .remove-item {
-      background: transparent;
-      border: none;
-      color: #b05e4b;
-      cursor: pointer;
-      font-size: 1rem;
-      padding: 4px 8px;
-      border-radius: 20px;
-      transition: background 0.1s;
+      background: transparent; border: none; color: #b05e4b; cursor: pointer;
+      font-size: 1rem; padding: 4px 8px; border-radius: 20px; transition: background 0.1s;
     }
-
-    .remove-item:hover {
-      background: #fae6e1;
-    }
-
-    .empty-cart {
-      text-align: center;
-      padding: 2rem 0;
-      color: #a08d75;
-      font-style: italic;
-    }
-
+    .remove-item:hover { background: #fae6e1; }
+    .empty-cart { text-align: center; padding: 2rem 0; color: #a08d75; font-style: italic; }
     .cart-total {
-      text-align: right;
-      font-size: 1.2rem;
-      font-weight: 700;
-      margin: 1.5rem 0 1.8rem;
-      padding-top: 0.8rem;
-      border-top: 2px dashed #dbd0c2;
+      text-align: right; font-size: 1.2rem; font-weight: 700; margin: 1.5rem 0 1.8rem;
+      padding-top: 0.8rem; border-top: 2px dashed #dbd0c2;
     }
-
-    .cart-total span {
-      color: #2c2c2c;
-      font-size: 1.6rem;
-      margin-left: 0.5rem;
-    }
+    .cart-total span { color: #2c2c2c; font-size: 1.6rem; margin-left: 0.5rem; }
 
     /* Form */
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.5rem;
-      margin-bottom: 1.8rem;
-    }
-
-    .form-field {
-      display: flex;
-      flex-direction: column;
-      gap: 0.4rem;
-    }
-
-    .form-field label {
-      font-size: 0.8rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      color: #7a6a55;
-    }
-
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.8rem; }
+    .form-field { display: flex; flex-direction: column; gap: 0.4rem; }
+    .form-field label { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; color: #7a6a55; }
     .form-field input, .form-field select, .form-field textarea {
-      padding: 0.8rem 1rem;
-      border: 1px solid #d9cfc1;
-      border-radius: 16px;
-      font-size: 0.95rem;
-      background: #fcfaf8;
-      transition: border 0.15s;
+      padding: 0.8rem 1rem; border: 1px solid #d9cfc1; border-radius: 16px;
+      font-size: 0.95rem; background: #fcfaf8; transition: border 0.15s;
     }
-
-    .form-field input:focus, .form-field select:focus, .form-field textarea:focus {
-      outline: none;
-      border-color: #b38b5d;
-    }
-
-    .form-field.full-width {
-      grid-column: span 2;
-    }
+    .form-field input:focus, .form-field select:focus, .form-field textarea:focus { outline: none; border-color: #b38b5d; }
+    .form-field.full-width { grid-column: span 2; }
 
     .file-upload-wrapper {
-      grid-column: span 2;
-      background: #f6f1ea;
-      padding: 1.4rem;
-      border-radius: 20px;
-      border: 1px dashed #cbbca9;
-      text-align: center;
+      grid-column: span 2; background: #f6f1ea; padding: 1.4rem; border-radius: 20px;
+      border: 1px dashed #cbbca9; text-align: center;
     }
+    .file-upload-wrapper i { font-size: 2rem; color: #a08d75; margin-bottom: 0.5rem; }
+    .file-upload-wrapper input[type="file"] { display: block; margin: 0.8rem auto 0; font-size: 0.85rem; max-width: 280px; }
 
-    .file-upload-wrapper i {
-      font-size: 2rem;
-      color: #a08d75;
-      margin-bottom: 0.5rem;
-    }
-
-    .file-upload-wrapper input[type="file"] {
-      display: block;
-      margin: 0.8rem auto 0;
-      font-size: 0.85rem;
-      max-width: 280px;
-    }
-
-    .delivery-options {
-      display: flex;
-      gap: 1.5rem;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-
+    .delivery-options { display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; }
     .delivery-options label {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-weight: 500;
-      text-transform: none;
-      letter-spacing: 0;
-      font-size: 0.95rem;
-      color: #3d352c;
-      cursor: pointer;
+      display: flex; align-items: center; gap: 0.5rem; font-weight: 500;
+      text-transform: none; letter-spacing: 0; font-size: 0.95rem; color: #3d352c; cursor: pointer;
     }
-
-    .delivery-options input[type="radio"] {
-      accent-color: #2c2c2c;
-      width: 18px;
-      height: 18px;
-    }
+    .delivery-options input[type="radio"] { accent-color: #2c2c2c; width: 18px; height: 18px; }
 
     .payment-info {
-      background: #f0eae2;
-      border-radius: 16px;
-      padding: 1rem 1.5rem;
-      font-size: 0.9rem;
-      color: #4a3e31;
-      margin: 1.5rem 0;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      border-left: 4px solid #b38b5d;
+      background: #f0eae2; border-radius: 16px; padding: 1rem 1.5rem; font-size: 0.9rem;
+      color: #4a3e31; margin: 1.5rem 0; display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: space-between; border-left: 4px solid #b38b5d;
     }
-
-    .payment-info strong {
-      color: #1f1a14;
-    }
+    .payment-info strong { color: #1f1a14; }
 
     .whatsapp-btn {
-      background: #1f7a4c;
-      color: white;
-      border: none;
-      padding: 1.2rem 2.5rem;
-      border-radius: 60px;
-      font-weight: 700;
-      font-size: 1.1rem;
-      letter-spacing: 0.3px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.8rem;
-      width: 100%;
-      cursor: pointer;
-      transition: background 0.15s, transform 0.1s;
-      box-shadow: 0 8px 18px rgba(31, 122, 76, 0.2);
-      margin-top: 1rem;
+      background: #1f7a4c; color: white; border: none; padding: 1.2rem 2.5rem; border-radius: 60px;
+      font-weight: 700; font-size: 1.1rem; letter-spacing: 0.3px; display: flex;
+      align-items: center; justify-content: center; gap: 0.8rem; width: 100%; cursor: pointer;
+      transition: background 0.15s, transform 0.1s; box-shadow: 0 8px 18px rgba(31, 122, 76, 0.2); margin-top: 1rem;
     }
+    .whatsapp-btn:hover { background: #16613c; transform: scale(1.01); }
+    .whatsapp-btn i { font-size: 1.3rem; }
 
-    .whatsapp-btn:hover {
-      background: #16613c;
-      transform: scale(1.01);
-    }
-
-    .whatsapp-btn i {
-      font-size: 1.3rem;
-    }
-
-    .receipt-actions {
-      display: flex;
-      gap: 1rem;
-      margin-top: 1.5rem;
-      flex-wrap: wrap;
-    }
-
+    .receipt-actions { display: flex; gap: 1rem; margin-top: 1.5rem; flex-wrap: wrap; }
     .print-receipt-btn {
-      background: #2c2c2c;
-      color: white;
-      border: none;
-      padding: 0.9rem 2rem;
-      border-radius: 60px;
-      font-weight: 600;
-      font-size: 0.95rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      transition: background 0.15s;
+      background: #2c2c2c; color: white; border: none; padding: 0.9rem 2rem; border-radius: 60px;
+      font-weight: 600; font-size: 0.95rem; cursor: pointer; display: flex;
+      align-items: center; gap: 0.6rem; transition: background 0.15s;
     }
-
-    .print-receipt-btn:hover {
-      background: #4d3a28;
-    }
+    .print-receipt-btn:hover { background: #4d3a28; }
 
     .toast {
-      position: fixed;
-      bottom: 30px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #2c2c2c;
-      color: #f7f5f0;
-      padding: 0.9rem 2rem;
-      border-radius: 40px;
-      font-size: 0.95rem;
-      font-weight: 500;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-      z-index: 1000;
-      opacity: 0;
-      transition: opacity 0.2s;
-      pointer-events: none;
+      position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);
+      background: #2c2c2c; color: #f7f5f0; padding: 0.9rem 2rem; border-radius: 40px;
+      font-size: 0.95rem; font-weight: 500; box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      z-index: 1000; opacity: 0; transition: opacity 0.2s; pointer-events: none;
     }
-
-    .toast.show {
-      opacity: 1;
-    }
+    .toast.show { opacity: 1; }
 
     .footer-note {
-      margin-top: 2.5rem;
-      text-align: center;
-      color: #a08d75;
-      font-size: 0.85rem;
-      border-top: 1px solid #e0d6ca;
-      padding-top: 1.5rem;
+      margin-top: 2.5rem; text-align: center; color: #a08d75; font-size: 0.85rem;
+      border-top: 1px solid #e0d6ca; padding-top: 1.5rem;
     }
 
-    .share-section {
-      margin-top: 1.5rem;
-      text-align: center;
-    }
-
+    .share-section { margin-top: 1.5rem; text-align: center; }
     .share-section .share-btn-large {
-      background: transparent;
-      border: 1.5px solid #b38b5d;
-      color: #4a3e31;
-      padding: 0.9rem 2.2rem;
-      border-radius: 60px;
-      font-weight: 600;
-      font-size: 1rem;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.7rem;
-      transition: all 0.15s;
+      background: transparent; border: 1.5px solid #b38b5d; color: #4a3e31;
+      padding: 0.9rem 2.2rem; border-radius: 60px; font-weight: 600; font-size: 1rem;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 0.7rem; transition: all 0.15s;
     }
-
-    .share-section .share-btn-large:hover {
-      background: #b38b5d;
-      color: white;
-    }
+    .share-section .share-btn-large:hover { background: #b38b5d; color: white; }
 
     @media (max-width: 700px) {
       body { padding: 1.5rem 1rem; }
@@ -1088,50 +427,65 @@
       <div class="admin-toolbar">
         <div class="left">
           <span><i class="fas fa-check-circle" style="color:#6fbf8b;"></i> Logged in as <strong>RUBIX</strong></span>
+          <span class="firebase-badge"><i class="fab fa-google"></i> Firebase Gmail co-admins — coming soon</span>
         </div>
         <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
           <button id="addProductBtn"><i class="fas fa-plus"></i> Add product</button>
           <button class="logout-btn" id="adminLogoutBtn"><i class="fas fa-sign-out-alt"></i> Log out</button>
         </div>
       </div>
-      <div class="admin-table-wrapper" id="adminTableWrapper">
-        <table id="adminProductTable">
-          <thead>
-            <tr>
-              <th>Img</th>
-              <th>Name</th>
-              <th>Category</th>
-              <th>Price</th>
-              <th>Unit</th>
-              <th>Fee on</th>
-              <th>Min qty</th>
-              <th>Fee</th>
-              <th></th>
-            </tr>
-          </thead>
-          <tbody id="adminProductBody">
-            <!-- injected -->
-          </tbody>
-        </table>
+
+      <!-- Tabs -->
+      <div class="admin-tabs">
+        <button class="admin-tab active" data-tab="products">
+          <i class="fas fa-box"></i> Products
+        </button>
+        <button class="admin-tab" data-tab="docs">
+          <i class="fas fa-folder-open"></i> Uploaded docs
+          <span class="tab-count" id="docCount">0</span>
+        </button>
       </div>
-      <p class="admin-note"><i class="fas fa-info-circle"></i> Basic login only. Firebase will replace this for secure protection later.</p>
+
+      <!-- Products tab -->
+      <div class="admin-tab-content" id="tabProducts">
+        <div class="admin-table-wrapper">
+          <table id="adminProductTable">
+            <thead>
+              <tr>
+                <th>Img</th><th>Name</th><th>Category</th><th>Price</th><th>Unit</th>
+                <th>Fee on</th><th>Min qty</th><th>Fee</th><th></th>
+              </tr>
+            </thead>
+            <tbody id="adminProductBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Docs tab -->
+      <div class="admin-tab-content" id="tabDocs" style="display:none;">
+        <div id="adminDocsContainer"></div>
+      </div>
+
+      <p class="admin-note">
+        <strong>Storage note:</strong> Uploaded design files are saved on <em>this</em> device/browser (via IndexedDB) so you can download them from the Uploaded docs tab.<br>
+        <strong>Firebase coming:</strong> Gmail-based admin & co-admin sign-in will sync uploads securely across all devices.
+      </p>
     </div>
   </div>
 
-  <!-- Search bar -->
+  <!-- Search -->
   <div class="search-bar">
     <i class="fas fa-search"></i>
     <input type="text" id="searchInput" placeholder="Search products by name, category, or keyword…" autocomplete="off">
     <div class="search-suggestions" id="searchSuggestions"></div>
   </div>
 
-  <!-- Context + share -->
+  <!-- Context -->
   <div class="context-note">
     <div style="flex: 1;">
       <i class="fas fa-info-circle"></i>
       <strong>Price list for art & print services.</strong>
-      All prices are in GH₵ (Ghana Cedis) or PS (per sheet) as indicated.
-      Admin can update prices, add products, upload images, and set small-quantity fees.
+      Prices in GH₵ (Ghana Cedis) or PS (per sheet). Admin can update prices, add products, upload images, and set small-quantity fees.
       Orders go to WhatsApp: <strong>0509835215</strong>.
     </div>
     <button class="share-btn" id="shareTopBtn">
@@ -1139,7 +493,7 @@
     </button>
   </div>
 
-  <!-- Category filter -->
+  <!-- Categories -->
   <div class="category-bar" id="categoryBar">
     <button class="cat-btn active" data-category="all">All items</button>
     <button class="cat-btn" data-category="Paper">Paper</button>
@@ -1188,8 +542,9 @@
             <i class="fas fa-cloud-upload-alt"></i>
             <input type="file" id="designFile" accept="image/*,.pdf,.ai,.psd,.doc,.docx">
             <p style="font-size:0.75rem; color:#a08d75; margin-top:0.4rem;">
-              Max 10MB. We’ll confirm via WhatsApp.<br>
-              <strong style="color:#b05e4b;">📎 After opening WhatsApp, attach this file in the chat.</strong>
+              Max 10MB. We'll confirm via WhatsApp.<br>
+              <strong style="color:#b05e4b;">📎 Also attach this file in the WhatsApp chat after ordering.</strong><br>
+              <strong style="color:#1f7a4c;">💾 The admin will receive a backup copy in the Uploaded docs tab.</strong>
             </p>
           </div>
         </div>
@@ -1235,7 +590,7 @@
 
 <script>
   (function() {
-    // ---------- PRODUCT CATALOG — images start as null, admin can upload ----------
+    // ---------- PRODUCT CATALOG ----------
     const PRODUCTS = [
       { id: 1, name: 'Art Paper A4', category: 'Paper', price: 1.00, unit: 'GHC', feeEnabled: false, feeMinQty: 12, feeAmount: 50.00, image: null },
       { id: 2, name: 'Art Paper A4 (F&B)', category: 'Paper', price: 1.80, unit: 'PS', feeEnabled: false, feeMinQty: 12, feeAmount: 50.00, image: null },
@@ -1245,13 +600,10 @@
       { id: 6, name: 'Bond Paper A4 (F&B)', category: 'Paper', price: 1.60, unit: 'PS', feeEnabled: false, feeMinQty: 12, feeAmount: 50.00, image: null },
       { id: 7, name: 'Bond Paper A3', category: 'Paper', price: 1.60, unit: 'PS', feeEnabled: false, feeMinQty: 12, feeAmount: 50.00, image: null },
       { id: 8, name: 'Bond Paper A3 (F&B)', category: 'Paper', price: 3.20, unit: 'PS', feeEnabled: false, feeMinQty: 12, feeAmount: 50.00, image: null },
-
       { id: 9, name: 'Sticker Paper A4', category: 'Sticker Paper', price: 2.50, unit: 'PS', feeEnabled: false, feeMinQty: 12, feeAmount: 50.00, image: null },
       { id: 10, name: 'Sticker Paper A3', category: 'Sticker Paper', price: 5.00, unit: 'GHC', feeEnabled: false, feeMinQty: 12, feeAmount: 50.00, image: null },
-
       { id: 11, name: 'Bond', category: 'Letterhead', price: 500.00, unit: 'GHC', feeEnabled: false, feeMinQty: 12, feeAmount: 50.00, image: null },
       { id: 12, name: 'Zeta', category: 'Letterhead', price: 750.00, unit: 'GHC', feeEnabled: false, feeMinQty: 12, feeAmount: 50.00, image: null },
-
       { id: 13, name: 'Art Card A4', category: 'Card', price: 2.30, unit: 'PS', feeEnabled: false, feeMinQty: 12, feeAmount: 50.00, image: null },
       { id: 14, name: 'Art Card A4 (F&B)', category: 'Card', price: 4.60, unit: 'PS', feeEnabled: false, feeMinQty: 12, feeAmount: 50.00, image: null },
       { id: 15, name: 'Matte Card A4', category: 'Card', price: 2.80, unit: 'PS', feeEnabled: false, feeMinQty: 12, feeAmount: 50.00, image: null },
@@ -1262,33 +614,27 @@
       { id: 20, name: 'Photo Card A4 (F&B)', category: 'Card', price: 6.00, unit: 'GHC', feeEnabled: false, feeMinQty: 12, feeAmount: 50.00, image: null },
       { id: 21, name: 'Photo Card A3', category: 'Card', price: 6.00, unit: 'GHC', feeEnabled: false, feeMinQty: 12, feeAmount: 50.00, image: null },
       { id: 22, name: 'Photo Card A3 (F&B)', category: 'Card', price: 12.00, unit: 'GHC', feeEnabled: false, feeMinQty: 12, feeAmount: 50.00, image: null },
-
       { id: 23, name: 'DL', category: 'Envelope', price: 1.20, unit: 'PS', feeEnabled: false, feeMinQty: 12, feeAmount: 50.00, image: null },
       { id: 24, name: 'A6', category: 'Envelope', price: 0.70, unit: 'PS', feeEnabled: false, feeMinQty: 12, feeAmount: 50.00, image: null },
       { id: 25, name: 'A5', category: 'Envelope', price: 1.50, unit: 'PS', feeEnabled: false, feeMinQty: 12, feeAmount: 50.00, image: null },
       { id: 26, name: 'A4', category: 'Envelope', price: 2.00, unit: 'GHC', feeEnabled: false, feeMinQty: 12, feeAmount: 50.00, image: null },
-
       { id: 27, name: '4 Mounted', category: 'Funeral Receipt', price: 15.00, unit: 'GHC', feeEnabled: false, feeMinQty: 12, feeAmount: 50.00, image: null },
       { id: 28, name: '3 Mounted', category: 'Funeral Receipt', price: 19.00, unit: 'GHC', feeEnabled: false, feeMinQty: 12, feeAmount: 50.00, image: null },
-
       { id: 29, name: 'SAV (Square Feet)', category: 'Large Format', price: 2.10, unit: 'PS', feeEnabled: false, feeMinQty: 12, feeAmount: 50.00, image: null },
       { id: 30, name: 'Flexy (Square Feet)', category: 'Large Format', price: 2.30, unit: 'PS', feeEnabled: false, feeMinQty: 12, feeAmount: 50.00, image: null },
       { id: 31, name: 'One Way', category: 'Large Format', price: 6.00, unit: 'GHC', feeEnabled: false, feeMinQty: 12, feeAmount: 50.00, image: null },
       { id: 32, name: 'Reflective', category: 'Large Format', price: 6.00, unit: 'GHC', feeEnabled: false, feeMinQty: 12, feeAmount: 50.00, image: null },
       { id: 33, name: 'Transparent', category: 'Large Format', price: 6.00, unit: 'GHC', feeEnabled: false, feeMinQty: 12, feeAmount: 50.00, image: null },
       { id: 34, name: 'Lamination', category: 'Large Format', price: 1.40, unit: 'PS', feeEnabled: false, feeMinQty: 12, feeAmount: 50.00, image: null },
-
       { id: 35, name: 'A1', category: 'Regular Sizes', price: 11.20, unit: 'PS', feeEnabled: false, feeMinQty: 12, feeAmount: 50.00, image: null },
       { id: 36, name: 'A2', category: 'Regular Sizes', price: 5.60, unit: 'PS', feeEnabled: false, feeMinQty: 12, feeAmount: 50.00, image: null },
       { id: 37, name: 'A3', category: 'Regular Sizes', price: 2.80, unit: 'PS', feeEnabled: false, feeMinQty: 12, feeAmount: 50.00, image: null },
       { id: 38, name: 'A4', category: 'Regular Sizes', price: 1.40, unit: 'PS', feeEnabled: false, feeMinQty: 12, feeAmount: 50.00, image: null },
       { id: 39, name: 'A5', category: 'Regular Sizes', price: 0.70, unit: 'PS', feeEnabled: false, feeMinQty: 12, feeAmount: 50.00, image: null },
       { id: 40, name: 'A6', category: 'Regular Sizes', price: 0.35, unit: 'PS', feeEnabled: false, feeMinQty: 12, feeAmount: 50.00, image: null },
-
       { id: 41, name: 'PP Label', category: 'Print & Cut', price: 7.00, unit: 'PS', feeEnabled: false, feeMinQty: 12, feeAmount: 50.00, image: null },
       { id: 42, name: 'Paper Sticker', category: 'Print & Cut', price: 6.00, unit: 'GHC', feeEnabled: false, feeMinQty: 12, feeAmount: 50.00, image: null },
       { id: 43, name: 'Transparent', category: 'Print & Cut', price: 6.00, unit: 'GHC', feeEnabled: false, feeMinQty: 12, feeAmount: 50.00, image: null },
-
       { id: 44, name: 'Gloss A4', category: 'Lamination', price: 0.70, unit: 'PS', feeEnabled: false, feeMinQty: 12, feeAmount: 50.00, image: null },
       { id: 45, name: 'Gloss A4 (F&B)', category: 'Lamination', price: 1.40, unit: 'PS', feeEnabled: false, feeMinQty: 12, feeAmount: 50.00, image: null },
       { id: 46, name: 'Gloss A3', category: 'Lamination', price: 1.40, unit: 'PS', feeEnabled: false, feeMinQty: 12, feeAmount: 50.00, image: null },
@@ -1299,11 +645,9 @@
       { id: 51, name: 'Matte A3 (F&B)', category: 'Lamination', price: 2.80, unit: 'PS', feeEnabled: false, feeMinQty: 12, feeAmount: 50.00, image: null },
       { id: 52, name: 'Pouch A4', category: 'Lamination', price: 4.00, unit: 'GHC', feeEnabled: false, feeMinQty: 12, feeAmount: 50.00, image: null },
       { id: 53, name: 'Pouch A3', category: 'Lamination', price: 8.00, unit: 'GHC', feeEnabled: false, feeMinQty: 12, feeAmount: 50.00, image: null },
-
       { id: 54, name: 'A4', category: 'DTF', price: 2.70, unit: 'PS', feeEnabled: false, feeMinQty: 12, feeAmount: 50.00, image: null },
       { id: 55, name: 'A3', category: 'DTF', price: 5.40, unit: 'PS', feeEnabled: false, feeMinQty: 12, feeAmount: 50.00, image: null },
       { id: 56, name: 'A2', category: 'DTF', price: 10.80, unit: 'PS', feeEnabled: false, feeMinQty: 12, feeAmount: 50.00, image: null },
-
       { id: 57, name: 'A4', category: 'UV DTF', price: 17.00, unit: 'GHC', feeEnabled: false, feeMinQty: 12, feeAmount: 50.00, image: null },
       { id: 58, name: 'A3', category: 'UV DTF', price: 34.00, unit: 'GHC', feeEnabled: false, feeMinQty: 12, feeAmount: 50.00, image: null }
     ];
@@ -1336,6 +680,60 @@
     const adminLogoutBtn = document.getElementById('adminLogoutBtn');
     const adminProductBody = document.getElementById('adminProductBody');
     const addProductBtn = document.getElementById('addProductBtn');
+    const adminDocsContainer = document.getElementById('adminDocsContainer');
+    const docCountSpan = document.getElementById('docCount');
+
+    // ---------- INDEXEDDB HELPERS (for uploaded docs) ----------
+    const DB_NAME = 'rubixStudioDB';
+    const DB_VERSION = 1;
+    const STORE_NAME = 'uploads';
+
+    function openDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, DB_VERSION);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(STORE_NAME)) {
+            db.createObjectStore(STORE_NAME, { keyPath: 'id', autoIncrement: true });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function addUpload(upload) {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        const store = tx.objectStore(STORE_NAME);
+        const req = store.add(upload);
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function getAllUploads() {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readonly');
+        const store = tx.objectStore(STORE_NAME);
+        const req = store.getAll();
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function deleteUpload(id) {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        const store = tx.objectStore(STORE_NAME);
+        const req = store.delete(id);
+        req.onsuccess = () => resolve();
+        req.onerror = () => reject(req.error);
+      });
+    }
 
     // ---------- HELPERS ----------
     function showToast(msg) {
@@ -1344,8 +742,13 @@
       setTimeout(() => toastMessage.classList.remove('show'), 1800);
     }
 
-    function formatPrice(amount) {
-      return 'GH₵ ' + amount.toFixed(2);
+    function formatPrice(amount) { return 'GH₵ ' + amount.toFixed(2); }
+
+    function formatBytes(bytes) {
+      if (!bytes || bytes === 0) return '0 B';
+      if (bytes < 1024) return bytes + ' B';
+      if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+      return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
     }
 
     function getFeeForItem(item) {
@@ -1355,8 +758,7 @@
     }
 
     function calculateTotals() {
-      let subtotal = 0;
-      let totalFees = 0;
+      let subtotal = 0, totalFees = 0;
       cart.forEach(item => {
         subtotal += item.price * item.quantity;
         totalFees += getFeeForItem(item);
@@ -1365,10 +767,7 @@
     }
 
     function getFilteredProducts(category) {
-      let filtered = category === 'all'
-        ? PRODUCTS
-        : PRODUCTS.filter(p => p.category === category);
-
+      let filtered = category === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.category === category);
       if (searchQuery.trim()) {
         const q = searchQuery.toLowerCase().trim();
         filtered = filtered.filter(p =>
@@ -1383,7 +782,6 @@
     // ---------- RENDER PRODUCTS ----------
     function renderProducts(category = 'all') {
       const filtered = getFilteredProducts(category);
-
       if (filtered.length === 0) {
         productGrid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:3rem; color:#a08d75;">
           <i class="fas fa-search" style="font-size:2rem; margin-bottom:0.8rem; display:block; color:#cfc3b2;"></i>
@@ -1391,7 +789,6 @@
         </div>`;
         return;
       }
-
       let html = '';
       filtered.forEach(product => {
         const cartItem = cart.find(item => item.productId === product.id);
@@ -1399,21 +796,13 @@
         const priceDisplay = product.unit === 'PS'
           ? `${product.price.toFixed(2)} PS`
           : `GH₵ ${product.price.toFixed(2)}`;
-
         let feeBadge = '';
         if (product.feeEnabled) {
           feeBadge = `<div class="fee-badge"><i class="fas fa-exclamation-circle"></i> Below ${product.feeMinQty} pcs: +${formatPrice(product.feeAmount)}</div>`;
         }
-
-        let imageHTML;
-        if (product.image) {
-          imageHTML = `<img src="${product.image}" alt="${product.name}" loading="lazy">`;
-        } else {
-          imageHTML = `<div class="product-image-placeholder">
-            <i class="fas fa-image"></i>
-            <span>No image yet</span>
-          </div>`;
-        }
+        let imageHTML = product.image
+          ? `<img src="${product.image}" alt="${product.name}" loading="lazy">`
+          : `<div class="product-image-placeholder"><i class="fas fa-image"></i><span>No image yet</span></div>`;
 
         html += `
           <div class="product-card" data-product-id="${product.id}">
@@ -1452,24 +841,19 @@
           if (val > 1) { val--; span.textContent = val; }
         });
       });
-
       document.querySelectorAll('.qty-plus').forEach(btn => {
         btn.addEventListener('click', (e) => {
           e.stopPropagation();
           const pid = parseInt(btn.dataset.productId);
           const span = document.getElementById(`qty-${pid}`);
-          let val = parseInt(span.textContent);
-          val++;
-          span.textContent = val;
+          span.textContent = parseInt(span.textContent) + 1;
         });
       });
-
       document.querySelectorAll('.add-to-cart').forEach(btn => {
         btn.addEventListener('click', (e) => {
           e.stopPropagation();
           const pid = parseInt(btn.dataset.productId);
-          const qtySpan = document.getElementById(`qty-${pid}`);
-          const qty = parseInt(qtySpan.textContent);
+          const qty = parseInt(document.getElementById(`qty-${pid}`).textContent);
           addToCart(pid, qty);
         });
       });
@@ -1477,14 +861,10 @@
 
     // ---------- SEARCH ----------
     function renderSearchSuggestions(query) {
-      if (!query.trim()) {
-        searchSuggestions.classList.remove('visible');
-        return;
-      }
+      if (!query.trim()) { searchSuggestions.classList.remove('visible'); return; }
       const q = query.toLowerCase().trim();
       const matches = PRODUCTS.filter(p =>
-        p.name.toLowerCase().includes(q) ||
-        p.category.toLowerCase().includes(q)
+        p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q)
       ).slice(0, 8);
 
       if (matches.length === 0) {
@@ -1498,67 +878,46 @@
         `).join('');
       }
       searchSuggestions.classList.add('visible');
-
       searchSuggestions.querySelectorAll('.suggestion-item').forEach(item => {
         item.addEventListener('click', () => {
-          const name = item.querySelector('span').textContent;
-          searchInput.value = name;
-          searchQuery = name;
+          searchInput.value = item.querySelector('span').textContent;
+          searchQuery = searchInput.value;
           searchSuggestions.classList.remove('visible');
-          renderProducts('all');
           document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
           document.querySelector('.cat-btn[data-category="all"]').classList.add('active');
+          renderProducts('all');
         });
       });
     }
-
     searchInput.addEventListener('input', (e) => {
       searchQuery = e.target.value;
       renderSearchSuggestions(searchQuery);
     });
-
     searchInput.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') {
         searchSuggestions.classList.remove('visible');
         renderProducts(document.querySelector('.cat-btn.active')?.dataset.category || 'all');
       }
     });
-
     document.addEventListener('click', (e) => {
-      if (!e.target.closest('.search-bar')) {
-        searchSuggestions.classList.remove('visible');
-      }
+      if (!e.target.closest('.search-bar')) searchSuggestions.classList.remove('visible');
     });
-
-    searchInput.addEventListener('blur', () => {
-      setTimeout(() => searchSuggestions.classList.remove('visible'), 200);
-    });
-
-    searchInput.addEventListener('focus', () => {
-      if (searchQuery.trim()) renderSearchSuggestions(searchQuery);
-    });
+    searchInput.addEventListener('blur', () => setTimeout(() => searchSuggestions.classList.remove('visible'), 200));
+    searchInput.addEventListener('focus', () => { if (searchQuery.trim()) renderSearchSuggestions(searchQuery); });
 
     // ---------- CART ----------
     function addToCart(productId, quantity) {
       const product = PRODUCTS.find(p => p.id === productId);
       if (!product) return;
-
       const existing = cart.find(item => item.productId === productId);
       if (existing) {
         existing.quantity += quantity;
       } else {
         cart.push({
-          productId: product.id,
-          name: product.name,
-          price: product.price,
-          unit: product.unit,
-          quantity: quantity,
-          feeEnabled: product.feeEnabled,
-          feeMinQty: product.feeMinQty,
-          feeAmount: product.feeAmount
+          productId: product.id, name: product.name, price: product.price, unit: product.unit,
+          quantity: quantity, feeEnabled: product.feeEnabled, feeMinQty: product.feeMinQty, feeAmount: product.feeAmount
         });
       }
-
       updateCartUI();
       showToast(`${quantity} × ${product.name} added`);
     }
@@ -1571,24 +930,14 @@
     }
 
     function updateCartUI() {
-      const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
-      cartCountSpan.textContent = totalItems;
-
+      cartCountSpan.textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
       if (cart.length === 0) {
         cartItemsContainer.innerHTML = `<div class="empty-cart"><i class="fas fa-shopping-basket"></i> Your cart is empty. Add something.</div>`;
         cartTotalDisplay.textContent = `Total: GH₵ 0.00`;
         return;
       }
-
       const { subtotal, totalFees, grandTotal } = calculateTotals();
-
-      let html = `
-        <table class="cart-table">
-          <thead>
-            <tr><th>Item</th><th>Qty</th><th>Price</th><th></th></tr>
-          </thead>
-          <tbody>
-      `;
+      let html = `<table class="cart-table"><thead><tr><th>Item</th><th>Qty</th><th>Price</th><th></th></tr></thead><tbody>`;
       cart.forEach(item => {
         const lineSubtotal = item.price * item.quantity;
         const displayPrice = item.unit === 'PS' ? `${lineSubtotal.toFixed(2)} PS` : `GH₵ ${lineSubtotal.toFixed(2)}`;
@@ -1599,35 +948,20 @@
             <td>${item.quantity}</td>
             <td class="item-price">${displayPrice}</td>
             <td><button class="remove-item" data-product-id="${item.productId}"><i class="fas fa-trash-alt"></i></button></td>
-          </tr>
-        `;
+          </tr>`;
         if (fee > 0) {
-          html += `
-            <tr class="fee-row">
-              <td colspan="2"><i class="fas fa-exclamation-circle"></i> Small-quantity fee (below ${item.feeMinQty} pcs)</td>
-              <td>${formatPrice(fee)}</td>
-              <td></td>
-            </tr>
-          `;
+          html += `<tr class="fee-row"><td colspan="2"><i class="fas fa-exclamation-circle"></i> Small-quantity fee (below ${item.feeMinQty} pcs)</td><td>${formatPrice(fee)}</td><td></td></tr>`;
         }
       });
       html += `</tbody></table>`;
       cartItemsContainer.innerHTML = html;
-
-      cartTotalDisplay.innerHTML = `
-        Subtotal: ${formatPrice(subtotal)}${totalFees > 0 ? ` + fees: ${formatPrice(totalFees)}` : ''}<br>
-        Total: <span>${formatPrice(grandTotal)}</span>
-      `;
-
+      cartTotalDisplay.innerHTML = `Subtotal: ${formatPrice(subtotal)}${totalFees > 0 ? ` + fees: ${formatPrice(totalFees)}` : ''}<br>Total: <span>${formatPrice(grandTotal)}</span>`;
       document.querySelectorAll('.remove-item').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-          const pid = parseInt(btn.dataset.productId);
-          removeFromCart(pid);
-        });
+        btn.addEventListener('click', () => removeFromCart(parseInt(btn.dataset.productId)));
       });
     }
 
-    // ---------- CATEGORY FILTER ----------
+    // ---------- CATEGORY ----------
     categoryBar.addEventListener('click', (e) => {
       const btn = e.target.closest('.cat-btn');
       if (!btn) return;
@@ -1636,16 +970,15 @@
       renderProducts(btn.dataset.category);
     });
 
-    // ---------- ORDER SUBMISSION (WhatsApp + file instruction) ----------
+    // ---------- ORDER SUBMISSION + SAVE FILE ----------
     document.getElementById('sendOrderBtn').addEventListener('click', function(e) {
       e.preventDefault();
-
       const name = document.getElementById('fullName').value.trim();
       const phone = document.getElementById('phoneNumber').value.trim();
       const address = document.getElementById('addressNote').value.trim();
       const fileInput = document.getElementById('designFile');
-      const file = fileInput.files.length > 0 ? fileInput.files[0].name : 'No file attached';
-      const hasFile = fileInput.files.length > 0;
+      const fileObj = fileInput.files.length > 0 ? fileInput.files[0] : null;
+      const fileName = fileObj ? fileObj.name : 'No file attached';
       const fulfilment = document.querySelector('input[name="fulfilment"]:checked').value;
 
       if (!name) { showToast('Please enter your full name'); return; }
@@ -1654,37 +987,55 @@
 
       const { subtotal, totalFees, grandTotal } = calculateTotals();
 
-      let message = `*NEW ORDER — Rubix Studios Print*\n\n`;
-      message += `*Customer:* ${name}\n`;
-      message += `*Phone:* ${phone}\n`;
-      message += `*Fulfilment:* ${fulfilment}\n`;
-      message += `*Address/Note:* ${address || '—'}\n`;
-      message += `*Design file:* ${file}\n\n`;
-      message += `*ORDER ITEMS:*\n`;
+      // Build order summary string (also stored with the file)
+      let itemsSummary = '';
       cart.forEach(item => {
         const lineSubtotal = item.price * item.quantity;
         const displayPrice = item.unit === 'PS' ? `${lineSubtotal.toFixed(2)} PS` : `GH₵ ${lineSubtotal.toFixed(2)}`;
-        message += `• ${item.name} × ${item.quantity} — ${displayPrice}\n`;
+        itemsSummary += `${item.name} × ${item.quantity} (${item.unit}) — ${displayPrice}\n`;
         const fee = getFeeForItem(item);
-        if (fee > 0) {
-          message += `   ⚠ Small-quantity fee (below ${item.feeMinQty} pcs): ${formatPrice(fee)}\n`;
-        }
+        if (fee > 0) itemsSummary += `   ⚠ Small-quantity fee: ${formatPrice(fee)}\n`;
       });
-      message += `\n*Subtotal: ${formatPrice(subtotal)}*`;
+
+      // Build WhatsApp message
+      let message = `*NEW ORDER — Rubix Studios Print*\n\n`;
+      message += `*Customer:* ${name}\n*Phone:* ${phone}\n*Fulfilment:* ${fulfilment}\n`;
+      message += `*Address/Note:* ${address || '—'}\n*Design file:* ${fileName}\n\n`;
+      message += `*ORDER ITEMS:*\n${itemsSummary}\n`;
+      message += `*Subtotal: ${formatPrice(subtotal)}*`;
       if (totalFees > 0) message += `\n*Small-quantity fees: ${formatPrice(totalFees)}*`;
       message += `\n*TOTAL: ${formatPrice(grandTotal)}*\n\n`;
-
-      if (hasFile) {
-        message += `📎 *Please attach your design file* ("${file}") in this WhatsApp chat to complete the order.\n\n`;
-      }
+      if (fileObj) message += `📎 *Please attach your design file* ("${fileName}") in this WhatsApp chat.\n\n`;
       message += `Please send payment details. Thank you!`;
 
       const waNumber = '233509835215';
       const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`;
+
+      // Open WhatsApp first (direct gesture, avoids popup blocking)
       window.open(waUrl, '_blank');
 
-      if (hasFile) {
-        showToast('WhatsApp opened — attach your design file in the chat to send it.');
+      // Save file to IndexedDB for admin console
+      if (fileObj) {
+        addUpload({
+          fileName: fileObj.name,
+          fileType: fileObj.type,
+          fileSize: fileObj.size,
+          fileBlob: fileObj,
+          customerName: name,
+          customerPhone: phone,
+          fulfilment: fulfilment,
+          address: address,
+          orderSummary: itemsSummary,
+          total: grandTotal,
+          date: new Date().toISOString()
+        }).then(() => {
+          refreshDocCount();
+          if (isAdminLoggedIn) renderAdminDocs();
+          showToast('Design saved for admin — also attach it in WhatsApp.');
+        }).catch(err => {
+          console.error('Save failed:', err);
+          showToast('WhatsApp opened — please attach file in chat.');
+        });
       } else {
         showToast('Opening WhatsApp… complete your order there.');
       }
@@ -1692,10 +1043,7 @@
 
     // ---------- PRINT RECEIPT ----------
     document.getElementById('printReceiptBtn').addEventListener('click', function() {
-      if (cart.length === 0) {
-        showToast('Cart is empty — nothing to print');
-        return;
-      }
+      if (cart.length === 0) { showToast('Cart is empty — nothing to print'); return; }
       const { subtotal, totalFees, grandTotal } = calculateTotals();
       const name = document.getElementById('fullName').value.trim() || '—';
       const phone = document.getElementById('phoneNumber').value.trim() || '—';
@@ -1706,26 +1054,22 @@
       const now = new Date().toLocaleString();
 
       let receiptHTML = `
-        <html>
-        <head>
-          <title>Rubix Studios Print · Receipt</title>
-          <style>
-            body { font-family: 'Inter', Arial, sans-serif; padding: 2rem; max-width: 700px; margin: 0 auto; color: #1e1e1e; }
-            h1 { font-size: 1.6rem; margin-bottom: 0.2rem; }
-            .sub { color: #7a6a55; font-size: 0.9rem; margin-bottom: 1.5rem; }
-            hr { border: none; border-top: 1px dashed #ccc; margin: 1rem 0; }
-            table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
-            th, td { text-align: left; padding: 0.5rem 0.2rem; font-size: 0.9rem; border-bottom: 1px solid #eee; }
-            th { color: #7a6a55; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.4px; }
-            .fee-line { color: #b05e4b; font-size: 0.85rem; }
-            .totals { text-align: right; margin-top: 1rem; font-size: 1rem; }
-            .totals strong { font-size: 1.3rem; }
-            .meta { display: flex; flex-wrap: wrap; gap: 1.5rem; font-size: 0.9rem; margin-bottom: 1rem; }
-            .meta span { color: #7a6a55; }
-            .footer { margin-top: 2rem; font-size: 0.8rem; color: #a08d75; text-align: center; }
-          </style>
-        </head>
-        <body>
+        <html><head><title>Rubix Studios Print · Receipt</title>
+        <style>
+          body { font-family: 'Inter', Arial, sans-serif; padding: 2rem; max-width: 700px; margin: 0 auto; color: #1e1e1e; }
+          h1 { font-size: 1.6rem; margin-bottom: 0.2rem; }
+          .sub { color: #7a6a55; font-size: 0.9rem; margin-bottom: 1.5rem; }
+          hr { border: none; border-top: 1px dashed #ccc; margin: 1rem 0; }
+          table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+          th, td { text-align: left; padding: 0.5rem 0.2rem; font-size: 0.9rem; border-bottom: 1px solid #eee; }
+          th { color: #7a6a55; font-size: 0.75rem; text-transform: uppercase; }
+          .fee-line { color: #b05e4b; font-size: 0.85rem; }
+          .totals { text-align: right; margin-top: 1rem; }
+          .totals strong { font-size: 1.3rem; }
+          .meta { display: flex; flex-wrap: wrap; gap: 1.5rem; font-size: 0.9rem; margin-bottom: 1rem; }
+          .meta span { color: #7a6a55; }
+          .footer { margin-top: 2rem; font-size: 0.8rem; color: #a08d75; text-align: center; }
+        </style></head><body>
           <h1>RUBIX STUDIOS PRINT</h1>
           <div class="sub">art · print · custom · 0509835215</div>
           <hr>
@@ -1738,34 +1082,22 @@
             <div><span>Date:</span> ${now}</div>
           </div>
           <hr>
-          <table>
-            <thead>
-              <tr><th>Item</th><th>Qty</th><th>Line total</th></tr>
-            </thead>
-            <tbody>
-      `;
+          <table><thead><tr><th>Item</th><th>Qty</th><th>Line total</th></tr></thead><tbody>`;
       cart.forEach(item => {
         const lineSubtotal = item.price * item.quantity;
         const displayPrice = item.unit === 'PS' ? `${lineSubtotal.toFixed(2)} PS` : `GH₵ ${lineSubtotal.toFixed(2)}`;
         receiptHTML += `<tr><td>${item.name} <span style="font-size:0.75rem;color:#8a7a66;">(${item.unit})</span></td><td>${item.quantity}</td><td>${displayPrice}</td></tr>`;
         const fee = getFeeForItem(item);
-        if (fee > 0) {
-          receiptHTML += `<tr class="fee-line"><td colspan="2">⚠ Small-quantity fee (below ${item.feeMinQty} pcs)</td><td>${formatPrice(fee)}</td></tr>`;
-        }
+        if (fee > 0) receiptHTML += `<tr class="fee-line"><td colspan="2">⚠ Small-quantity fee (below ${item.feeMinQty} pcs)</td><td>${formatPrice(fee)}</td></tr>`;
       });
-      receiptHTML += `
-            </tbody>
-          </table>
+      receiptHTML += `</tbody></table>
           <div class="totals">
             <div>Subtotal: ${formatPrice(subtotal)}</div>
             ${totalFees > 0 ? `<div>Small-quantity fees: ${formatPrice(totalFees)}</div>` : ''}
             <div><strong>Total: ${formatPrice(grandTotal)}</strong></div>
           </div>
           <div class="footer">Thank you for choosing Rubix Studios Print. Payment details will be shared via WhatsApp.</div>
-        </body>
-        </html>
-      `;
-
+        </body></html>`;
       const printWindow = window.open('', '_blank');
       printWindow.document.write(receiptHTML);
       printWindow.document.close();
@@ -1773,56 +1105,42 @@
       setTimeout(() => printWindow.print(), 300);
     });
 
-    // ---------- SHARE BUTTONS ----------
+    // ---------- SHARE ----------
     function shareOptions() {
       const shareText = `Check out Rubix Studios Print — art & print price list. Order via WhatsApp: 0509835215.`;
       if (navigator.share) {
-        navigator.share({
-          title: 'Rubix Studios Print',
-          text: shareText,
-          url: window.location.href
-        }).catch(() => fallbackShare(shareText));
-      } else {
-        fallbackShare(shareText);
-      }
+        navigator.share({ title: 'Rubix Studios Print', text: shareText, url: window.location.href })
+          .catch(() => fallbackShare(shareText));
+      } else fallbackShare(shareText);
     }
-
     function fallbackShare(text) {
-      navigator.clipboard.writeText(text).then(() => {
-        showToast('Link and info copied — share it anywhere!');
-      }).catch(() => {
-        showToast('Share via WhatsApp: 0509835215');
-      });
+      navigator.clipboard.writeText(text)
+        .then(() => showToast('Link copied — share it anywhere!'))
+        .catch(() => showToast('Share via WhatsApp: 0509835215'));
     }
-
     document.getElementById('shareTopBtn').addEventListener('click', shareOptions);
     document.getElementById('shareBottomBtn').addEventListener('click', shareOptions);
 
-    // ---------- CART ICON SCROLL ----------
+    // ---------- CART ICON ----------
     document.getElementById('cartIcon').addEventListener('click', () => {
       document.getElementById('orderSection').scrollIntoView({ behavior: 'smooth' });
     });
 
     // ---------- ADMIN LOGIN ----------
     adminToggle.addEventListener('click', () => {
-      if (adminPanel.classList.contains('visible')) {
-        adminPanel.classList.remove('visible');
-        adminToggle.classList.remove('active');
-      } else {
-        adminPanel.classList.add('visible');
-        adminToggle.classList.add('active');
-      }
+      adminPanel.classList.toggle('visible');
+      adminToggle.classList.toggle('active');
     });
 
     adminLoginBtn.addEventListener('click', () => {
-      const user = adminUser.value.trim();
-      const pass = adminPass.value;
-      if (user === 'RUBIX' && pass === '123456789') {
+      if (adminUser.value.trim() === 'RUBIX' && adminPass.value === '123456789') {
         isAdminLoggedIn = true;
         adminError.textContent = '';
         adminLogin.style.display = 'none';
         adminControls.classList.add('logged-in');
         renderAdminTable();
+        refreshDocCount();
+        renderAdminDocs();
         showToast('Welcome, admin RUBIX');
       } else {
         adminError.textContent = 'Invalid username or password';
@@ -1840,6 +1158,18 @@
       showToast('Logged out');
     });
 
+    // ---------- ADMIN TABS ----------
+    document.querySelectorAll('.admin-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const target = tab.dataset.tab;
+        document.getElementById('tabProducts').style.display = target === 'products' ? 'block' : 'none';
+        document.getElementById('tabDocs').style.display = target === 'docs' ? 'block' : 'none';
+        if (target === 'docs') renderAdminDocs();
+      });
+    });
+
     // ---------- ADMIN: PRODUCT TABLE ----------
     function renderAdminTable() {
       if (!isAdminLoggedIn) return;
@@ -1848,22 +1178,16 @@
         const thumbHTML = p.image
           ? `<img src="${p.image}" class="admin-thumb" alt="thumb">`
           : `<div class="admin-thumb-placeholder" title="Click to upload image" data-product-id="${p.id}"><i class="fas fa-upload"></i></div>`;
-
         html += `
           <tr data-product-id="${p.id}">
-            <td>
-              ${thumbHTML}
-              <input type="file" class="admin-thumb-upload" accept="image/*" data-product-id="${p.id}" style="display:none;">
-            </td>
+            <td>${thumbHTML}<input type="file" class="admin-thumb-upload" accept="image/*" data-product-id="${p.id}" style="display:none;"></td>
             <td><input type="text" class="admin-input" data-field="name" data-product-id="${p.id}" value="${p.name.replace(/"/g, '&quot;')}"></td>
             <td><input type="text" class="admin-input" data-field="category" data-product-id="${p.id}" value="${p.category}"></td>
             <td><input type="number" step="0.01" class="admin-input" data-field="price" data-product-id="${p.id}" value="${p.price}"></td>
-            <td>
-              <select class="admin-input" data-field="unit" data-product-id="${p.id}">
-                <option value="GHC" ${p.unit === 'GHC' ? 'selected' : ''}>GHC</option>
-                <option value="PS" ${p.unit === 'PS' ? 'selected' : ''}>PS</option>
-              </select>
-            </td>
+            <td><select class="admin-input" data-field="unit" data-product-id="${p.id}">
+              <option value="GHC" ${p.unit === 'GHC' ? 'selected' : ''}>GHC</option>
+              <option value="PS" ${p.unit === 'PS' ? 'selected' : ''}>PS</option>
+            </select></td>
             <td><input type="checkbox" class="fee-toggle" data-field="feeEnabled" data-product-id="${p.id}" ${p.feeEnabled ? 'checked' : ''}></td>
             <td><input type="number" min="1" step="1" class="admin-input small-input" data-field="feeMinQty" data-product-id="${p.id}" value="${p.feeMinQty}"></td>
             <td><input type="number" min="0" step="0.01" class="admin-input small-input" data-field="feeAmount" data-product-id="${p.id}" value="${p.feeAmount}"></td>
@@ -1871,8 +1195,7 @@
               <button class="save-row" data-product-id="${p.id}" title="Save"><i class="fas fa-save"></i></button>
               <button class="delete-btn" data-product-id="${p.id}" title="Delete"><i class="fas fa-trash-alt"></i></button>
             </td>
-          </tr>
-        `;
+          </tr>`;
       });
       adminProductBody.innerHTML = html;
       attachAdminEvents();
@@ -1886,13 +1209,11 @@
           if (fileInput) fileInput.click();
         });
       });
-
       adminProductBody.querySelectorAll('.admin-thumb-upload').forEach(fileInput => {
-        fileInput.addEventListener('change', (e) => {
+        fileInput.addEventListener('change', () => {
           const pid = parseInt(fileInput.dataset.productId);
           const file = fileInput.files[0];
           if (!file) return;
-
           const reader = new FileReader();
           reader.onload = (ev) => {
             const product = PRODUCTS.find(p => p.id === pid);
@@ -1906,22 +1227,18 @@
           reader.readAsDataURL(file);
         });
       });
-
       adminProductBody.querySelectorAll('.save-row').forEach(btn => {
         btn.addEventListener('click', () => {
           const pid = parseInt(btn.dataset.productId);
           const product = PRODUCTS.find(p => p.id === pid);
           if (!product) return;
-
           const row = btn.closest('tr');
-          const inputs = row.querySelectorAll('.admin-input, .fee-toggle');
-          inputs.forEach(input => {
+          row.querySelectorAll('.admin-input, .fee-toggle').forEach(input => {
             const field = input.dataset.field;
             let value;
             if (input.type === 'checkbox') value = input.checked;
             else if (input.type === 'number') value = parseFloat(input.value);
             else value = input.value.trim();
-
             if (field === 'price' || field === 'feeAmount') {
               if (isNaN(value) || value < 0) { showToast('Invalid number'); return; }
             }
@@ -1931,31 +1248,23 @@
             }
             product[field] = value;
           });
-
           cart.forEach(item => {
             if (item.productId === pid) {
-              item.name = product.name;
-              item.price = product.price;
-              item.unit = product.unit;
-              item.feeEnabled = product.feeEnabled;
-              item.feeMinQty = product.feeMinQty;
-              item.feeAmount = product.feeAmount;
+              item.name = product.name; item.price = product.price; item.unit = product.unit;
+              item.feeEnabled = product.feeEnabled; item.feeMinQty = product.feeMinQty; item.feeAmount = product.feeAmount;
             }
           });
-
           renderProducts(document.querySelector('.cat-btn.active')?.dataset.category || 'all');
           updateCartUI();
           showToast(`Saved ${product.name}`);
         });
       });
-
       adminProductBody.querySelectorAll('.delete-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           const pid = parseInt(btn.dataset.productId);
           const product = PRODUCTS.find(p => p.id === pid);
           if (!product) return;
           if (!confirm(`Delete "${product.name}"? This cannot be undone.`)) return;
-
           const idx = PRODUCTS.findIndex(p => p.id === pid);
           if (idx > -1) PRODUCTS.splice(idx, 1);
           cart = cart.filter(item => item.productId !== pid);
@@ -1977,27 +1286,102 @@
       const price = parseFloat(priceStr);
       if (isNaN(price) || price < 0) { showToast('Invalid price'); return; }
       const unit = prompt('Unit — type GHC or PS:', 'GHC').toUpperCase() === 'PS' ? 'PS' : 'GHC';
-
-      const newProduct = {
-        id: nextProductId++,
-        name: name.trim(),
-        category: category.trim(),
-        price: price,
-        unit: unit,
-        feeEnabled: false,
-        feeMinQty: 12,
-        feeAmount: 50.00,
-        image: null
-      };
-      PRODUCTS.push(newProduct);
+      PRODUCTS.push({
+        id: nextProductId++, name: name.trim(), category: category.trim(), price: price, unit: unit,
+        feeEnabled: false, feeMinQty: 12, feeAmount: 50.00, image: null
+      });
       renderAdminTable();
       renderProducts(document.querySelector('.cat-btn.active')?.dataset.category || 'all');
-      showToast(`Added "${newProduct.name}"`);
+      showToast(`Added "${name}"`);
     });
+
+    // ---------- ADMIN: UPLOADED DOCS ----------
+    async function refreshDocCount() {
+      try {
+        const uploads = await getAllUploads();
+        docCountSpan.textContent = uploads.length;
+      } catch (err) {
+        docCountSpan.textContent = '0';
+      }
+    }
+
+    async function renderAdminDocs() {
+      if (!isAdminLoggedIn) return;
+      try {
+        const uploads = await getAllUploads();
+        uploads.sort((a, b) => new Date(b.date) - new Date(a.date));
+        docCountSpan.textContent = uploads.length;
+
+        if (uploads.length === 0) {
+          adminDocsContainer.innerHTML = `<div class="empty-docs">
+            <i class="fas fa-folder-open"></i>
+            No uploaded documents yet. When a client attaches a design with an order, it will appear here for download.
+          </div>`;
+          return;
+        }
+
+        let html = `<table class="admin-docs-table"><thead><tr>
+          <th>Date</th><th>Customer</th><th>Phone</th><th>File</th><th>Size</th><th>Actions</th>
+        </tr></thead><tbody>`;
+        uploads.forEach(u => {
+          html += `<tr>
+            <td>${new Date(u.date).toLocaleString()}</td>
+            <td>${u.customerName || '—'}</td>
+            <td>${u.customerPhone || '—'}</td>
+            <td>${u.fileName || 'file'}</td>
+            <td>${formatBytes(u.fileSize)}</td>
+            <td>
+              <div class="doc-actions">
+                <button class="doc-btn download" data-id="${u.id}"><i class="fas fa-download"></i> Download</button>
+                <button class="doc-btn delete" data-id="${u.id}"><i class="fas fa-trash-alt"></i> Delete</button>
+              </div>
+            </td>
+          </tr>`;
+        });
+        html += `</tbody></table>`;
+        adminDocsContainer.innerHTML = html;
+
+        adminDocsContainer.querySelectorAll('.doc-btn.download').forEach(btn => {
+          btn.addEventListener('click', () => downloadUpload(parseInt(btn.dataset.id)));
+        });
+        adminDocsContainer.querySelectorAll('.doc-btn.delete').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            if (!confirm('Delete this document permanently? Clients will need to resend it via WhatsApp.')) return;
+            await deleteUpload(parseInt(btn.dataset.id));
+            renderAdminDocs();
+            showToast('Document deleted');
+          });
+        });
+      } catch (err) {
+        console.error(err);
+        adminDocsContainer.innerHTML = `<div class="empty-docs">Error loading documents.</div>`;
+      }
+    }
+
+    async function downloadUpload(id) {
+      try {
+        const uploads = await getAllUploads();
+        const upload = uploads.find(u => u.id === id);
+        if (!upload || !upload.fileBlob) { showToast('File not found'); return; }
+        const url = URL.createObjectURL(upload.fileBlob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = upload.fileName || 'design-file';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+        showToast('Download started');
+      } catch (err) {
+        console.error(err);
+        showToast('Download failed');
+      }
+    }
 
     // ---------- INIT ----------
     renderProducts('all');
     updateCartUI();
+    refreshDocCount();
   })();
 </script>
 </body>
