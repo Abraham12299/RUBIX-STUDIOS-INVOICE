@@ -1187,7 +1187,10 @@
           <div class="file-upload-wrapper">
             <i class="fas fa-cloud-upload-alt"></i>
             <input type="file" id="designFile" accept="image/*,.pdf,.ai,.psd,.doc,.docx">
-            <p style="font-size:0.75rem; color:#a08d75; margin-top:0.4rem;">Max 10MB. We’ll confirm via WhatsApp.</p>
+            <p style="font-size:0.75rem; color:#a08d75; margin-top:0.4rem;">
+              Max 10MB. We’ll confirm via WhatsApp.<br>
+              <strong style="color:#b05e4b;">📎 After opening WhatsApp, attach this file in the chat.</strong>
+            </p>
           </div>
         </div>
       </div>
@@ -1361,7 +1364,6 @@
       return { subtotal, totalFees, grandTotal: subtotal + totalFees };
     }
 
-    // filter products by search + category
     function getFilteredProducts(category) {
       let filtered = category === 'all'
         ? PRODUCTS
@@ -1497,7 +1499,6 @@
       }
       searchSuggestions.classList.add('visible');
 
-      // click suggestion → filter by that product name
       searchSuggestions.querySelectorAll('.suggestion-item').forEach(item => {
         item.addEventListener('click', () => {
           const name = item.querySelector('span').textContent;
@@ -1505,7 +1506,6 @@
           searchQuery = name;
           searchSuggestions.classList.remove('visible');
           renderProducts('all');
-          // also reset category to all so the item shows
           document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
           document.querySelector('.cat-btn[data-category="all"]').classList.add('active');
         });
@@ -1524,14 +1524,12 @@
       }
     });
 
-    // Hide suggestions when clicking outside
     document.addEventListener('click', (e) => {
       if (!e.target.closest('.search-bar')) {
         searchSuggestions.classList.remove('visible');
       }
     });
 
-    // when search input loses focus (after a small delay), hide
     searchInput.addEventListener('blur', () => {
       setTimeout(() => searchSuggestions.classList.remove('visible'), 200);
     });
@@ -1638,7 +1636,7 @@
       renderProducts(btn.dataset.category);
     });
 
-    // ---------- ORDER SUBMISSION ----------
+    // ---------- ORDER SUBMISSION (WhatsApp + file instruction) ----------
     document.getElementById('sendOrderBtn').addEventListener('click', function(e) {
       e.preventDefault();
 
@@ -1647,6 +1645,7 @@
       const address = document.getElementById('addressNote').value.trim();
       const fileInput = document.getElementById('designFile');
       const file = fileInput.files.length > 0 ? fileInput.files[0].name : 'No file attached';
+      const hasFile = fileInput.files.length > 0;
       const fulfilment = document.querySelector('input[name="fulfilment"]:checked').value;
 
       if (!name) { showToast('Please enter your full name'); return; }
@@ -1674,12 +1673,21 @@
       message += `\n*Subtotal: ${formatPrice(subtotal)}*`;
       if (totalFees > 0) message += `\n*Small-quantity fees: ${formatPrice(totalFees)}*`;
       message += `\n*TOTAL: ${formatPrice(grandTotal)}*\n\n`;
+
+      if (hasFile) {
+        message += `📎 *Please attach your design file* ("${file}") in this WhatsApp chat to complete the order.\n\n`;
+      }
       message += `Please send payment details. Thank you!`;
 
       const waNumber = '233509835215';
       const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`;
       window.open(waUrl, '_blank');
-      showToast('Opening WhatsApp… complete your order there.');
+
+      if (hasFile) {
+        showToast('WhatsApp opened — attach your design file in the chat to send it.');
+      } else {
+        showToast('Opening WhatsApp… complete your order there.');
+      }
     });
 
     // ---------- PRINT RECEIPT ----------
@@ -1693,6 +1701,8 @@
       const phone = document.getElementById('phoneNumber').value.trim() || '—';
       const address = document.getElementById('addressNote').value.trim() || '—';
       const fulfilment = document.querySelector('input[name="fulfilment"]:checked').value;
+      const fileInput = document.getElementById('designFile');
+      const fileName = fileInput.files.length > 0 ? fileInput.files[0].name : '—';
       const now = new Date().toLocaleString();
 
       let receiptHTML = `
@@ -1724,6 +1734,7 @@
             <div><span>Phone:</span> ${phone}</div>
             <div><span>Fulfilment:</span> ${fulfilment}</div>
             <div><span>Address/Note:</span> ${address}</div>
+            <div><span>Design file:</span> ${fileName}</div>
             <div><span>Date:</span> ${now}</div>
           </div>
           <hr>
@@ -1868,7 +1879,6 @@
     }
 
     function attachAdminEvents() {
-      // image upload trigger
       adminProductBody.querySelectorAll('.admin-thumb-placeholder').forEach(placeholder => {
         placeholder.addEventListener('click', () => {
           const pid = placeholder.dataset.productId;
@@ -1897,7 +1907,6 @@
         });
       });
 
-      // save row
       adminProductBody.querySelectorAll('.save-row').forEach(btn => {
         btn.addEventListener('click', () => {
           const pid = parseInt(btn.dataset.productId);
@@ -1940,7 +1949,6 @@
         });
       });
 
-      // delete
       adminProductBody.querySelectorAll('.delete-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           const pid = parseInt(btn.dataset.productId);
