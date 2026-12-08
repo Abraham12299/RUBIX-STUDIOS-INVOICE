@@ -6,374 +6,179 @@
   <title>Rubix Studios Print · Art & Print Price List</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    }
-
-    body {
-      background: #f7f5f0;
-      color: #1e1e1e;
-      padding: 2rem 1.5rem 4rem;
-      line-height: 1.5;
-    }
-
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    body { background: #f7f5f0; color: #1e1e1e; padding: 2rem 1.5rem 4rem; line-height: 1.5; }
     .container { max-width: 1300px; margin: 0 auto; }
 
     /* Header */
-    .header {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      margin-bottom: 2rem; border-bottom: 2px solid #d6cdbc; padding-bottom: 1.2rem;
-    }
-    .brand h1 {
-      font-size: 2.2rem; font-weight: 800; letter-spacing: -0.02em;
-      background: linear-gradient(135deg, #2c2c2c 0%, #5e3c1c 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-      display: inline-block; margin-right: 0.75rem;
-    }
-    .brand .tagline {
-      font-size: 0.9rem; color: #7a6a55; font-weight: 400; letter-spacing: 0.3px;
-      border-left: 2px solid #b8aa94; padding-left: 0.9rem;
-    }
+    .header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-bottom: 2rem; border-bottom: 2px solid #d6cdbc; padding-bottom: 1.2rem; }
+    .brand h1 { font-size: 2.2rem; font-weight: 800; letter-spacing: -0.02em; background: linear-gradient(135deg, #2c2c2c 0%, #5e3c1c 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; display: inline-block; margin-right: 0.75rem; }
+    .brand .tagline { font-size: 0.9rem; color: #7a6a55; font-weight: 400; letter-spacing: 0.3px; border-left: 2px solid #b8aa94; padding-left: 0.9rem; }
     .header-actions { display: flex; align-items: center; gap: 1rem; }
-    .cart-icon {
-      background: #2c2c2c; color: #f7f5f0; padding: 0.6rem 1.2rem; border-radius: 40px;
-      display: flex; align-items: center; gap: 0.6rem; font-weight: 500; cursor: pointer;
-      transition: all 0.2s; box-shadow: 0 4px 8px rgba(0,0,0,0.05);
-    }
+    .cart-icon { background: #2c2c2c; color: #f7f5f0; padding: 0.6rem 1.2rem; border-radius: 40px; display: flex; align-items: center; gap: 0.6rem; font-weight: 500; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 8px rgba(0,0,0,0.05); }
     .cart-icon:hover { background: #4a3a2a; transform: translateY(-1px); }
-    .cart-count {
-      background: #e6d9c8; color: #2c2c2c; border-radius: 50%; width: 22px; height: 22px;
-      display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 700;
-    }
-    .admin-toggle {
-      background: transparent; border: 1.5px solid #b38b5d; color: #4a3e31;
-      padding: 0.5rem 1.1rem; border-radius: 40px; font-weight: 600; font-size: 0.8rem;
-      cursor: pointer; display: flex; align-items: center; gap: 0.4rem; transition: all 0.15s;
-    }
+    .cart-count { background: #e6d9c8; color: #2c2c2c; border-radius: 50%; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 700; }
+    .admin-toggle { background: transparent; border: 1.5px solid #b38b5d; color: #4a3e31; padding: 0.5rem 1.1rem; border-radius: 40px; font-weight: 600; font-size: 0.8rem; cursor: pointer; display: flex; align-items: center; gap: 0.4rem; transition: all 0.15s; }
     .admin-toggle:hover { background: #b38b5d; color: white; }
     .admin-toggle.active { background: #2c2c2c; border-color: #2c2c2c; color: #f7f5f0; }
 
     /* Search */
     .search-bar { margin-bottom: 1.8rem; position: relative; }
-    .search-bar input {
-      width: 100%; padding: 1rem 1.5rem 1rem 3rem; border-radius: 60px;
-      border: 1.5px solid #d6cdbc; background: #ffffff; font-size: 1rem; color: #1e1e1e;
-      transition: border 0.2s, box-shadow 0.2s; box-shadow: 0 4px 12px rgba(0,0,0,0.02);
-    }
+    .search-bar input { width: 100%; padding: 1rem 1.5rem 1rem 3rem; border-radius: 60px; border: 1.5px solid #d6cdbc; background: #ffffff; font-size: 1rem; color: #1e1e1e; transition: border 0.2s, box-shadow 0.2s; box-shadow: 0 4px 12px rgba(0,0,0,0.02); }
     .search-bar input:focus { outline: none; border-color: #b38b5d; box-shadow: 0 4px 16px rgba(179, 139, 93, 0.12); }
     .search-bar i { position: absolute; left: 1.2rem; top: 50%; transform: translateY(-50%); color: #a08d75; font-size: 1.1rem; }
-    .search-suggestions {
-      position: absolute; top: 100%; left: 0; right: 0; background: #ffffff;
-      border: 1px solid #e8dfd4; border-top: none; border-radius: 0 0 20px 20px;
-      max-height: 250px; overflow-y: auto; z-index: 50; display: none;
-      box-shadow: 0 12px 24px rgba(0,0,0,0.06);
-    }
+    .search-suggestions { position: absolute; top: 100%; left: 0; right: 0; background: #ffffff; border: 1px solid #e8dfd4; border-top: none; border-radius: 0 0 20px 20px; max-height: 250px; overflow-y: auto; z-index: 50; display: none; box-shadow: 0 12px 24px rgba(0,0,0,0.06); }
     .search-suggestions.visible { display: block; }
-    .suggestion-item {
-      padding: 0.7rem 1.5rem; cursor: pointer; font-size: 0.9rem;
-      display: flex; justify-content: space-between; align-items: center;
-      border-bottom: 1px solid #f5f0e9;
-    }
+    .suggestion-item { padding: 0.7rem 1.5rem; cursor: pointer; font-size: 0.9rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #f5f0e9; }
     .suggestion-item:hover { background: #f7f3ed; }
     .suggestion-item .suggestion-cat { font-size: 0.7rem; text-transform: uppercase; color: #a08d75; letter-spacing: 0.4px; }
     .no-suggestions { padding: 1rem 1.5rem; color: #a08d75; font-style: italic; font-size: 0.9rem; }
 
     /* Admin panel */
-    .admin-panel {
-      background: #2c2c2c; color: #f7f5f0; border-radius: 20px; padding: 1.5rem 2rem;
-      margin-bottom: 2rem; display: none; border-left: 6px solid #b38b5d;
-    }
+    .admin-panel { background: #2c2c2c; color: #f7f5f0; border-radius: 20px; padding: 1.5rem 2rem; margin-bottom: 2rem; display: none; border-left: 6px solid #b38b5d; }
     .admin-panel.visible { display: block; }
     .admin-panel h3 { font-size: 1.2rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.6rem; }
     .admin-panel h3 i { color: #d9b382; }
     .admin-login { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
-    .admin-login input {
-      padding: 0.7rem 1rem; border-radius: 40px; border: 1px solid #5a4d3e;
-      background: #3d352c; color: #f7f5f0; font-size: 0.9rem; min-width: 180px;
-    }
+    .admin-login input { padding: 0.7rem 1rem; border-radius: 40px; border: 1px solid #5a4d3e; background: #3d352c; color: #f7f5f0; font-size: 0.9rem; min-width: 180px; }
     .admin-login input::placeholder { color: #a08d75; }
-    .admin-login button {
-      background: #b38b5d; border: none; padding: 0.7rem 1.6rem; border-radius: 40px;
-      font-weight: 600; color: #1f1a14; cursor: pointer; transition: background 0.15s;
-    }
+    .admin-login button { background: #b38b5d; border: none; padding: 0.7rem 1.6rem; border-radius: 40px; font-weight: 600; color: #1f1a14; cursor: pointer; transition: background 0.15s; }
     .admin-login button:hover { background: #cfa77a; }
     .admin-login .error-msg { color: #ff9f8a; font-size: 0.85rem; margin-left: 0.5rem; }
     .admin-controls { display: none; }
     .admin-controls.logged-in { display: block; }
-    .admin-toolbar {
-      display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between;
-      margin-bottom: 0.8rem; padding-bottom: 0.8rem; border-bottom: 1px solid #4a3e31;
-    }
+    .admin-toolbar { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; margin-bottom: 0.8rem; padding-bottom: 0.8rem; border-bottom: 1px solid #4a3e31; }
     .admin-toolbar .left { display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; }
-    .admin-toolbar button {
-      background: #b38b5d; border: none; padding: 0.5rem 1.2rem; border-radius: 40px;
-      font-weight: 600; color: #1f1a14; cursor: pointer; font-size: 0.8rem;
-      display: flex; align-items: center; gap: 0.4rem; transition: background 0.15s;
-    }
+    .admin-toolbar button { background: #b38b5d; border: none; padding: 0.5rem 1.2rem; border-radius: 40px; font-weight: 600; color: #1f1a14; cursor: pointer; font-size: 0.8rem; display: flex; align-items: center; gap: 0.4rem; transition: background 0.15s; }
     .admin-toolbar button:hover { background: #cfa77a; }
     .admin-toolbar .logout-btn { background: transparent; border: 1px solid #a08d75; color: #f7f5f0; }
     .admin-toolbar .logout-btn:hover { background: #4a3e31; }
-
-    .firebase-badge {
-      background: #4a3e31; color: #d9b382; font-size: 0.7rem; padding: 0.2rem 0.7rem;
-      border-radius: 20px; font-weight: 500; display: inline-flex; align-items: center; gap: 0.3rem;
-    }
-
-    .admin-tabs {
-      display: flex; gap: 0.5rem; margin-bottom: 1rem; border-bottom: 1px solid #4a3e31;
-    }
-    .admin-tab {
-      background: transparent; border: none; color: #a08d75; padding: 0.6rem 1.2rem;
-      font-weight: 600; font-size: 0.85rem; cursor: pointer; border-bottom: 2px solid transparent;
-      transition: all 0.15s; display: flex; align-items: center; gap: 0.4rem;
-    }
+    .admin-tabs { display: flex; gap: 0.5rem; margin-bottom: 1rem; border-bottom: 1px solid #4a3e31; }
+    .admin-tab { background: transparent; border: none; color: #a08d75; padding: 0.6rem 1.2rem; font-weight: 600; font-size: 0.85rem; cursor: pointer; border-bottom: 2px solid transparent; transition: all 0.15s; display: flex; align-items: center; gap: 0.4rem; }
     .admin-tab:hover { color: #f7f5f0; }
     .admin-tab.active { color: #d9b382; border-bottom-color: #b38b5d; }
-    .admin-tab .tab-count {
-      background: #b38b5d; color: #1f1a14; font-size: 0.7rem; padding: 0.1rem 0.5rem;
-      border-radius: 20px; font-weight: 700;
-    }
+    .admin-tab .tab-count { background: #b38b5d; color: #1f1a14; font-size: 0.7rem; padding: 0.1rem 0.5rem; border-radius: 20px; font-weight: 700; }
 
     .admin-table-wrapper { max-height: 440px; overflow-y: auto; margin-top: 0.5rem; }
     .admin-table-wrapper table, .admin-docs-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
-    .admin-table-wrapper th, .admin-docs-table th {
-      text-align: left; padding: 0.5rem 0.4rem; color: #c9b9a4; font-weight: 500;
-      border-bottom: 1px solid #4a3e31; position: sticky; top: 0; background: #2c2c2c;
-      font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.3px;
-    }
-    .admin-table-wrapper td, .admin-docs-table td {
-      padding: 0.5rem 0.4rem; border-bottom: 1px solid #3d352c; vertical-align: middle;
-    }
+    .admin-table-wrapper th, .admin-docs-table th { text-align: left; padding: 0.5rem 0.4rem; color: #c9b9a4; font-weight: 500; border-bottom: 1px solid #4a3e31; position: sticky; top: 0; background: #2c2c2c; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.3px; }
+    .admin-table-wrapper td, .admin-docs-table td { padding: 0.5rem 0.4rem; border-bottom: 1px solid #3d352c; vertical-align: middle; }
 
-    .admin-table-wrapper input[type="text"],
-    .admin-table-wrapper input[type="number"],
-    .admin-table-wrapper select {
-      width: 100%; max-width: 100px; padding: 0.3rem 0.5rem; border-radius: 8px;
-      border: 1px solid #5a4d3e; background: #3d352c; color: #f7f5f0; font-size: 0.78rem;
-    }
+    .admin-table-wrapper input[type="text"], .admin-table-wrapper input[type="number"], .admin-table-wrapper select { width: 100%; max-width: 100px; padding: 0.3rem 0.5rem; border-radius: 8px; border: 1px solid #5a4d3e; background: #3d352c; color: #f7f5f0; font-size: 0.78rem; }
     .admin-table-wrapper .small-input { max-width: 60px; }
-    .admin-table-wrapper .fee-toggle {
-      width: 34px; height: 20px; appearance: none; background: #5a4d3e; border-radius: 20px;
-      position: relative; cursor: pointer; outline: none; transition: background 0.2s; margin: 0;
-    }
+    .admin-table-wrapper .fee-toggle { width: 34px; height: 20px; appearance: none; background: #5a4d3e; border-radius: 20px; position: relative; cursor: pointer; outline: none; transition: background 0.2s; margin: 0; }
     .admin-table-wrapper .fee-toggle:checked { background: #1f7a4c; }
-    .admin-table-wrapper .fee-toggle::before {
-      content: ''; position: absolute; width: 16px; height: 16px; border-radius: 50%;
-      background: white; top: 2px; left: 2px; transition: transform 0.2s;
-    }
+    .admin-table-wrapper .fee-toggle::before { content: ''; position: absolute; width: 16px; height: 16px; border-radius: 50%; background: white; top: 2px; left: 2px; transition: transform 0.2s; }
     .admin-table-wrapper .fee-toggle:checked::before { transform: translateX(14px); }
 
     .admin-table-wrapper .actions { display: flex; gap: 0.4rem; }
-    .admin-table-wrapper .actions button {
-      background: transparent; border: none; color: #d9b382; cursor: pointer;
-      font-size: 0.9rem; padding: 4px 6px; border-radius: 6px; transition: background 0.1s;
-    }
+    .admin-table-wrapper .actions button { background: transparent; border: none; color: #d9b382; cursor: pointer; font-size: 0.9rem; padding: 4px 6px; border-radius: 6px; transition: background 0.1s; }
     .admin-table-wrapper .actions button:hover { background: #4a3e31; }
     .admin-table-wrapper .actions button.delete-btn { color: #ff9f8a; }
 
     .admin-thumb { width: 36px; height: 36px; border-radius: 8px; object-fit: cover; background: #4a3e31; display: block; }
-    .admin-thumb-placeholder {
-      width: 36px; height: 36px; border-radius: 8px; background: #4a3e31;
-      display: flex; align-items: center; justify-content: center; color: #a08d75;
-      font-size: 0.7rem; cursor: pointer;
-    }
+    .admin-thumb-placeholder { width: 36px; height: 36px; border-radius: 8px; background: #4a3e31; display: flex; align-items: center; justify-content: center; color: #a08d75; font-size: 0.7rem; cursor: pointer; }
     .admin-thumb-upload { display: none; }
 
     .admin-docs-table td { font-size: 0.8rem; }
     .doc-actions { display: flex; gap: 0.4rem; flex-wrap: wrap; }
-    .doc-btn {
-      border: none; padding: 0.35rem 0.8rem; border-radius: 20px; font-size: 0.72rem;
-      font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 0.3rem;
-      transition: background 0.15s;
-    }
+    .doc-btn { border: none; padding: 0.35rem 0.8rem; border-radius: 20px; font-size: 0.72rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 0.3rem; transition: background 0.15s; }
     .doc-btn.download { background: #1f7a4c; color: white; }
     .doc-btn.download:hover { background: #16613c; }
     .doc-btn.delete { background: transparent; border: 1px solid #a05e4b; color: #ff9f8a; }
     .doc-btn.delete:hover { background: #4a2a24; }
 
-    .empty-docs {
-      text-align: center; padding: 2rem 1rem; color: #a08d75; font-style: italic; font-size: 0.9rem;
-    }
+    .empty-docs { text-align: center; padding: 2rem 1rem; color: #a08d75; font-style: italic; font-size: 0.9rem; }
     .empty-docs i { display: block; font-size: 2rem; margin-bottom: 0.6rem; color: #5a4d3e; }
 
     .admin-note { font-size: 0.78rem; color: #a08d75; margin-top: 0.9rem; font-style: italic; line-height: 1.4; }
     .admin-note strong { color: #d9b382; font-style: normal; }
 
     /* Context */
-    .context-note {
-      background: #efe8de; border-left: 6px solid #b38b5d; padding: 1.2rem 1.8rem;
-      border-radius: 16px; margin-bottom: 2rem; display: flex; flex-wrap: wrap;
-      align-items: center; justify-content: space-between; gap: 1rem; font-size: 0.95rem; color: #4a3e31;
-    }
-    .share-btn {
-      background: #ffffff; border: 1.5px solid #b38b5d; color: #4a3e31; padding: 0.5rem 1.3rem;
-      border-radius: 40px; font-weight: 600; font-size: 0.85rem; cursor: pointer;
-      display: flex; align-items: center; gap: 0.5rem; transition: all 0.15s; white-space: nowrap;
-    }
+    .context-note { background: #efe8de; border-left: 6px solid #b38b5d; padding: 1.2rem 1.8rem; border-radius: 16px; margin-bottom: 2rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; font-size: 0.95rem; color: #4a3e31; }
+    .share-btn { background: #ffffff; border: 1.5px solid #b38b5d; color: #4a3e31; padding: 0.5rem 1.3rem; border-radius: 40px; font-weight: 600; font-size: 0.85rem; cursor: pointer; display: flex; align-items: center; gap: 0.5rem; transition: all 0.15s; white-space: nowrap; }
     .share-btn:hover { background: #b38b5d; color: white; }
 
     /* Category filter */
     .category-bar { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 2rem; }
-    .cat-btn {
-      background: transparent; border: 1.5px solid #cfc3b2; padding: 0.6rem 1.4rem;
-      border-radius: 40px; font-weight: 500; color: #3d352c; cursor: pointer;
-      transition: all 0.2s; font-size: 0.9rem;
-    }
+    .cat-btn { background: transparent; border: 1.5px solid #cfc3b2; padding: 0.6rem 1.4rem; border-radius: 40px; font-weight: 500; color: #3d352c; cursor: pointer; transition: all 0.2s; font-size: 0.9rem; }
     .cat-btn.active { background: #2c2c2c; border-color: #2c2c2c; color: #f7f5f0; }
     .cat-btn:hover { background: #e3d9cd; border-color: #b8aa94; }
     .cat-btn.active:hover { background: #3f3a34; }
 
     /* Product grid */
-    .product-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 1.8rem; margin-bottom: 3.5rem;
-    }
-    .product-card {
-      background: #ffffff; border-radius: 24px; padding: 0 0 1.5rem;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.03), 0 2px 6px rgba(0, 0, 0, 0.02);
-      border: 1px solid #ede7de; transition: transform 0.15s, box-shadow 0.2s;
-      display: flex; flex-direction: column; overflow: hidden;
-    }
+    .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.8rem; margin-bottom: 3.5rem; }
+    .product-card { background: #ffffff; border-radius: 24px; padding: 0 0 1.5rem; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.03), 0 2px 6px rgba(0, 0, 0, 0.02); border: 1px solid #ede7de; transition: transform 0.15s, box-shadow 0.2s; display: flex; flex-direction: column; overflow: hidden; }
     .product-card:hover { box-shadow: 0 16px 30px -8px rgba(0, 0, 0, 0.08); transform: translateY(-2px); }
-    .product-image-wrap {
-      width: 100%; height: 170px; background: #f0eae2; display: flex;
-      align-items: center; justify-content: center; overflow: hidden; position: relative;
-    }
+    .product-image-wrap { width: 100%; height: 170px; background: #f0eae2; display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; }
     .product-image-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .product-image-placeholder {
-      display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
-      color: #b8aa94; font-size: 0.75rem;
-    }
+    .product-image-placeholder { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; color: #b8aa94; font-size: 0.75rem; }
     .product-image-placeholder i { font-size: 2rem; color: #cfc3b2; }
     .product-body { padding: 1.2rem 1.5rem 0; display: flex; flex-direction: column; flex: 1; }
     .product-name { font-size: 1.1rem; font-weight: 700; letter-spacing: -0.02em; color: #1f1a14; margin-bottom: 0.2rem; }
     .product-category { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.5px; color: #9b8b77; font-weight: 600; margin-bottom: 0.6rem; }
     .product-price { font-size: 1.2rem; font-weight: 800; color: #3f2e1e; margin: 0.2rem 0 0.2rem; }
     .product-price small { font-size: 0.75rem; font-weight: 400; color: #7a6a55; margin-left: 4px; }
-    .fee-badge {
-      font-size: 0.7rem; color: #b05e4b; background: #fae6e1; border-radius: 20px;
-      padding: 0.2rem 0.65rem; display: inline-block; margin-bottom: 0.5rem; font-weight: 500;
-    }
+    .fee-badge { font-size: 0.7rem; color: #b05e4b; background: #fae6e1; border-radius: 20px; padding: 0.2rem 0.65rem; display: inline-block; margin-bottom: 0.5rem; font-weight: 500; }
     .product-actions { display: flex; gap: 0.5rem; margin-top: auto; flex-wrap: wrap; }
-    .qty-selector {
-      display: flex; align-items: center; border: 1px solid #dbd0c2; border-radius: 40px;
-      overflow: hidden; background: #faf8f5; flex: 1; min-width: 100px;
-    }
-    .qty-selector button {
-      background: transparent; border: none; width: 30px; height: 36px; font-size: 1.1rem;
-      font-weight: 500; color: #4d3e2e; cursor: pointer; display: flex;
-      align-items: center; justify-content: center; transition: background 0.1s;
-    }
+    .qty-selector { display: flex; align-items: center; border: 1px solid #dbd0c2; border-radius: 40px; overflow: hidden; background: #faf8f5; flex: 1; min-width: 100px; }
+    .qty-selector button { background: transparent; border: none; width: 30px; height: 36px; font-size: 1.1rem; font-weight: 500; color: #4d3e2e; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.1s; }
     .qty-selector button:hover { background: #e6ddd2; }
     .qty-selector span { flex: 1; text-align: center; font-weight: 600; font-size: 0.9rem; color: #2c2c2c; }
-    .add-to-cart {
-      background: #2c2c2c; color: #fff; border: none; padding: 0 1.2rem; border-radius: 40px;
-      font-weight: 600; font-size: 0.8rem; letter-spacing: 0.3px; cursor: pointer;
-      transition: background 0.15s; display: flex; align-items: center; gap: 5px;
-      height: 36px; box-shadow: 0 2px 6px rgba(0,0,0,0.05);
-    }
+    .add-to-cart { background: #2c2c2c; color: #fff; border: none; padding: 0 1.2rem; border-radius: 40px; font-weight: 600; font-size: 0.8rem; letter-spacing: 0.3px; cursor: pointer; transition: background 0.15s; display: flex; align-items: center; gap: 5px; height: 36px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
     .add-to-cart:hover { background: #4d3a28; }
     .upload-note { font-size: 0.7rem; color: #a08d75; margin-top: 0.6rem; display: flex; align-items: center; gap: 5px; }
 
     /* Order */
-    .order-section {
-      background: #ffffff; border-radius: 28px; padding: 2.2rem 2rem;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.04); border: 1px solid #e8dfd4; margin-top: 2rem;
-    }
+    .order-section { background: #ffffff; border-radius: 28px; padding: 2.2rem 2rem; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.04); border: 1px solid #e8dfd4; margin-top: 2rem; }
     .section-title { font-size: 1.6rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.8rem; }
     .section-title i { color: #b38b5d; font-size: 1.5rem; }
     .cart-table { width: 100%; border-collapse: collapse; margin-bottom: 1.5rem; }
-    .cart-table th {
-      text-align: left; padding: 0.8rem 0.2rem; font-weight: 600; font-size: 0.8rem;
-      text-transform: uppercase; letter-spacing: 0.5px; color: #8a7a66; border-bottom: 1px solid #e8dfd4;
-    }
+    .cart-table th { text-align: left; padding: 0.8rem 0.2rem; font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; color: #8a7a66; border-bottom: 1px solid #e8dfd4; }
     .cart-table td { padding: 0.9rem 0.2rem; border-bottom: 1px solid #f0e9e0; font-size: 0.95rem; }
     .cart-table .item-name { font-weight: 500; }
     .cart-table .item-price { font-weight: 500; color: #3f2e1e; }
     .cart-table .fee-row td { font-size: 0.85rem; color: #b05e4b; padding-top: 0.2rem; padding-bottom: 0.2rem; border-bottom: none; }
-    .remove-item {
-      background: transparent; border: none; color: #b05e4b; cursor: pointer;
-      font-size: 1rem; padding: 4px 8px; border-radius: 20px; transition: background 0.1s;
-    }
+    .remove-item { background: transparent; border: none; color: #b05e4b; cursor: pointer; font-size: 1rem; padding: 4px 8px; border-radius: 20px; transition: background 0.1s; }
     .remove-item:hover { background: #fae6e1; }
     .empty-cart { text-align: center; padding: 2rem 0; color: #a08d75; font-style: italic; }
-    .cart-total {
-      text-align: right; font-size: 1.2rem; font-weight: 700; margin: 1.5rem 0 1.8rem;
-      padding-top: 0.8rem; border-top: 2px dashed #dbd0c2;
-    }
+    .cart-total { text-align: right; font-size: 1.2rem; font-weight: 700; margin: 1.5rem 0 1.8rem; padding-top: 0.8rem; border-top: 2px dashed #dbd0c2; }
     .cart-total span { color: #2c2c2c; font-size: 1.6rem; margin-left: 0.5rem; }
 
     /* Form */
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.8rem; }
     .form-field { display: flex; flex-direction: column; gap: 0.4rem; }
     .form-field label { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; color: #7a6a55; }
-    .form-field input, .form-field select, .form-field textarea {
-      padding: 0.8rem 1rem; border: 1px solid #d9cfc1; border-radius: 16px;
-      font-size: 0.95rem; background: #fcfaf8; transition: border 0.15s;
-    }
+    .form-field input, .form-field select, .form-field textarea { padding: 0.8rem 1rem; border: 1px solid #d9cfc1; border-radius: 16px; font-size: 0.95rem; background: #fcfaf8; transition: border 0.15s; }
     .form-field input:focus, .form-field select:focus, .form-field textarea:focus { outline: none; border-color: #b38b5d; }
     .form-field.full-width { grid-column: span 2; }
 
-    .file-upload-wrapper {
-      grid-column: span 2; background: #f6f1ea; padding: 1.4rem; border-radius: 20px;
-      border: 1px dashed #cbbca9; text-align: center;
-    }
+    .file-upload-wrapper { grid-column: span 2; background: #f6f1ea; padding: 1.4rem; border-radius: 20px; border: 1px dashed #cbbca9; text-align: center; }
     .file-upload-wrapper i { font-size: 2rem; color: #a08d75; margin-bottom: 0.5rem; }
     .file-upload-wrapper input[type="file"] { display: block; margin: 0.8rem auto 0; font-size: 0.85rem; max-width: 280px; }
 
     .delivery-options { display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; }
-    .delivery-options label {
-      display: flex; align-items: center; gap: 0.5rem; font-weight: 500;
-      text-transform: none; letter-spacing: 0; font-size: 0.95rem; color: #3d352c; cursor: pointer;
-    }
+    .delivery-options label { display: flex; align-items: center; gap: 0.5rem; font-weight: 500; text-transform: none; letter-spacing: 0; font-size: 0.95rem; color: #3d352c; cursor: pointer; }
     .delivery-options input[type="radio"] { accent-color: #2c2c2c; width: 18px; height: 18px; }
 
-    .payment-info {
-      background: #f0eae2; border-radius: 16px; padding: 1rem 1.5rem; font-size: 0.9rem;
-      color: #4a3e31; margin: 1.5rem 0; display: flex; flex-wrap: wrap;
-      align-items: center; justify-content: space-between; border-left: 4px solid #b38b5d;
-    }
+    .payment-info { background: #f0eae2; border-radius: 16px; padding: 1rem 1.5rem; font-size: 0.9rem; color: #4a3e31; margin: 1.5rem 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; border-left: 4px solid #b38b5d; }
     .payment-info strong { color: #1f1a14; }
 
-    .whatsapp-btn {
-      background: #1f7a4c; color: white; border: none; padding: 1.2rem 2.5rem; border-radius: 60px;
-      font-weight: 700; font-size: 1.1rem; letter-spacing: 0.3px; display: flex;
-      align-items: center; justify-content: center; gap: 0.8rem; width: 100%; cursor: pointer;
-      transition: background 0.15s, transform 0.1s; box-shadow: 0 8px 18px rgba(31, 122, 76, 0.2); margin-top: 1rem;
-    }
+    .whatsapp-btn { background: #1f7a4c; color: white; border: none; padding: 1.2rem 2.5rem; border-radius: 60px; font-weight: 700; font-size: 1.1rem; letter-spacing: 0.3px; display: flex; align-items: center; justify-content: center; gap: 0.8rem; width: 100%; cursor: pointer; transition: background 0.15s, transform 0.1s; box-shadow: 0 8px 18px rgba(31, 122, 76, 0.2); margin-top: 1rem; }
     .whatsapp-btn:hover { background: #16613c; transform: scale(1.01); }
     .whatsapp-btn i { font-size: 1.3rem; }
 
     .receipt-actions { display: flex; gap: 1rem; margin-top: 1.5rem; flex-wrap: wrap; }
-    .print-receipt-btn {
-      background: #2c2c2c; color: white; border: none; padding: 0.9rem 2rem; border-radius: 60px;
-      font-weight: 600; font-size: 0.95rem; cursor: pointer; display: flex;
-      align-items: center; gap: 0.6rem; transition: background 0.15s;
-    }
+    .print-receipt-btn { background: #2c2c2c; color: white; border: none; padding: 0.9rem 2rem; border-radius: 60px; font-weight: 600; font-size: 0.95rem; cursor: pointer; display: flex; align-items: center; gap: 0.6rem; transition: background 0.15s; }
     .print-receipt-btn:hover { background: #4d3a28; }
 
-    .toast {
-      position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);
-      background: #2c2c2c; color: #f7f5f0; padding: 0.9rem 2rem; border-radius: 40px;
-      font-size: 0.95rem; font-weight: 500; box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-      z-index: 1000; opacity: 0; transition: opacity 0.2s; pointer-events: none;
-    }
+    .toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); background: #2c2c2c; color: #f7f5f0; padding: 0.9rem 2rem; border-radius: 40px; font-size: 0.95rem; font-weight: 500; box-shadow: 0 10px 25px rgba(0,0,0,0.2); z-index: 1000; opacity: 0; transition: opacity 0.2s; pointer-events: none; }
     .toast.show { opacity: 1; }
 
-    .footer-note {
-      margin-top: 2.5rem; text-align: center; color: #a08d75; font-size: 0.85rem;
-      border-top: 1px solid #e0d6ca; padding-top: 1.5rem;
-    }
+    .footer-note { margin-top: 2.5rem; text-align: center; color: #a08d75; font-size: 0.85rem; border-top: 1px solid #e0d6ca; padding-top: 1.5rem; }
 
     .share-section { margin-top: 1.5rem; text-align: center; }
-    .share-section .share-btn-large {
-      background: transparent; border: 1.5px solid #b38b5d; color: #4a3e31;
-      padding: 0.9rem 2.2rem; border-radius: 60px; font-weight: 600; font-size: 1rem;
-      cursor: pointer; display: inline-flex; align-items: center; gap: 0.7rem; transition: all 0.15s;
-    }
+    .share-section .share-btn-large { background: transparent; border: 1.5px solid #b38b5d; color: #4a3e31; padding: 0.9rem 2.2rem; border-radius: 60px; font-weight: 600; font-size: 1rem; cursor: pointer; display: inline-flex; align-items: center; gap: 0.7rem; transition: all 0.15s; }
     .share-section .share-btn-large:hover { background: #b38b5d; color: white; }
 
     @media (max-width: 700px) {
@@ -418,17 +223,15 @@
   <div class="admin-panel" id="adminPanel">
     <h3><i class="fas fa-shield-alt"></i> Admin access</h3>
     <div class="admin-login" id="adminLogin">
-      <p style="font-size:0.9rem; color:#c9b9a4; width:100%;">Sign in with your approved Google account to manage products and view uploaded designs.</p>
-      <button id="googleSignInBtn" style="background:#ffffff; color:#1f1a14; display:flex; align-items:center; gap:0.6rem;">
-        <i class="fab fa-google" style="color:#db4437;"></i> Sign in with Google
-      </button>
+      <input type="text" id="adminUser" placeholder="Username">
+      <input type="password" id="adminPass" placeholder="Password">
+      <button id="adminLoginBtn">Log in</button>
       <span class="error-msg" id="adminError"></span>
     </div>
     <div class="admin-controls" id="adminControls">
       <div class="admin-toolbar">
         <div class="left">
-          <span><i class="fas fa-check-circle" style="color:#6fbf8b;"></i> Logged in as <strong id="adminEmailDisplay">admin</strong></span>
-          <span class="firebase-badge"><i class="fab fa-google"></i> Firebase secured</span>
+          <span><i class="fas fa-check-circle" style="color:#6fbf8b;"></i> Logged in as <strong>RUBIX</strong></span>
         </div>
         <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
           <button id="addProductBtn"><i class="fas fa-plus"></i> Add product</button>
@@ -436,7 +239,6 @@
         </div>
       </div>
 
-      <!-- Tabs -->
       <div class="admin-tabs">
         <button class="admin-tab active" data-tab="products">
           <i class="fas fa-box"></i> Products
@@ -447,7 +249,6 @@
         </button>
       </div>
 
-      <!-- Products tab -->
       <div class="admin-tab-content" id="tabProducts">
         <div class="admin-table-wrapper">
           <table id="adminProductTable">
@@ -462,14 +263,13 @@
         </div>
       </div>
 
-      <!-- Docs tab -->
       <div class="admin-tab-content" id="tabDocs" style="display:none;">
         <div id="adminDocsContainer"></div>
       </div>
 
       <p class="admin-note">
         <strong>Persistence:</strong> All product changes (prices, fees, images) are saved in your browser via <em>localStorage</em> and will survive page refreshes.<br>
-        <strong>Firebase:</strong> Admin access is secured with Google Sign-In. Only accounts with the <code>admin</code> custom claim can log in.
+        <strong>Login:</strong> Basic username/password login. Firebase or another auth provider can be added later without touching the rest of the app.
       </p>
     </div>
   </div>
@@ -589,30 +389,10 @@
 
 <div class="toast" id="toastMessage">Item added to cart</div>
 
-<!-- Firebase SDK (compat version) -->
-<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
-
 <script>
   (function() {
     // ============================================================
-    // 1. YOUR FIREBASE CONFIG (from rubix-studios-print project)
-    // ============================================================
-    const firebaseConfig = {
-      apiKey: "AIzaSyDhJnMLF0YWzFEFGIA0O_Al9el10M4sXsg",
-      authDomain: "rubix-studios-print.firebaseapp.com",
-      projectId: "rubix-studios-print",
-      storageBucket: "rubix-studios-print.firebasestorage.app",
-      messagingSenderId: "372823942880",
-      appId: "1:372823942880:web:0ab52a9d9cf87ec9cad285",
-      measurementId: "G-SCQWR4NLQX"
-    };
-
-    firebase.initializeApp(firebaseConfig);
-    const auth = firebase.auth();
-
-    // ============================================================
-    // 2. PRODUCT DATA — persists via localStorage
+    // 1. PRODUCT DATA — persists via localStorage
     // ============================================================
     const DEFAULT_PRODUCTS = [
       { id: 1, name: 'Art Paper A4', category: 'Paper', price: 1.00, unit: 'GHC', feeEnabled: false, feeMinQty: 12, feeAmount: 50.00, image: null },
@@ -682,7 +462,7 @@
     }
 
     // ============================================================
-    // 3. STATE & DOM
+    // 2. STATE & DOM
     // ============================================================
     let cart = [];
     let isAdminLoggedIn = false;
@@ -702,16 +482,18 @@
     const adminPanel = document.getElementById('adminPanel');
     const adminLogin = document.getElementById('adminLogin');
     const adminControls = document.getElementById('adminControls');
+    const adminUser = document.getElementById('adminUser');
+    const adminPass = document.getElementById('adminPass');
+    const adminLoginBtn = document.getElementById('adminLoginBtn');
     const adminError = document.getElementById('adminError');
     const adminLogoutBtn = document.getElementById('adminLogoutBtn');
     const adminProductBody = document.getElementById('adminProductBody');
     const addProductBtn = document.getElementById('addProductBtn');
     const adminDocsContainer = document.getElementById('adminDocsContainer');
     const docCountSpan = document.getElementById('docCount');
-    const adminEmailDisplay = document.getElementById('adminEmailDisplay');
 
     // ============================================================
-    // 4. INDEXEDDB HELPERS (for uploaded docs)
+    // 3. INDEXEDDB HELPERS (for uploaded docs)
     // ============================================================
     const DB_NAME = 'rubixStudioDB';
     const DB_VERSION = 1;
@@ -765,7 +547,7 @@
     }
 
     // ============================================================
-    // 5. HELPERS
+    // 4. HELPERS
     // ============================================================
     function showToast(msg) {
       toastMessage.textContent = msg;
@@ -811,7 +593,7 @@
     }
 
     // ============================================================
-    // 6. RENDER PRODUCTS
+    // 5. RENDER PRODUCTS
     // ============================================================
     function renderProducts(category = 'all') {
       const filtered = getFilteredProducts(category);
@@ -893,7 +675,7 @@
     }
 
     // ============================================================
-    // 7. SEARCH
+    // 6. SEARCH
     // ============================================================
     function renderSearchSuggestions(query) {
       if (!query.trim()) { searchSuggestions.classList.remove('visible'); return; }
@@ -941,7 +723,7 @@
     searchInput.addEventListener('focus', () => { if (searchQuery.trim()) renderSearchSuggestions(searchQuery); });
 
     // ============================================================
-    // 8. CART
+    // 7. CART
     // ============================================================
     function addToCart(productId, quantity) {
       const product = PRODUCTS.find(p => p.id === productId);
@@ -999,7 +781,7 @@
     }
 
     // ============================================================
-    // 9. CATEGORY
+    // 8. CATEGORY
     // ============================================================
     categoryBar.addEventListener('click', (e) => {
       const btn = e.target.closest('.cat-btn');
@@ -1010,7 +792,7 @@
     });
 
     // ============================================================
-    // 10. ORDER SUBMISSION + SAVE FILE
+    // 9. ORDER SUBMISSION + SAVE FILE
     // ============================================================
     document.getElementById('sendOrderBtn').addEventListener('click', function(e) {
       e.preventDefault();
@@ -1071,7 +853,7 @@
     });
 
     // ============================================================
-    // 11. PRINT RECEIPT
+    // 10. PRINT RECEIPT
     // ============================================================
     document.getElementById('printReceiptBtn').addEventListener('click', function() {
       if (cart.length === 0) { showToast('Cart is empty — nothing to print'); return; }
@@ -1137,7 +919,7 @@
     });
 
     // ============================================================
-    // 12. SHARE
+    // 11. SHARE
     // ============================================================
     function shareOptions() {
       const shareText = `Check out Rubix Studios Print — art & print price list. Order via WhatsApp: 0509835215.`;
@@ -1155,87 +937,48 @@
     document.getElementById('shareBottomBtn').addEventListener('click', shareOptions);
 
     // ============================================================
-    // 13. CART ICON
+    // 12. CART ICON
     // ============================================================
     document.getElementById('cartIcon').addEventListener('click', () => {
       document.getElementById('orderSection').scrollIntoView({ behavior: 'smooth' });
     });
 
     // ============================================================
-    // 14. FIREBASE ADMIN LOGIN
+    // 13. ADMIN LOGIN (basic username/password)
     // ============================================================
     adminToggle.addEventListener('click', () => {
       adminPanel.classList.toggle('visible');
       adminToggle.classList.toggle('active');
     });
 
-    // Google Sign-In button
-    document.getElementById('googleSignInBtn').addEventListener('click', () => {
-      const provider = new firebase.auth.GoogleAuthProvider();
-      auth.signInWithPopup(provider)
-        .then((result) => {
-          const user = result.user;
-          user.getIdTokenResult()
-            .then((idTokenResult) => {
-              if (idTokenResult.claims.admin === true) {
-                isAdminLoggedIn = true;
-                adminLogin.style.display = 'none';
-                adminControls.classList.add('logged-in');
-                adminEmailDisplay.textContent = user.email;
-                renderAdminTable();
-                refreshDocCount();
-                renderAdminDocs();
-                showToast(`Welcome, admin ${user.displayName || user.email}`);
-              } else {
-                showToast('This Google account is not an admin. Ask the owner to approve it.');
-                auth.signOut();
-              }
-            })
-            .catch((error) => {
-              console.error(error);
-              showToast('Could not verify admin status: ' + error.message);
-            });
-        })
-        .catch((error) => {
-          console.error(error);
-          showToast('Google sign-in failed: ' + error.message);
-        });
-    });
-
-    // Logout
-    adminLogoutBtn.addEventListener('click', () => {
-      auth.signOut().then(() => {
-        isAdminLoggedIn = false;
-        adminLogin.style.display = 'flex';
-        adminControls.classList.remove('logged-in');
-        adminEmailDisplay.textContent = 'admin';
-        showToast('Logged out');
-      });
-    });
-
-    // Listen for auth state changes (e.g., page reload while signed in)
-    auth.onAuthStateChanged((user) => {
-      if (user) {
-        user.getIdTokenResult().then((idTokenResult) => {
-          if (idTokenResult.claims.admin === true) {
-            isAdminLoggedIn = true;
-            adminLogin.style.display = 'none';
-            adminControls.classList.add('logged-in');
-            adminEmailDisplay.textContent = user.email;
-            renderAdminTable();
-            refreshDocCount();
-            renderAdminDocs();
-          }
-        });
+    adminLoginBtn.addEventListener('click', () => {
+      if (adminUser.value.trim() === 'RUBIX' && adminPass.value === '123456789') {
+        isAdminLoggedIn = true;
+        adminError.textContent = '';
+        adminLogin.style.display = 'none';
+        adminControls.classList.add('logged-in');
+        renderAdminTable();
+        refreshDocCount();
+        renderAdminDocs();
+        showToast('Welcome, admin RUBIX');
       } else {
-        isAdminLoggedIn = false;
-        adminLogin.style.display = 'flex';
-        adminControls.classList.remove('logged-in');
+        adminError.textContent = 'Invalid username or password';
+        adminPass.value = '';
       }
     });
 
+    adminLogoutBtn.addEventListener('click', () => {
+      isAdminLoggedIn = false;
+      adminLogin.style.display = 'flex';
+      adminControls.classList.remove('logged-in');
+      adminUser.value = '';
+      adminPass.value = '';
+      adminError.textContent = '';
+      showToast('Logged out');
+    });
+
     // ============================================================
-    // 15. ADMIN TABS
+    // 14. ADMIN TABS
     // ============================================================
     document.querySelectorAll('.admin-tab').forEach(tab => {
       tab.addEventListener('click', () => {
@@ -1249,7 +992,7 @@
     });
 
     // ============================================================
-    // 16. ADMIN: PRODUCT TABLE (with saveProducts persistence)
+    // 15. ADMIN: PRODUCT TABLE
     // ============================================================
     function renderAdminTable() {
       if (!isAdminLoggedIn) return;
@@ -1360,7 +1103,7 @@
     }
 
     // ============================================================
-    // 17. ADMIN: ADD PRODUCT
+    // 16. ADMIN: ADD PRODUCT
     // ============================================================
     addProductBtn.addEventListener('click', () => {
       const name = prompt('Product name:', 'New item');
@@ -1382,7 +1125,7 @@
     });
 
     // ============================================================
-    // 18. ADMIN: UPLOADED DOCS
+    // 17. ADMIN: UPLOADED DOCS
     // ============================================================
     async function refreshDocCount() {
       try {
@@ -1467,7 +1210,7 @@
     }
 
     // ============================================================
-    // 19. INIT
+    // 18. INIT
     // ============================================================
     renderProducts('all');
     updateCartUI();
