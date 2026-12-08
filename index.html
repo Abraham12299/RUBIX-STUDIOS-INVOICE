@@ -9,8 +9,6 @@
     * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
     body { background: #f7f5f0; color: #1e1e1e; padding: 2rem 1.5rem 4rem; line-height: 1.5; }
     .container { max-width: 1300px; margin: 0 auto; }
-
-    /* Header */
     .header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-bottom: 2rem; border-bottom: 2px solid #d6cdbc; padding-bottom: 1.2rem; }
     .brand h1 { font-size: 2.2rem; font-weight: 800; letter-spacing: -0.02em; background: linear-gradient(135deg, #2c2c2c 0%, #5e3c1c 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; display: inline-block; margin-right: 0.75rem; }
     .brand .tagline { font-size: 0.9rem; color: #7a6a55; font-weight: 400; letter-spacing: 0.3px; border-left: 2px solid #b8aa94; padding-left: 0.9rem; }
@@ -22,7 +20,6 @@
     .admin-toggle:hover { background: #b38b5d; color: white; }
     .admin-toggle.active { background: #2c2c2c; border-color: #2c2c2c; color: #f7f5f0; }
 
-    /* Search */
     .search-bar { margin-bottom: 1.8rem; position: relative; }
     .search-bar input { width: 100%; padding: 1rem 1.5rem 1rem 3rem; border-radius: 60px; border: 1.5px solid #d6cdbc; background: #ffffff; font-size: 1rem; color: #1e1e1e; transition: border 0.2s, box-shadow 0.2s; box-shadow: 0 4px 12px rgba(0,0,0,0.02); }
     .search-bar input:focus { outline: none; border-color: #b38b5d; box-shadow: 0 4px 16px rgba(179, 139, 93, 0.12); }
@@ -34,14 +31,11 @@
     .suggestion-item .suggestion-cat { font-size: 0.7rem; text-transform: uppercase; color: #a08d75; letter-spacing: 0.4px; }
     .no-suggestions { padding: 1rem 1.5rem; color: #a08d75; font-style: italic; font-size: 0.9rem; }
 
-    /* Admin panel */
     .admin-panel { background: #2c2c2c; color: #f7f5f0; border-radius: 20px; padding: 1.5rem 2rem; margin-bottom: 2rem; display: none; border-left: 6px solid #b38b5d; }
     .admin-panel.visible { display: block; }
     .admin-panel h3 { font-size: 1.2rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.6rem; }
     .admin-panel h3 i { color: #d9b382; }
     .admin-login { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
-    .admin-login input { padding: 0.7rem 1rem; border-radius: 40px; border: 1px solid #5a4d3e; background: #3d352c; color: #f7f5f0; font-size: 0.9rem; min-width: 180px; }
-    .admin-login input::placeholder { color: #a08d75; }
     .admin-login button { background: #b38b5d; border: none; padding: 0.7rem 1.6rem; border-radius: 40px; font-weight: 600; color: #1f1a14; cursor: pointer; transition: background 0.15s; }
     .admin-login button:hover { background: #cfa77a; }
     .admin-login .error-msg { color: #ff9f8a; font-size: 0.85rem; margin-left: 0.5rem; }
@@ -53,7 +47,7 @@
     .admin-toolbar button:hover { background: #cfa77a; }
     .admin-toolbar .logout-btn { background: transparent; border: 1px solid #a08d75; color: #f7f5f0; }
     .admin-toolbar .logout-btn:hover { background: #4a3e31; }
-    .admin-tabs { display: flex; gap: 0.5rem; margin-bottom: 1rem; border-bottom: 1px solid #4a3e31; }
+    .admin-tabs { display: flex; gap: 0.5rem; margin-bottom: 1rem; border-bottom: 1px solid #4a3e31; flex-wrap: wrap; }
     .admin-tab { background: transparent; border: none; color: #a08d75; padding: 0.6rem 1.2rem; font-weight: 600; font-size: 0.85rem; cursor: pointer; border-bottom: 2px solid transparent; transition: all 0.15s; display: flex; align-items: center; gap: 0.4rem; }
     .admin-tab:hover { color: #f7f5f0; }
     .admin-tab.active { color: #d9b382; border-bottom-color: #b38b5d; }
@@ -70,7 +64,6 @@
     .admin-table-wrapper .fee-toggle:checked { background: #1f7a4c; }
     .admin-table-wrapper .fee-toggle::before { content: ''; position: absolute; width: 16px; height: 16px; border-radius: 50%; background: white; top: 2px; left: 2px; transition: transform 0.2s; }
     .admin-table-wrapper .fee-toggle:checked::before { transform: translateX(14px); }
-
     .admin-table-wrapper .actions { display: flex; gap: 0.4rem; }
     .admin-table-wrapper .actions button { background: transparent; border: none; color: #d9b382; cursor: pointer; font-size: 0.9rem; padding: 4px 6px; border-radius: 6px; transition: background 0.1s; }
     .admin-table-wrapper .actions button:hover { background: #4a3e31; }
@@ -94,19 +87,16 @@
     .admin-note { font-size: 0.78rem; color: #a08d75; margin-top: 0.9rem; font-style: italic; line-height: 1.4; }
     .admin-note strong { color: #d9b382; font-style: normal; }
 
-    /* Context */
     .context-note { background: #efe8de; border-left: 6px solid #b38b5d; padding: 1.2rem 1.8rem; border-radius: 16px; margin-bottom: 2rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; font-size: 0.95rem; color: #4a3e31; }
     .share-btn { background: #ffffff; border: 1.5px solid #b38b5d; color: #4a3e31; padding: 0.5rem 1.3rem; border-radius: 40px; font-weight: 600; font-size: 0.85rem; cursor: pointer; display: flex; align-items: center; gap: 0.5rem; transition: all 0.15s; white-space: nowrap; }
     .share-btn:hover { background: #b38b5d; color: white; }
 
-    /* Category filter */
     .category-bar { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 2rem; }
     .cat-btn { background: transparent; border: 1.5px solid #cfc3b2; padding: 0.6rem 1.4rem; border-radius: 40px; font-weight: 500; color: #3d352c; cursor: pointer; transition: all 0.2s; font-size: 0.9rem; }
     .cat-btn.active { background: #2c2c2c; border-color: #2c2c2c; color: #f7f5f0; }
     .cat-btn:hover { background: #e3d9cd; border-color: #b8aa94; }
     .cat-btn.active:hover { background: #3f3a34; }
 
-    /* Product grid */
     .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.8rem; margin-bottom: 3.5rem; }
     .product-card { background: #ffffff; border-radius: 24px; padding: 0 0 1.5rem; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.03), 0 2px 6px rgba(0, 0, 0, 0.02); border: 1px solid #ede7de; transition: transform 0.15s, box-shadow 0.2s; display: flex; flex-direction: column; overflow: hidden; }
     .product-card:hover { box-shadow: 0 16px 30px -8px rgba(0, 0, 0, 0.08); transform: translateY(-2px); }
@@ -129,7 +119,6 @@
     .add-to-cart:hover { background: #4d3a28; }
     .upload-note { font-size: 0.7rem; color: #a08d75; margin-top: 0.6rem; display: flex; align-items: center; gap: 5px; }
 
-    /* Order */
     .order-section { background: #ffffff; border-radius: 28px; padding: 2.2rem 2rem; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.04); border: 1px solid #e8dfd4; margin-top: 2rem; }
     .section-title { font-size: 1.6rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.8rem; }
     .section-title i { color: #b38b5d; font-size: 1.5rem; }
@@ -145,7 +134,6 @@
     .cart-total { text-align: right; font-size: 1.2rem; font-weight: 700; margin: 1.5rem 0 1.8rem; padding-top: 0.8rem; border-top: 2px dashed #dbd0c2; }
     .cart-total span { color: #2c2c2c; font-size: 1.6rem; margin-left: 0.5rem; }
 
-    /* Form */
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.8rem; }
     .form-field { display: flex; flex-direction: column; gap: 0.4rem; }
     .form-field label { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; color: #7a6a55; }
@@ -191,7 +179,6 @@
       .product-grid { grid-template-columns: 1fr; }
       .context-note { flex-direction: column; align-items: flex-start; }
       .admin-login { flex-direction: column; align-items: stretch; }
-      .admin-login input { min-width: auto; }
       .admin-table-wrapper { font-size: 0.7rem; }
       .admin-table-wrapper input { max-width: 70px; }
       .search-bar input { padding: 0.9rem 1.2rem 0.9rem 2.8rem; }
@@ -201,17 +188,13 @@
 </head>
 <body>
 <div class="container">
-
-  <!-- Header -->
   <div class="header">
     <div class="brand">
       <h1>RUBIX STUDIOS PRINT</h1>
       <span class="tagline">art · print · custom</span>
     </div>
     <div class="header-actions">
-      <button class="admin-toggle" id="adminToggle">
-        <i class="fas fa-lock"></i> Admin
-      </button>
+      <button class="admin-toggle" id="adminToggle"><i class="fas fa-lock"></i> Admin</button>
       <div class="cart-icon" id="cartIcon">
         <i class="fas fa-shopping-bag"></i>
         <span class="cart-count" id="cartCount">0</span>
@@ -219,19 +202,19 @@
     </div>
   </div>
 
-  <!-- Admin panel -->
   <div class="admin-panel" id="adminPanel">
     <h3><i class="fas fa-shield-alt"></i> Admin access</h3>
     <div class="admin-login" id="adminLogin">
-      <input type="text" id="adminUser" placeholder="Username">
-      <input type="password" id="adminPass" placeholder="Password">
-      <button id="adminLoginBtn">Log in</button>
+      <p style="font-size:0.9rem; color:#c9b9a4; width:100%;">Sign in with your approved Google account.</p>
+      <button id="googleSignInBtn" style="background:#ffffff; color:#1f1a14; display:flex; align-items:center; gap:0.6rem;">
+        <i class="fab fa-google" style="color:#db4437;"></i> Sign in with Google
+      </button>
       <span class="error-msg" id="adminError"></span>
     </div>
     <div class="admin-controls" id="adminControls">
       <div class="admin-toolbar">
         <div class="left">
-          <span><i class="fas fa-check-circle" style="color:#6fbf8b;"></i> Logged in as <strong>RUBIX</strong></span>
+          <span><i class="fas fa-check-circle" style="color:#6fbf8b;"></i> Logged in as <strong id="adminEmailDisplay">admin</strong></span>
         </div>
         <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
           <button id="addProductBtn"><i class="fas fa-plus"></i> Add product</button>
@@ -240,23 +223,16 @@
       </div>
 
       <div class="admin-tabs">
-        <button class="admin-tab active" data-tab="products">
-          <i class="fas fa-box"></i> Products
-        </button>
-        <button class="admin-tab" data-tab="docs">
-          <i class="fas fa-folder-open"></i> Uploaded docs
-          <span class="tab-count" id="docCount">0</span>
-        </button>
+        <button class="admin-tab active" data-tab="products"><i class="fas fa-box"></i> Products</button>
+        <button class="admin-tab" data-tab="docs"><i class="fas fa-folder-open"></i> Uploaded docs <span class="tab-count" id="docCount">0</span></button>
+        <button class="admin-tab" data-tab="admins"><i class="fas fa-users"></i> Manage Admins</button>
       </div>
 
       <div class="admin-tab-content" id="tabProducts">
         <div class="admin-table-wrapper">
           <table id="adminProductTable">
             <thead>
-              <tr>
-                <th>Img</th><th>Name</th><th>Category</th><th>Price</th><th>Unit</th>
-                <th>Fee on</th><th>Min qty</th><th>Fee</th><th></th>
-              </tr>
+              <tr><th>Img</th><th>Name</th><th>Category</th><th>Price</th><th>Unit</th><th>Fee on</th><th>Min qty</th><th>Fee</th><th></th></tr>
             </thead>
             <tbody id="adminProductBody"></tbody>
           </table>
@@ -267,21 +243,35 @@
         <div id="adminDocsContainer"></div>
       </div>
 
+      <div class="admin-tab-content" id="tabAdmins" style="display:none;">
+        <div class="admin-table-wrapper">
+          <table class="admin-docs-table">
+            <thead><tr><th>Email</th><th>Date Added</th><th>Actions</th></tr></thead>
+            <tbody id="adminListBody"></tbody>
+          </table>
+        </div>
+        <div style="margin-top: 1.5rem; display: flex; gap: 0.8rem; flex-wrap: wrap;">
+          <input type="email" id="newAdminEmail" placeholder="new-admin@gmail.com" style="padding:0.6rem 1rem; border-radius:20px; border:1px solid #5a4d3e; background:#3d352c; color:#f7f5f0; flex:1; min-width:200px;">
+          <button id="addAdminBtn" style="background:#1f7a4c; border:none; padding:0.6rem 1.5rem; border-radius:20px; font-weight:600; color:white; cursor:pointer;">Add Admin</button>
+        </div>
+        <p class="admin-note" style="margin-top:1rem;">
+          <i class="fas fa-info-circle"></i> New admins must sign in once with Google before they can access the admin panel. You cannot remove yourself.
+        </p>
+      </div>
+
       <p class="admin-note">
-        <strong>Persistence:</strong> All product changes (prices, fees, images) are saved in your browser via <em>localStorage</em> and will survive page refreshes.<br>
-        <strong>Login:</strong> Basic username/password login. Firebase or another auth provider can be added later without touching the rest of the app.
+        <strong>Persistence:</strong> Product changes are saved in your browser via <em>localStorage</em>.<br>
+        <strong>Firebase:</strong> Admin access is secured with Google Sign-In + Firestore admin list.
       </p>
     </div>
   </div>
 
-  <!-- Search -->
   <div class="search-bar">
     <i class="fas fa-search"></i>
     <input type="text" id="searchInput" placeholder="Search products by name, category, or keyword…" autocomplete="off">
     <div class="search-suggestions" id="searchSuggestions"></div>
   </div>
 
-  <!-- Context -->
   <div class="context-note">
     <div style="flex: 1;">
       <i class="fas fa-info-circle"></i>
@@ -289,12 +279,9 @@
       Prices in GH₵ (Ghana Cedis) or PS (per sheet). Admin can update prices, add products, upload images, and set small-quantity fees.
       Orders go to WhatsApp: <strong>0509835215</strong>.
     </div>
-    <button class="share-btn" id="shareTopBtn">
-      <i class="fas fa-share-alt"></i> Share for more options
-    </button>
+    <button class="share-btn" id="shareTopBtn"><i class="fas fa-share-alt"></i> Share for more options</button>
   </div>
 
-  <!-- Categories -->
   <div class="category-bar" id="categoryBar">
     <button class="cat-btn active" data-category="all">All items</button>
     <button class="cat-btn" data-category="Paper">Paper</button>
@@ -311,32 +298,18 @@
     <button class="cat-btn" data-category="UV DTF">UV DTF</button>
   </div>
 
-  <!-- Product grid -->
   <div class="product-grid" id="productGrid"></div>
 
-  <!-- Order section -->
   <div class="order-section" id="orderSection">
-    <div class="section-title">
-      <i class="fas fa-receipt"></i> Your order
-    </div>
-
+    <div class="section-title"><i class="fas fa-receipt"></i> Your order</div>
     <div id="cartItemsContainer"></div>
     <div class="cart-total" id="cartTotalDisplay">Total: GH₵ 0.00</div>
 
     <form id="orderForm" onsubmit="return false;">
       <div class="form-grid">
-        <div class="form-field">
-          <label>Full name</label>
-          <input type="text" id="fullName" placeholder="e.g. Ama Mensah" required>
-        </div>
-        <div class="form-field">
-          <label>Phone number</label>
-          <input type="tel" id="phoneNumber" placeholder="e.g. 0244123456" required>
-        </div>
-        <div class="form-field full-width">
-          <label>Delivery / Pickup address (or note)</label>
-          <input type="text" id="addressNote" placeholder="Pickup at shop or delivery address">
-        </div>
+        <div class="form-field"><label>Full name</label><input type="text" id="fullName" placeholder="e.g. Ama Mensah" required></div>
+        <div class="form-field"><label>Phone number</label><input type="tel" id="phoneNumber" placeholder="e.g. 0244123456" required></div>
+        <div class="form-field full-width"><label>Delivery / Pickup address (or note)</label><input type="text" id="addressNote" placeholder="Pickup at shop or delivery address"></div>
         <div class="form-field full-width">
           <label>Upload design / document (optional)</label>
           <div class="file-upload-wrapper">
@@ -364,35 +337,43 @@
         <span>We'll send payment info on WhatsApp after order.</span>
       </div>
 
-      <button type="submit" class="whatsapp-btn" id="sendOrderBtn">
-        <i class="fab fa-whatsapp"></i> Send order to WhatsApp (0509835215)
-      </button>
+      <button type="submit" class="whatsapp-btn" id="sendOrderBtn"><i class="fab fa-whatsapp"></i> Send order to WhatsApp (0509835215)</button>
     </form>
 
-    <div class="receipt-actions">
-      <button class="print-receipt-btn" id="printReceiptBtn">
-        <i class="fas fa-print"></i> Print receipt
-      </button>
-    </div>
-
-    <div class="share-section">
-      <button class="share-btn-large" id="shareBottomBtn">
-        <i class="fas fa-share-alt"></i> Share for more options
-      </button>
-    </div>
-
-    <div class="footer-note">
-      <i class="fas fa-lock"></i> Your design is safe. We'll confirm everything on WhatsApp.
-    </div>
+    <div class="receipt-actions"><button class="print-receipt-btn" id="printReceiptBtn"><i class="fas fa-print"></i> Print receipt</button></div>
+    <div class="share-section"><button class="share-btn-large" id="shareBottomBtn"><i class="fas fa-share-alt"></i> Share for more options</button></div>
+    <div class="footer-note"><i class="fas fa-lock"></i> Your design is safe. We'll confirm everything on WhatsApp.</div>
   </div>
 </div>
 
 <div class="toast" id="toastMessage">Item added to cart</div>
 
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+
 <script>
   (function() {
     // ============================================================
-    // 1. PRODUCT DATA — persists via localStorage
+    // FIREBASE CONFIG (your project)
+    // ============================================================
+    const firebaseConfig = {
+      apiKey: "AIzaSyDhJnMLF0YWzFEFGIA0O_Al9el10M4sXsg",
+      authDomain: "rubix-studios-print.firebaseapp.com",
+      databaseURL: "https://rubix-studios-print-default-rtdb.firebaseio.com",
+      projectId: "rubix-studios-print",
+      storageBucket: "rubix-studios-print.firebasestorage.app",
+      messagingSenderId: "372823942880",
+      appId: "1:372823942880:web:0ab52a9d9cf87ec9cad285",
+      measurementId: "G-SCQWR4NLQX"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+
+    // ============================================================
+    // PRODUCTS
     // ============================================================
     const DEFAULT_PRODUCTS = [
       { id: 1, name: 'Art Paper A4', category: 'Paper', price: 1.00, unit: 'GHC', feeEnabled: false, feeMinQty: 12, feeAmount: 50.00, image: null },
@@ -456,13 +437,10 @@
     ];
 
     let PRODUCTS = JSON.parse(localStorage.getItem('rubixProducts')) || DEFAULT_PRODUCTS;
-
-    function saveProducts() {
-      localStorage.setItem('rubixProducts', JSON.stringify(PRODUCTS));
-    }
+    function saveProducts() { localStorage.setItem('rubixProducts', JSON.stringify(PRODUCTS)); }
 
     // ============================================================
-    // 2. STATE & DOM
+    // STATE
     // ============================================================
     let cart = [];
     let isAdminLoggedIn = false;
@@ -482,18 +460,18 @@
     const adminPanel = document.getElementById('adminPanel');
     const adminLogin = document.getElementById('adminLogin');
     const adminControls = document.getElementById('adminControls');
-    const adminUser = document.getElementById('adminUser');
-    const adminPass = document.getElementById('adminPass');
-    const adminLoginBtn = document.getElementById('adminLoginBtn');
-    const adminError = document.getElementById('adminError');
     const adminLogoutBtn = document.getElementById('adminLogoutBtn');
     const adminProductBody = document.getElementById('adminProductBody');
     const addProductBtn = document.getElementById('addProductBtn');
     const adminDocsContainer = document.getElementById('adminDocsContainer');
     const docCountSpan = document.getElementById('docCount');
+    const adminEmailDisplay = document.getElementById('adminEmailDisplay');
+    const adminListBody = document.getElementById('adminListBody');
+    const newAdminEmail = document.getElementById('newAdminEmail');
+    const addAdminBtn = document.getElementById('addAdminBtn');
 
     // ============================================================
-    // 3. INDEXEDDB HELPERS (for uploaded docs)
+    // INDEXEDDB
     // ============================================================
     const DB_NAME = 'rubixStudioDB';
     const DB_VERSION = 1;
@@ -503,253 +481,179 @@
       return new Promise((resolve, reject) => {
         const req = indexedDB.open(DB_NAME, DB_VERSION);
         req.onupgradeneeded = (e) => {
-          const db = e.target.result;
-          if (!db.objectStoreNames.contains(STORE_NAME)) {
-            db.createObjectStore(STORE_NAME, { keyPath: 'id', autoIncrement: true });
-          }
+          const d = e.target.result;
+          if (!d.objectStoreNames.contains(STORE_NAME)) d.createObjectStore(STORE_NAME, { keyPath: 'id', autoIncrement: true });
         };
         req.onsuccess = () => resolve(req.result);
         req.onerror = () => reject(req.error);
       });
     }
-
     async function addUpload(upload) {
-      const db = await openDB();
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_NAME, 'readwrite');
-        const store = tx.objectStore(STORE_NAME);
-        const req = store.add(upload);
-        req.onsuccess = () => resolve(req.result);
-        req.onerror = () => reject(req.error);
+      const d = await openDB();
+      return new Promise((res, rej) => {
+        const tx = d.transaction(STORE_NAME, 'readwrite');
+        const r = tx.objectStore(STORE_NAME).add(upload);
+        r.onsuccess = () => res(r.result);
+        r.onerror = () => rej(r.error);
       });
     }
-
     async function getAllUploads() {
-      const db = await openDB();
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_NAME, 'readonly');
-        const store = tx.objectStore(STORE_NAME);
-        const req = store.getAll();
-        req.onsuccess = () => resolve(req.result);
-        req.onerror = () => reject(req.error);
+      const d = await openDB();
+      return new Promise((res, rej) => {
+        const tx = d.transaction(STORE_NAME, 'readonly');
+        const r = tx.objectStore(STORE_NAME).getAll();
+        r.onsuccess = () => res(r.result);
+        r.onerror = () => rej(r.error);
       });
     }
-
     async function deleteUpload(id) {
-      const db = await openDB();
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_NAME, 'readwrite');
-        const store = tx.objectStore(STORE_NAME);
-        const req = store.delete(id);
-        req.onsuccess = () => resolve();
-        req.onerror = () => reject(req.error);
+      const d = await openDB();
+      return new Promise((res, rej) => {
+        const tx = d.transaction(STORE_NAME, 'readwrite');
+        const r = tx.objectStore(STORE_NAME).delete(id);
+        r.onsuccess = () => res();
+        r.onerror = () => rej(r.error);
       });
     }
 
     // ============================================================
-    // 4. HELPERS
+    // HELPERS
     // ============================================================
     function showToast(msg) {
       toastMessage.textContent = msg;
       toastMessage.classList.add('show');
-      setTimeout(() => toastMessage.classList.remove('show'), 1800);
+      setTimeout(() => toastMessage.classList.remove('show'), 2000);
     }
-
-    function formatPrice(amount) { return 'GH₵ ' + amount.toFixed(2); }
-
-    function formatBytes(bytes) {
-      if (!bytes || bytes === 0) return '0 B';
-      if (bytes < 1024) return bytes + ' B';
-      if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
-      return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+    function formatPrice(a) { return 'GH₵ ' + a.toFixed(2); }
+    function formatBytes(b) {
+      if (!b || b === 0) return '0 B';
+      if (b < 1024) return b + ' B';
+      if (b < 1048576) return (b / 1024).toFixed(1) + ' KB';
+      return (b / 1048576).toFixed(2) + ' MB';
     }
-
     function getFeeForItem(item) {
       if (!item.feeEnabled) return 0;
-      if (item.quantity < item.feeMinQty) return item.feeAmount;
-      return 0;
+      return item.quantity < item.feeMinQty ? item.feeAmount : 0;
     }
-
     function calculateTotals() {
       let subtotal = 0, totalFees = 0;
-      cart.forEach(item => {
-        subtotal += item.price * item.quantity;
-        totalFees += getFeeForItem(item);
-      });
+      cart.forEach(i => { subtotal += i.price * i.quantity; totalFees += getFeeForItem(i); });
       return { subtotal, totalFees, grandTotal: subtotal + totalFees };
     }
-
-    function getFilteredProducts(category) {
-      let filtered = category === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.category === category);
+    function getFilteredProducts(cat) {
+      let f = cat === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.category === cat);
       if (searchQuery.trim()) {
         const q = searchQuery.toLowerCase().trim();
-        filtered = filtered.filter(p =>
-          p.name.toLowerCase().includes(q) ||
-          p.category.toLowerCase().includes(q) ||
-          (p.unit && p.unit.toLowerCase().includes(q))
-        );
+        f = f.filter(p => p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || (p.unit && p.unit.toLowerCase().includes(q)));
       }
-      return filtered;
+      return f;
     }
 
     // ============================================================
-    // 5. RENDER PRODUCTS
+    // RENDER PRODUCTS
     // ============================================================
     function renderProducts(category = 'all') {
       const filtered = getFilteredProducts(category);
       if (filtered.length === 0) {
-        productGrid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:3rem; color:#a08d75;">
-          <i class="fas fa-search" style="font-size:2rem; margin-bottom:0.8rem; display:block; color:#cfc3b2;"></i>
-          No products found${searchQuery ? ` for "${searchQuery}"` : ' in this category'}.
-        </div>`;
+        productGrid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:3rem; color:#a08d75;"><i class="fas fa-search" style="font-size:2rem; margin-bottom:0.8rem; display:block; color:#cfc3b2;"></i>No products found${searchQuery ? ` for "${searchQuery}"` : ' in this category'}.</div>`;
         return;
       }
       let html = '';
-      filtered.forEach(product => {
-        const cartItem = cart.find(item => item.productId === product.id);
-        const qty = cartItem ? cartItem.quantity : 1;
-        const priceDisplay = product.unit === 'PS'
-          ? `${product.price.toFixed(2)} PS`
-          : `GH₵ ${product.price.toFixed(2)}`;
-        let feeBadge = '';
-        if (product.feeEnabled) {
-          feeBadge = `<div class="fee-badge"><i class="fas fa-exclamation-circle"></i> Below ${product.feeMinQty} pcs: +${formatPrice(product.feeAmount)}</div>`;
-        }
-        let imageHTML = product.image
-          ? `<img src="${product.image}" alt="${product.name}" loading="lazy">`
-          : `<div class="product-image-placeholder"><i class="fas fa-image"></i><span>No image yet</span></div>`;
-
+      filtered.forEach(p => {
+        const ci = cart.find(i => i.productId === p.id);
+        const qty = ci ? ci.quantity : 1;
+        const priceDisplay = p.unit === 'PS' ? `${p.price.toFixed(2)} PS` : `GH₵ ${p.price.toFixed(2)}`;
+        let feeBadge = p.feeEnabled ? `<div class="fee-badge"><i class="fas fa-exclamation-circle"></i> Below ${p.feeMinQty} pcs: +${formatPrice(p.feeAmount)}</div>` : '';
+        let imageHTML = p.image ? `<img src="${p.image}" alt="${p.name}" loading="lazy">` : `<div class="product-image-placeholder"><i class="fas fa-image"></i><span>No image yet</span></div>`;
         html += `
-          <div class="product-card" data-product-id="${product.id}">
+          <div class="product-card" data-product-id="${p.id}">
             <div class="product-image-wrap">${imageHTML}</div>
             <div class="product-body">
-              <div class="product-category">${product.category}</div>
-              <div class="product-name">${product.name}</div>
+              <div class="product-category">${p.category}</div>
+              <div class="product-name">${p.name}</div>
               <div class="product-price">${priceDisplay} <small>per unit</small></div>
               ${feeBadge}
               <div class="product-actions">
-                <div class="qty-selector" data-product-id="${product.id}">
-                  <button class="qty-minus" data-product-id="${product.id}">−</button>
-                  <span class="qty-value" id="qty-${product.id}">${qty}</span>
-                  <button class="qty-plus" data-product-id="${product.id}">+</button>
+                <div class="qty-selector" data-product-id="${p.id}">
+                  <button class="qty-minus" data-product-id="${p.id}">−</button>
+                  <span class="qty-value" id="qty-${p.id}">${qty}</span>
+                  <button class="qty-plus" data-product-id="${p.id}">+</button>
                 </div>
-                <button class="add-to-cart" data-product-id="${product.id}">
-                  <i class="fas fa-plus-circle"></i> Add
-                </button>
+                <button class="add-to-cart" data-product-id="${p.id}"><i class="fas fa-plus-circle"></i> Add</button>
               </div>
               <div class="upload-note"><i class="fas fa-paperclip"></i> Attach design after adding</div>
             </div>
-          </div>
-        `;
+          </div>`;
       });
       productGrid.innerHTML = html;
       attachProductEvents();
     }
-
     function attachProductEvents() {
-      document.querySelectorAll('.qty-minus').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          const pid = parseInt(btn.dataset.productId);
-          const span = document.getElementById(`qty-${pid}`);
-          let val = parseInt(span.textContent);
-          if (val > 1) { val--; span.textContent = val; }
-        });
-      });
-      document.querySelectorAll('.qty-plus').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          const pid = parseInt(btn.dataset.productId);
-          const span = document.getElementById(`qty-${pid}`);
-          span.textContent = parseInt(span.textContent) + 1;
-        });
-      });
-      document.querySelectorAll('.add-to-cart').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          const pid = parseInt(btn.dataset.productId);
-          const qty = parseInt(document.getElementById(`qty-${pid}`).textContent);
-          addToCart(pid, qty);
-        });
-      });
+      document.querySelectorAll('.qty-minus').forEach(b => b.addEventListener('click', e => {
+        e.stopPropagation();
+        const pid = parseInt(b.dataset.productId);
+        const span = document.getElementById(`qty-${pid}`);
+        let v = parseInt(span.textContent); if (v > 1) { v--; span.textContent = v; }
+      }));
+      document.querySelectorAll('.qty-plus').forEach(b => b.addEventListener('click', e => {
+        e.stopPropagation();
+        const pid = parseInt(b.dataset.productId);
+        const span = document.getElementById(`qty-${pid}`);
+        span.textContent = parseInt(span.textContent) + 1;
+      }));
+      document.querySelectorAll('.add-to-cart').forEach(b => b.addEventListener('click', e => {
+        e.stopPropagation();
+        const pid = parseInt(b.dataset.productId);
+        const qty = parseInt(document.getElementById(`qty-${pid}`).textContent);
+        addToCart(pid, qty);
+      }));
     }
 
     // ============================================================
-    // 6. SEARCH
+    // SEARCH
     // ============================================================
     function renderSearchSuggestions(query) {
       if (!query.trim()) { searchSuggestions.classList.remove('visible'); return; }
       const q = query.toLowerCase().trim();
-      const matches = PRODUCTS.filter(p =>
-        p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q)
-      ).slice(0, 8);
-
-      if (matches.length === 0) {
-        searchSuggestions.innerHTML = `<div class="no-suggestions">No matches for "${query}"</div>`;
-      } else {
-        searchSuggestions.innerHTML = matches.map(p => `
-          <div class="suggestion-item" data-product-id="${p.id}">
-            <span>${p.name}</span>
-            <span class="suggestion-cat">${p.category}</span>
-          </div>
-        `).join('');
-      }
+      const matches = PRODUCTS.filter(p => p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q)).slice(0, 8);
+      searchSuggestions.innerHTML = matches.length === 0
+        ? `<div class="no-suggestions">No matches for "${query}"</div>`
+        : matches.map(p => `<div class="suggestion-item" data-product-id="${p.id}"><span>${p.name}</span><span class="suggestion-cat">${p.category}</span></div>`).join('');
       searchSuggestions.classList.add('visible');
-      searchSuggestions.querySelectorAll('.suggestion-item').forEach(item => {
-        item.addEventListener('click', () => {
-          searchInput.value = item.querySelector('span').textContent;
-          searchQuery = searchInput.value;
-          searchSuggestions.classList.remove('visible');
-          document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
-          document.querySelector('.cat-btn[data-category="all"]').classList.add('active');
-          renderProducts('all');
-        });
-      });
-    }
-    searchInput.addEventListener('input', (e) => {
-      searchQuery = e.target.value;
-      renderSearchSuggestions(searchQuery);
-    });
-    searchInput.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') {
+      searchSuggestions.querySelectorAll('.suggestion-item').forEach(it => it.addEventListener('click', () => {
+        searchInput.value = it.querySelector('span').textContent;
+        searchQuery = searchInput.value;
         searchSuggestions.classList.remove('visible');
-        renderProducts(document.querySelector('.cat-btn.active')?.dataset.category || 'all');
-      }
-    });
-    document.addEventListener('click', (e) => {
-      if (!e.target.closest('.search-bar')) searchSuggestions.classList.remove('visible');
-    });
+        document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+        document.querySelector('.cat-btn[data-category="all"]').classList.add('active');
+        renderProducts('all');
+      }));
+    }
+    searchInput.addEventListener('input', e => { searchQuery = e.target.value; renderSearchSuggestions(searchQuery); });
+    searchInput.addEventListener('keydown', e => { if (e.key === 'Enter') { searchSuggestions.classList.remove('visible'); renderProducts(document.querySelector('.cat-btn.active')?.dataset.category || 'all'); } });
+    document.addEventListener('click', e => { if (!e.target.closest('.search-bar')) searchSuggestions.classList.remove('visible'); });
     searchInput.addEventListener('blur', () => setTimeout(() => searchSuggestions.classList.remove('visible'), 200));
     searchInput.addEventListener('focus', () => { if (searchQuery.trim()) renderSearchSuggestions(searchQuery); });
 
     // ============================================================
-    // 7. CART
+    // CART
     // ============================================================
     function addToCart(productId, quantity) {
       const product = PRODUCTS.find(p => p.id === productId);
       if (!product) return;
-      const existing = cart.find(item => item.productId === productId);
-      if (existing) {
-        existing.quantity += quantity;
-      } else {
-        cart.push({
-          productId: product.id, name: product.name, price: product.price, unit: product.unit,
-          quantity: quantity, feeEnabled: product.feeEnabled, feeMinQty: product.feeMinQty, feeAmount: product.feeAmount
-        });
-      }
+      const ex = cart.find(i => i.productId === productId);
+      if (ex) ex.quantity += quantity;
+      else cart.push({ productId: product.id, name: product.name, price: product.price, unit: product.unit, quantity, feeEnabled: product.feeEnabled, feeMinQty: product.feeMinQty, feeAmount: product.feeAmount });
       updateCartUI();
       showToast(`${quantity} × ${product.name} added`);
     }
-
     function removeFromCart(productId) {
-      cart = cart.filter(item => item.productId !== productId);
+      cart = cart.filter(i => i.productId !== productId);
       updateCartUI();
-      const qtySpan = document.getElementById(`qty-${productId}`);
-      if (qtySpan) qtySpan.textContent = '1';
+      const s = document.getElementById(`qty-${productId}`); if (s) s.textContent = '1';
     }
-
     function updateCartUI() {
-      cartCountSpan.textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
+      cartCountSpan.textContent = cart.reduce((s, i) => s + i.quantity, 0);
       if (cart.length === 0) {
         cartItemsContainer.innerHTML = `<div class="empty-cart"><i class="fas fa-shopping-basket"></i> Your cart is empty. Add something.</div>`;
         cartTotalDisplay.textContent = `Total: GH₵ 0.00`;
@@ -757,228 +661,170 @@
       }
       const { subtotal, totalFees, grandTotal } = calculateTotals();
       let html = `<table class="cart-table"><thead><tr><th>Item</th><th>Qty</th><th>Price</th><th></th></tr></thead><tbody>`;
-      cart.forEach(item => {
-        const lineSubtotal = item.price * item.quantity;
-        const displayPrice = item.unit === 'PS' ? `${lineSubtotal.toFixed(2)} PS` : `GH₵ ${lineSubtotal.toFixed(2)}`;
-        const fee = getFeeForItem(item);
-        html += `
-          <tr>
-            <td class="item-name">${item.name}<br><span style="font-size:0.75rem; color:#8a7a66;">(${item.unit})</span></td>
-            <td>${item.quantity}</td>
-            <td class="item-price">${displayPrice}</td>
-            <td><button class="remove-item" data-product-id="${item.productId}"><i class="fas fa-trash-alt"></i></button></td>
-          </tr>`;
-        if (fee > 0) {
-          html += `<tr class="fee-row"><td colspan="2"><i class="fas fa-exclamation-circle"></i> Small-quantity fee (below ${item.feeMinQty} pcs)</td><td>${formatPrice(fee)}</td><td></td></tr>`;
-        }
+      cart.forEach(i => {
+        const ls = i.price * i.quantity;
+        const dp = i.unit === 'PS' ? `${ls.toFixed(2)} PS` : `GH₵ ${ls.toFixed(2)}`;
+        const fee = getFeeForItem(i);
+        html += `<tr><td class="item-name">${i.name}<br><span style="font-size:0.75rem; color:#8a7a66;">(${i.unit})</span></td><td>${i.quantity}</td><td class="item-price">${dp}</td><td><button class="remove-item" data-product-id="${i.productId}"><i class="fas fa-trash-alt"></i></button></td></tr>`;
+        if (fee > 0) html += `<tr class="fee-row"><td colspan="2"><i class="fas fa-exclamation-circle"></i> Small-quantity fee (below ${i.feeMinQty} pcs)</td><td>${formatPrice(fee)}</td><td></td></tr>`;
       });
       html += `</tbody></table>`;
       cartItemsContainer.innerHTML = html;
       cartTotalDisplay.innerHTML = `Subtotal: ${formatPrice(subtotal)}${totalFees > 0 ? ` + fees: ${formatPrice(totalFees)}` : ''}<br>Total: <span>${formatPrice(grandTotal)}</span>`;
-      document.querySelectorAll('.remove-item').forEach(btn => {
-        btn.addEventListener('click', () => removeFromCart(parseInt(btn.dataset.productId)));
-      });
+      document.querySelectorAll('.remove-item').forEach(b => b.addEventListener('click', () => removeFromCart(parseInt(b.dataset.productId))));
     }
 
     // ============================================================
-    // 8. CATEGORY
+    // CATEGORY
     // ============================================================
-    categoryBar.addEventListener('click', (e) => {
-      const btn = e.target.closest('.cat-btn');
-      if (!btn) return;
-      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      renderProducts(btn.dataset.category);
+    categoryBar.addEventListener('click', e => {
+      const b = e.target.closest('.cat-btn'); if (!b) return;
+      document.querySelectorAll('.cat-btn').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      renderProducts(b.dataset.category);
     });
 
     // ============================================================
-    // 9. ORDER SUBMISSION + SAVE FILE
+    // ORDER SUBMIT
     // ============================================================
-    document.getElementById('sendOrderBtn').addEventListener('click', function(e) {
+    document.getElementById('sendOrderBtn').addEventListener('click', e => {
       e.preventDefault();
       const name = document.getElementById('fullName').value.trim();
       const phone = document.getElementById('phoneNumber').value.trim();
       const address = document.getElementById('addressNote').value.trim();
-      const fileInput = document.getElementById('designFile');
-      const fileObj = fileInput.files.length > 0 ? fileInput.files[0] : null;
+      const fi = document.getElementById('designFile');
+      const fileObj = fi.files.length > 0 ? fi.files[0] : null;
       const fileName = fileObj ? fileObj.name : 'No file attached';
       const fulfilment = document.querySelector('input[name="fulfilment"]:checked').value;
-
-      if (!name) { showToast('Please enter your full name'); return; }
-      if (!phone) { showToast('Please enter your phone number'); return; }
-      if (cart.length === 0) { showToast('Your cart is empty'); return; }
-
+      if (!name) return showToast('Please enter your full name');
+      if (!phone) return showToast('Please enter your phone number');
+      if (cart.length === 0) return showToast('Your cart is empty');
       const { subtotal, totalFees, grandTotal } = calculateTotals();
-
       let itemsSummary = '';
-      cart.forEach(item => {
-        const lineSubtotal = item.price * item.quantity;
-        const displayPrice = item.unit === 'PS' ? `${lineSubtotal.toFixed(2)} PS` : `GH₵ ${lineSubtotal.toFixed(2)}`;
-        itemsSummary += `${item.name} × ${item.quantity} (${item.unit}) — ${displayPrice}\n`;
-        const fee = getFeeForItem(item);
+      cart.forEach(i => {
+        const ls = i.price * i.quantity;
+        const dp = i.unit === 'PS' ? `${ls.toFixed(2)} PS` : `GH₵ ${ls.toFixed(2)}`;
+        itemsSummary += `${i.name} × ${i.quantity} (${i.unit}) — ${dp}\n`;
+        const fee = getFeeForItem(i);
         if (fee > 0) itemsSummary += `   ⚠ Small-quantity fee: ${formatPrice(fee)}\n`;
       });
-
-      let message = `*NEW ORDER — Rubix Studios Print*\n\n`;
-      message += `*Customer:* ${name}\n*Phone:* ${phone}\n*Fulfilment:* ${fulfilment}\n`;
-      message += `*Address/Note:* ${address || '—'}\n*Design file:* ${fileName}\n\n`;
-      message += `*ORDER ITEMS:*\n${itemsSummary}\n`;
-      message += `*Subtotal: ${formatPrice(subtotal)}*`;
-      if (totalFees > 0) message += `\n*Small-quantity fees: ${formatPrice(totalFees)}*`;
-      message += `\n*TOTAL: ${formatPrice(grandTotal)}*\n\n`;
-      if (fileObj) message += `📎 *Please attach your design file* ("${fileName}") in this WhatsApp chat.\n\n`;
-      message += `Please send payment details. Thank you!`;
-
-      const waNumber = '233509835215';
-      const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`;
-      window.open(waUrl, '_blank');
-
+      let msg = `*NEW ORDER — Rubix Studios Print*\n\n*Customer:* ${name}\n*Phone:* ${phone}\n*Fulfilment:* ${fulfilment}\n*Address/Note:* ${address || '—'}\n*Design file:* ${fileName}\n\n*ORDER ITEMS:*\n${itemsSummary}\n*Subtotal: ${formatPrice(subtotal)}*`;
+      if (totalFees > 0) msg += `\n*Small-quantity fees: ${formatPrice(totalFees)}*`;
+      msg += `\n*TOTAL: ${formatPrice(grandTotal)}*\n\n`;
+      if (fileObj) msg += `📎 *Please attach your design file* ("${fileName}") in this WhatsApp chat.\n\n`;
+      msg += `Please send payment details. Thank you!`;
+      window.open(`https://wa.me/233509835215?text=${encodeURIComponent(msg)}`, '_blank');
       if (fileObj) {
-        addUpload({
-          fileName: fileObj.name, fileType: fileObj.type, fileSize: fileObj.size,
-          fileBlob: fileObj, customerName: name, customerPhone: phone,
-          fulfilment: fulfilment, address: address, orderSummary: itemsSummary,
-          total: grandTotal, date: new Date().toISOString()
-        }).then(() => {
-          refreshDocCount();
-          if (isAdminLoggedIn) renderAdminDocs();
-          showToast('Design saved for admin — also attach it in WhatsApp.');
-        }).catch(err => {
-          console.error('Save failed:', err);
-          showToast('WhatsApp opened — please attach file in chat.');
-        });
-      } else {
-        showToast('Opening WhatsApp… complete your order there.');
-      }
+        addUpload({ fileName: fileObj.name, fileType: fileObj.type, fileSize: fileObj.size, fileBlob: fileObj, customerName: name, customerPhone: phone, fulfilment, address, orderSummary: itemsSummary, total: grandTotal, date: new Date().toISOString() })
+          .then(() => { refreshDocCount(); if (isAdminLoggedIn) renderAdminDocs(); showToast('Design saved for admin — also attach it in WhatsApp.'); })
+          .catch(err => { console.error(err); showToast('WhatsApp opened — please attach file in chat.'); });
+      } else showToast('Opening WhatsApp… complete your order there.');
     });
 
     // ============================================================
-    // 10. PRINT RECEIPT
+    // PRINT RECEIPT
     // ============================================================
-    document.getElementById('printReceiptBtn').addEventListener('click', function() {
-      if (cart.length === 0) { showToast('Cart is empty — nothing to print'); return; }
+    document.getElementById('printReceiptBtn').addEventListener('click', () => {
+      if (cart.length === 0) return showToast('Cart is empty — nothing to print');
       const { subtotal, totalFees, grandTotal } = calculateTotals();
       const name = document.getElementById('fullName').value.trim() || '—';
       const phone = document.getElementById('phoneNumber').value.trim() || '—';
       const address = document.getElementById('addressNote').value.trim() || '—';
       const fulfilment = document.querySelector('input[name="fulfilment"]:checked').value;
-      const fileInput = document.getElementById('designFile');
-      const fileName = fileInput.files.length > 0 ? fileInput.files[0].name : '—';
+      const fi = document.getElementById('designFile');
+      const fileName = fi.files.length > 0 ? fi.files[0].name : '—';
       const now = new Date().toLocaleString();
-
-      let receiptHTML = `
-        <html><head><title>Rubix Studios Print · Receipt</title>
-        <style>
-          body { font-family: 'Inter', Arial, sans-serif; padding: 2rem; max-width: 700px; margin: 0 auto; color: #1e1e1e; }
-          h1 { font-size: 1.6rem; margin-bottom: 0.2rem; }
-          .sub { color: #7a6a55; font-size: 0.9rem; margin-bottom: 1.5rem; }
-          hr { border: none; border-top: 1px dashed #ccc; margin: 1rem 0; }
-          table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
-          th, td { text-align: left; padding: 0.5rem 0.2rem; font-size: 0.9rem; border-bottom: 1px solid #eee; }
-          th { color: #7a6a55; font-size: 0.75rem; text-transform: uppercase; }
-          .fee-line { color: #b05e4b; font-size: 0.85rem; }
-          .totals { text-align: right; margin-top: 1rem; }
-          .totals strong { font-size: 1.3rem; }
-          .meta { display: flex; flex-wrap: wrap; gap: 1.5rem; font-size: 0.9rem; margin-bottom: 1rem; }
-          .meta span { color: #7a6a55; }
-          .footer { margin-top: 2rem; font-size: 0.8rem; color: #a08d75; text-align: center; }
-        </style></head><body>
-          <h1>RUBIX STUDIOS PRINT</h1>
-          <div class="sub">art · print · custom · 0509835215</div>
-          <hr>
-          <div class="meta">
-            <div><span>Customer:</span> ${name}</div>
-            <div><span>Phone:</span> ${phone}</div>
-            <div><span>Fulfilment:</span> ${fulfilment}</div>
-            <div><span>Address/Note:</span> ${address}</div>
-            <div><span>Design file:</span> ${fileName}</div>
-            <div><span>Date:</span> ${now}</div>
-          </div>
-          <hr>
-          <table><thead><tr><th>Item</th><th>Qty</th><th>Line total</th></tr></thead><tbody>`;
-      cart.forEach(item => {
-        const lineSubtotal = item.price * item.quantity;
-        const displayPrice = item.unit === 'PS' ? `${lineSubtotal.toFixed(2)} PS` : `GH₵ ${lineSubtotal.toFixed(2)}`;
-        receiptHTML += `<tr><td>${item.name} <span style="font-size:0.75rem;color:#8a7a66;">(${item.unit})</span></td><td>${item.quantity}</td><td>${displayPrice}</td></tr>`;
-        const fee = getFeeForItem(item);
-        if (fee > 0) receiptHTML += `<tr class="fee-line"><td colspan="2">⚠ Small-quantity fee (below ${item.feeMinQty} pcs)</td><td>${formatPrice(fee)}</td></tr>`;
+      let r = `<html><head><title>Receipt</title><style>body{font-family:Arial,sans-serif;padding:2rem;max-width:700px;margin:0 auto}h1{font-size:1.6rem}.sub{color:#7a6a55;margin-bottom:1.5rem}hr{border:none;border-top:1px dashed #ccc;margin:1rem 0}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:0.5rem 0.2rem;border-bottom:1px solid #eee;font-size:0.9rem}th{color:#7a6a55;font-size:0.75rem;text-transform:uppercase}.fee-line{color:#b05e4b;font-size:0.85rem}.totals{text-align:right;margin-top:1rem}.totals strong{font-size:1.3rem}.meta{display:flex;flex-wrap:wrap;gap:1.5rem;font-size:0.9rem;margin-bottom:1rem}.meta span{color:#7a6a55}.footer{margin-top:2rem;font-size:0.8rem;color:#a08d75;text-align:center}</style></head><body><h1>RUBIX STUDIOS PRINT</h1><div class="sub">art · print · custom · 0509835215</div><hr><div class="meta"><div><span>Customer:</span> ${name}</div><div><span>Phone:</span> ${phone}</div><div><span>Fulfilment:</span> ${fulfilment}</div><div><span>Address/Note:</span> ${address}</div><div><span>Design file:</span> ${fileName}</div><div><span>Date:</span> ${now}</div></div><hr><table><thead><tr><th>Item</th><th>Qty</th><th>Line total</th></tr></thead><tbody>`;
+      cart.forEach(i => {
+        const ls = i.price * i.quantity;
+        const dp = i.unit === 'PS' ? `${ls.toFixed(2)} PS` : `GH₵ ${ls.toFixed(2)}`;
+        r += `<tr><td>${i.name} <span style="font-size:0.75rem;color:#8a7a66;">(${i.unit})</span></td><td>${i.quantity}</td><td>${dp}</td></tr>`;
+        const fee = getFeeForItem(i);
+        if (fee > 0) r += `<tr class="fee-line"><td colspan="2">⚠ Small-quantity fee (below ${i.feeMinQty} pcs)</td><td>${formatPrice(fee)}</td></tr>`;
       });
-      receiptHTML += `</tbody></table>
-          <div class="totals">
-            <div>Subtotal: ${formatPrice(subtotal)}</div>
-            ${totalFees > 0 ? `<div>Small-quantity fees: ${formatPrice(totalFees)}</div>` : ''}
-            <div><strong>Total: ${formatPrice(grandTotal)}</strong></div>
-          </div>
-          <div class="footer">Thank you for choosing Rubix Studios Print. Payment details will be shared via WhatsApp.</div>
-        </body></html>`;
-      const printWindow = window.open('', '_blank');
-      printWindow.document.write(receiptHTML);
-      printWindow.document.close();
-      printWindow.focus();
-      setTimeout(() => printWindow.print(), 300);
+      r += `</tbody></table><div class="totals"><div>Subtotal: ${formatPrice(subtotal)}</div>${totalFees > 0 ? `<div>Small-quantity fees: ${formatPrice(totalFees)}</div>` : ''}<div><strong>Total: ${formatPrice(grandTotal)}</strong></div></div><div class="footer">Thank you for choosing Rubix Studios Print. Payment details will be shared via WhatsApp.</div></body></html>`;
+      const w = window.open('', '_blank'); w.document.write(r); w.document.close(); w.focus(); setTimeout(() => w.print(), 300);
     });
 
     // ============================================================
-    // 11. SHARE
+    // SHARE + CART ICON
     // ============================================================
     function shareOptions() {
-      const shareText = `Check out Rubix Studios Print — art & print price list. Order via WhatsApp: 0509835215.`;
-      if (navigator.share) {
-        navigator.share({ title: 'Rubix Studios Print', text: shareText, url: window.location.href })
-          .catch(() => fallbackShare(shareText));
-      } else fallbackShare(shareText);
+      const text = `Check out Rubix Studios Print — art & print price list. Order via WhatsApp: 0509835215.`;
+      if (navigator.share) navigator.share({ title: 'Rubix Studios Print', text, url: window.location.href }).catch(() => fallbackShare(text));
+      else fallbackShare(text);
     }
-    function fallbackShare(text) {
-      navigator.clipboard.writeText(text)
-        .then(() => showToast('Link copied — share it anywhere!'))
-        .catch(() => showToast('Share via WhatsApp: 0509835215'));
+    function fallbackShare(t) {
+      navigator.clipboard.writeText(t).then(() => showToast('Link copied — share it anywhere!')).catch(() => showToast('Share via WhatsApp: 0509835215'));
     }
     document.getElementById('shareTopBtn').addEventListener('click', shareOptions);
     document.getElementById('shareBottomBtn').addEventListener('click', shareOptions);
+    document.getElementById('cartIcon').addEventListener('click', () => document.getElementById('orderSection').scrollIntoView({ behavior: 'smooth' }));
 
     // ============================================================
-    // 12. CART ICON
-    // ============================================================
-    document.getElementById('cartIcon').addEventListener('click', () => {
-      document.getElementById('orderSection').scrollIntoView({ behavior: 'smooth' });
-    });
-
-    // ============================================================
-    // 13. ADMIN LOGIN (basic username/password)
+    // ADMIN: GOOGLE SIGN-IN & FIRESTORE CHECK
     // ============================================================
     adminToggle.addEventListener('click', () => {
       adminPanel.classList.toggle('visible');
       adminToggle.classList.toggle('active');
     });
 
-    adminLoginBtn.addEventListener('click', () => {
-      if (adminUser.value.trim() === 'RUBIX' && adminPass.value === '123456789') {
-        isAdminLoggedIn = true;
-        adminError.textContent = '';
-        adminLogin.style.display = 'none';
-        adminControls.classList.add('logged-in');
-        renderAdminTable();
-        refreshDocCount();
-        renderAdminDocs();
-        showToast('Welcome, admin RUBIX');
-      } else {
-        adminError.textContent = 'Invalid username or password';
-        adminPass.value = '';
-      }
+    document.getElementById('googleSignInBtn').addEventListener('click', () => {
+      const provider = new firebase.auth.GoogleAuthProvider();
+      auth.signInWithPopup(provider)
+        .then(result => {
+          const user = result.user;
+          db.collection('admins').doc(user.email).get()
+            .then(doc => {
+              if (doc.exists) {
+                grantAdminAccess(user);
+              } else {
+                showToast(`Signed in as ${user.email}, but this account is not an admin yet.`);
+                auth.signOut();
+              }
+            })
+            .catch(err => { console.error(err); showToast('Could not verify admin status.'); });
+        })
+        .catch(err => { console.error(err); showToast('Google sign-in failed: ' + err.message); });
     });
 
     adminLogoutBtn.addEventListener('click', () => {
-      isAdminLoggedIn = false;
-      adminLogin.style.display = 'flex';
-      adminControls.classList.remove('logged-in');
-      adminUser.value = '';
-      adminPass.value = '';
-      adminError.textContent = '';
-      showToast('Logged out');
+      auth.signOut().then(() => {
+        isAdminLoggedIn = false;
+        adminLogin.style.display = 'flex';
+        adminControls.classList.remove('logged-in');
+        adminEmailDisplay.textContent = 'admin';
+        showToast('Logged out');
+      });
+    });
+
+    function grantAdminAccess(user) {
+      isAdminLoggedIn = true;
+      adminLogin.style.display = 'none';
+      adminControls.classList.add('logged-in');
+      adminEmailDisplay.textContent = user.email;
+      renderAdminTable();
+      refreshDocCount();
+      renderAdminDocs();
+      renderAdminList();
+      showToast(`Welcome, admin ${user.displayName || user.email}`);
+    }
+
+    auth.onAuthStateChanged(user => {
+      if (user) {
+        db.collection('admins').doc(user.email).get().then(doc => {
+          if (doc.exists) grantAdminAccess(user);
+          else { isAdminLoggedIn = false; adminLogin.style.display = 'flex'; adminControls.classList.remove('logged-in'); }
+        }).catch(err => console.error(err));
+      } else {
+        isAdminLoggedIn = false;
+        adminLogin.style.display = 'flex';
+        adminControls.classList.remove('logged-in');
+      }
     });
 
     // ============================================================
-    // 14. ADMIN TABS
+    // ADMIN TABS
     // ============================================================
     document.querySelectorAll('.admin-tab').forEach(tab => {
       tab.addEventListener('click', () => {
@@ -987,230 +833,171 @@
         const target = tab.dataset.tab;
         document.getElementById('tabProducts').style.display = target === 'products' ? 'block' : 'none';
         document.getElementById('tabDocs').style.display = target === 'docs' ? 'block' : 'none';
+        document.getElementById('tabAdmins').style.display = target === 'admins' ? 'block' : 'none';
         if (target === 'docs') renderAdminDocs();
+        if (target === 'admins') renderAdminList();
       });
     });
 
     // ============================================================
-    // 15. ADMIN: PRODUCT TABLE
+    // ADMIN: PRODUCT TABLE
     // ============================================================
     function renderAdminTable() {
       if (!isAdminLoggedIn) return;
       let html = '';
       PRODUCTS.forEach(p => {
-        const thumbHTML = p.image
-          ? `<img src="${p.image}" class="admin-thumb" alt="thumb">`
-          : `<div class="admin-thumb-placeholder" title="Click to upload image" data-product-id="${p.id}"><i class="fas fa-upload"></i></div>`;
-        html += `
-          <tr data-product-id="${p.id}">
-            <td>${thumbHTML}<input type="file" class="admin-thumb-upload" accept="image/*" data-product-id="${p.id}" style="display:none;"></td>
-            <td><input type="text" class="admin-input" data-field="name" data-product-id="${p.id}" value="${p.name.replace(/"/g, '&quot;')}"></td>
-            <td><input type="text" class="admin-input" data-field="category" data-product-id="${p.id}" value="${p.category}"></td>
-            <td><input type="number" step="0.01" class="admin-input" data-field="price" data-product-id="${p.id}" value="${p.price}"></td>
-            <td><select class="admin-input" data-field="unit" data-product-id="${p.id}">
-              <option value="GHC" ${p.unit === 'GHC' ? 'selected' : ''}>GHC</option>
-              <option value="PS" ${p.unit === 'PS' ? 'selected' : ''}>PS</option>
-            </select></td>
-            <td><input type="checkbox" class="fee-toggle" data-field="feeEnabled" data-product-id="${p.id}" ${p.feeEnabled ? 'checked' : ''}></td>
-            <td><input type="number" min="1" step="1" class="admin-input small-input" data-field="feeMinQty" data-product-id="${p.id}" value="${p.feeMinQty}"></td>
-            <td><input type="number" min="0" step="0.01" class="admin-input small-input" data-field="feeAmount" data-product-id="${p.id}" value="${p.feeAmount}"></td>
-            <td class="actions">
-              <button class="save-row" data-product-id="${p.id}" title="Save"><i class="fas fa-save"></i></button>
-              <button class="delete-btn" data-product-id="${p.id}" title="Delete"><i class="fas fa-trash-alt"></i></button>
-            </td>
-          </tr>`;
+        const t = p.image ? `<img src="${p.image}" class="admin-thumb" alt="thumb">` : `<div class="admin-thumb-placeholder" title="Click to upload image" data-product-id="${p.id}"><i class="fas fa-upload"></i></div>`;
+        html += `<tr data-product-id="${p.id}"><td>${t}<input type="file" class="admin-thumb-upload" accept="image/*" data-product-id="${p.id}" style="display:none;"></td>
+          <td><input type="text" class="admin-input" data-field="name" data-product-id="${p.id}" value="${p.name.replace(/"/g, '&quot;')}"></td>
+          <td><input type="text" class="admin-input" data-field="category" data-product-id="${p.id}" value="${p.category}"></td>
+          <td><input type="number" step="0.01" class="admin-input" data-field="price" data-product-id="${p.id}" value="${p.price}"></td>
+          <td><select class="admin-input" data-field="unit" data-product-id="${p.id}"><option value="GHC" ${p.unit === 'GHC' ? 'selected' : ''}>GHC</option><option value="PS" ${p.unit === 'PS' ? 'selected' : ''}>PS</option></select></td>
+          <td><input type="checkbox" class="fee-toggle" data-field="feeEnabled" data-product-id="${p.id}" ${p.feeEnabled ? 'checked' : ''}></td>
+          <td><input type="number" min="1" step="1" class="admin-input small-input" data-field="feeMinQty" data-product-id="${p.id}" value="${p.feeMinQty}"></td>
+          <td><input type="number" min="0" step="0.01" class="admin-input small-input" data-field="feeAmount" data-product-id="${p.id}" value="${p.feeAmount}"></td>
+          <td class="actions"><button class="save-row" data-product-id="${p.id}"><i class="fas fa-save"></i></button><button class="delete-btn" data-product-id="${p.id}"><i class="fas fa-trash-alt"></i></button></td></tr>`;
       });
       adminProductBody.innerHTML = html;
       attachAdminEvents();
     }
-
     function attachAdminEvents() {
-      adminProductBody.querySelectorAll('.admin-thumb-placeholder').forEach(placeholder => {
-        placeholder.addEventListener('click', () => {
-          const pid = placeholder.dataset.productId;
-          const fileInput = adminProductBody.querySelector(`.admin-thumb-upload[data-product-id="${pid}"]`);
-          if (fileInput) fileInput.click();
+      adminProductBody.querySelectorAll('.admin-thumb-placeholder').forEach(ph => ph.addEventListener('click', () => {
+        const pid = ph.dataset.productId;
+        const fi = adminProductBody.querySelector(`.admin-thumb-upload[data-product-id="${pid}"]`);
+        if (fi) fi.click();
+      }));
+      adminProductBody.querySelectorAll('.admin-thumb-upload').forEach(fi => fi.addEventListener('change', () => {
+        const pid = parseInt(fi.dataset.productId); const f = fi.files[0]; if (!f) return;
+        const r = new FileReader();
+        r.onload = e => {
+          const p = PRODUCTS.find(x => x.id === pid);
+          if (p) { p.image = e.target.result; saveProducts(); renderProducts(document.querySelector('.cat-btn.active')?.dataset.category || 'all'); renderAdminTable(); showToast(`Image updated for ${p.name}`); }
+        };
+        r.readAsDataURL(f);
+      }));
+      adminProductBody.querySelectorAll('.save-row').forEach(b => b.addEventListener('click', () => {
+        const pid = parseInt(b.dataset.productId); const p = PRODUCTS.find(x => x.id === pid); if (!p) return;
+        const row = b.closest('tr');
+        row.querySelectorAll('.admin-input, .fee-toggle').forEach(inp => {
+          const field = inp.dataset.field; let v;
+          if (inp.type === 'checkbox') v = inp.checked;
+          else if (inp.type === 'number') v = parseFloat(inp.value);
+          else v = inp.value.trim();
+          if ((field === 'price' || field === 'feeAmount') && (isNaN(v) || v < 0)) return showToast('Invalid number');
+          if (field === 'feeMinQty') { if (isNaN(v) || v < 1) return showToast('Min qty must be at least 1'); v = Math.round(v); }
+          p[field] = v;
         });
-      });
-      adminProductBody.querySelectorAll('.admin-thumb-upload').forEach(fileInput => {
-        fileInput.addEventListener('change', () => {
-          const pid = parseInt(fileInput.dataset.productId);
-          const file = fileInput.files[0];
-          if (!file) return;
-          const reader = new FileReader();
-          reader.onload = (ev) => {
-            const product = PRODUCTS.find(p => p.id === pid);
-            if (product) {
-              product.image = ev.target.result;
-              saveProducts();
-              renderProducts(document.querySelector('.cat-btn.active')?.dataset.category || 'all');
-              renderAdminTable();
-              showToast(`Image updated for ${product.name}`);
-            }
-          };
-          reader.readAsDataURL(file);
-        });
-      });
-      adminProductBody.querySelectorAll('.save-row').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const pid = parseInt(btn.dataset.productId);
-          const product = PRODUCTS.find(p => p.id === pid);
-          if (!product) return;
-          const row = btn.closest('tr');
-          row.querySelectorAll('.admin-input, .fee-toggle').forEach(input => {
-            const field = input.dataset.field;
-            let value;
-            if (input.type === 'checkbox') value = input.checked;
-            else if (input.type === 'number') value = parseFloat(input.value);
-            else value = input.value.trim();
-            if (field === 'price' || field === 'feeAmount') {
-              if (isNaN(value) || value < 0) { showToast('Invalid number'); return; }
-            }
-            if (field === 'feeMinQty') {
-              if (isNaN(value) || value < 1) { showToast('Min qty must be at least 1'); return; }
-              value = Math.round(value);
-            }
-            product[field] = value;
-          });
-          saveProducts();
-          cart.forEach(item => {
-            if (item.productId === pid) {
-              item.name = product.name; item.price = product.price; item.unit = product.unit;
-              item.feeEnabled = product.feeEnabled; item.feeMinQty = product.feeMinQty; item.feeAmount = product.feeAmount;
-            }
-          });
-          renderProducts(document.querySelector('.cat-btn.active')?.dataset.category || 'all');
-          updateCartUI();
-          showToast(`Saved ${product.name}`);
-        });
-      });
-      adminProductBody.querySelectorAll('.delete-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const pid = parseInt(btn.dataset.productId);
-          const product = PRODUCTS.find(p => p.id === pid);
-          if (!product) return;
-          if (!confirm(`Delete "${product.name}"? This cannot be undone.`)) return;
-          const idx = PRODUCTS.findIndex(p => p.id === pid);
-          if (idx > -1) PRODUCTS.splice(idx, 1);
-          saveProducts();
-          cart = cart.filter(item => item.productId !== pid);
-          renderProducts(document.querySelector('.cat-btn.active')?.dataset.category || 'all');
-          updateCartUI();
-          renderAdminTable();
-          showToast(`Deleted "${product.name}"`);
-        });
-      });
+        saveProducts();
+        cart.forEach(i => { if (i.productId === pid) { i.name = p.name; i.price = p.price; i.unit = p.unit; i.feeEnabled = p.feeEnabled; i.feeMinQty = p.feeMinQty; i.feeAmount = p.feeAmount; } });
+        renderProducts(document.querySelector('.cat-btn.active')?.dataset.category || 'all');
+        updateCartUI();
+        showToast(`Saved ${p.name}`);
+      }));
+      adminProductBody.querySelectorAll('.delete-btn').forEach(b => b.addEventListener('click', () => {
+        const pid = parseInt(b.dataset.productId); const p = PRODUCTS.find(x => x.id === pid); if (!p) return;
+        if (!confirm(`Delete "${p.name}"?`)) return;
+        const i = PRODUCTS.findIndex(x => x.id === pid); if (i > -1) PRODUCTS.splice(i, 1);
+        saveProducts();
+        cart = cart.filter(x => x.productId !== pid);
+        renderProducts(document.querySelector('.cat-btn.active')?.dataset.category || 'all');
+        updateCartUI(); renderAdminTable(); showToast(`Deleted "${p.name}"`);
+      }));
     }
 
     // ============================================================
-    // 16. ADMIN: ADD PRODUCT
+    // ADMIN: ADD PRODUCT
     // ============================================================
     addProductBtn.addEventListener('click', () => {
-      const name = prompt('Product name:', 'New item');
-      if (!name) return;
-      const category = prompt('Category (e.g. Paper, Card, DTF):', 'Paper');
-      if (!category) return;
-      const priceStr = prompt('Price (number):', '1.00');
-      const price = parseFloat(priceStr);
-      if (isNaN(price) || price < 0) { showToast('Invalid price'); return; }
-      const unit = prompt('Unit — type GHC or PS:', 'GHC').toUpperCase() === 'PS' ? 'PS' : 'GHC';
-      PRODUCTS.push({
-        id: nextProductId++, name: name.trim(), category: category.trim(), price: price, unit: unit,
-        feeEnabled: false, feeMinQty: 12, feeAmount: 50.00, image: null
-      });
+      const n = prompt('Product name:', 'New item'); if (!n) return;
+      const c = prompt('Category:', 'Paper'); if (!c) return;
+      const p = parseFloat(prompt('Price:', '1.00')); if (isNaN(p) || p < 0) return showToast('Invalid price');
+      const u = prompt('Unit (GHC or PS):', 'GHC').toUpperCase() === 'PS' ? 'PS' : 'GHC';
+      PRODUCTS.push({ id: nextProductId++, name: n.trim(), category: c.trim(), price: p, unit: u, feeEnabled: false, feeMinQty: 12, feeAmount: 50.00, image: null });
       saveProducts();
       renderAdminTable();
       renderProducts(document.querySelector('.cat-btn.active')?.dataset.category || 'all');
-      showToast(`Added "${name}"`);
+      showToast(`Added "${n}"`);
     });
 
     // ============================================================
-    // 17. ADMIN: UPLOADED DOCS
+    // ADMIN: UPLOADED DOCS
     // ============================================================
     async function refreshDocCount() {
-      try {
-        const uploads = await getAllUploads();
-        docCountSpan.textContent = uploads.length;
-      } catch (err) {
-        docCountSpan.textContent = '0';
-      }
+      try { docCountSpan.textContent = (await getAllUploads()).length; } catch { docCountSpan.textContent = '0'; }
     }
-
     async function renderAdminDocs() {
       if (!isAdminLoggedIn) return;
       try {
-        const uploads = await getAllUploads();
-        uploads.sort((a, b) => new Date(b.date) - new Date(a.date));
+        const uploads = (await getAllUploads()).sort((a, b) => new Date(b.date) - new Date(a.date));
         docCountSpan.textContent = uploads.length;
-
-        if (uploads.length === 0) {
-          adminDocsContainer.innerHTML = `<div class="empty-docs">
-            <i class="fas fa-folder-open"></i>
-            No uploaded documents yet. When a client attaches a design with an order, it will appear here for download.
-          </div>`;
-          return;
-        }
-
-        let html = `<table class="admin-docs-table"><thead><tr>
-          <th>Date</th><th>Customer</th><th>Phone</th><th>File</th><th>Size</th><th>Actions</th>
-        </tr></thead><tbody>`;
+        if (uploads.length === 0) { adminDocsContainer.innerHTML = `<div class="empty-docs"><i class="fas fa-folder-open"></i>No uploaded documents yet.</div>`; return; }
+        let html = `<table class="admin-docs-table"><thead><tr><th>Date</th><th>Customer</th><th>Phone</th><th>File</th><th>Size</th><th>Actions</th></tr></thead><tbody>`;
         uploads.forEach(u => {
-          html += `<tr>
-            <td>${new Date(u.date).toLocaleString()}</td>
-            <td>${u.customerName || '—'}</td>
-            <td>${u.customerPhone || '—'}</td>
-            <td>${u.fileName || 'file'}</td>
-            <td>${formatBytes(u.fileSize)}</td>
-            <td>
-              <div class="doc-actions">
-                <button class="doc-btn download" data-id="${u.id}"><i class="fas fa-download"></i> Download</button>
-                <button class="doc-btn delete" data-id="${u.id}"><i class="fas fa-trash-alt"></i> Delete</button>
-              </div>
-            </td>
-          </tr>`;
+          html += `<tr><td>${new Date(u.date).toLocaleString()}</td><td>${u.customerName || '—'}</td><td>${u.customerPhone || '—'}</td><td>${u.fileName || 'file'}</td><td>${formatBytes(u.fileSize)}</td><td><div class="doc-actions"><button class="doc-btn download" data-id="${u.id}"><i class="fas fa-download"></i> Download</button><button class="doc-btn delete" data-id="${u.id}"><i class="fas fa-trash-alt"></i> Delete</button></div></td></tr>`;
         });
         html += `</tbody></table>`;
         adminDocsContainer.innerHTML = html;
-
-        adminDocsContainer.querySelectorAll('.doc-btn.download').forEach(btn => {
-          btn.addEventListener('click', () => downloadUpload(parseInt(btn.dataset.id)));
-        });
-        adminDocsContainer.querySelectorAll('.doc-btn.delete').forEach(btn => {
-          btn.addEventListener('click', async () => {
-            if (!confirm('Delete this document permanently? Clients will need to resend it via WhatsApp.')) return;
-            await deleteUpload(parseInt(btn.dataset.id));
-            renderAdminDocs();
-            showToast('Document deleted');
-          });
-        });
-      } catch (err) {
-        console.error(err);
-        adminDocsContainer.innerHTML = `<div class="empty-docs">Error loading documents.</div>`;
-      }
+        adminDocsContainer.querySelectorAll('.doc-btn.download').forEach(b => b.addEventListener('click', () => downloadUpload(parseInt(b.dataset.id))));
+        adminDocsContainer.querySelectorAll('.doc-btn.delete').forEach(b => b.addEventListener('click', async () => {
+          if (!confirm('Delete permanently?')) return;
+          await deleteUpload(parseInt(b.dataset.id));
+          renderAdminDocs(); showToast('Deleted');
+        }));
+      } catch (err) { console.error(err); adminDocsContainer.innerHTML = `<div class="empty-docs">Error loading.</div>`; }
     }
-
     async function downloadUpload(id) {
       try {
-        const uploads = await getAllUploads();
-        const upload = uploads.find(u => u.id === id);
-        if (!upload || !upload.fileBlob) { showToast('File not found'); return; }
-        const url = URL.createObjectURL(upload.fileBlob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = upload.fileName || 'design-file';
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
+        const u = (await getAllUploads()).find(x => x.id === id);
+        if (!u || !u.fileBlob) return showToast('File not found');
+        const url = URL.createObjectURL(u.fileBlob);
+        const a = document.createElement('a'); a.href = url; a.download = u.fileName || 'design-file';
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
         setTimeout(() => URL.revokeObjectURL(url), 1500);
         showToast('Download started');
-      } catch (err) {
-        console.error(err);
-        showToast('Download failed');
-      }
+      } catch { showToast('Download failed'); }
     }
 
     // ============================================================
-    // 18. INIT
+    // ADMIN: MANAGE ADMINS
+    // ============================================================
+    async function renderAdminList() {
+      if (!isAdminLoggedIn) return;
+      adminListBody.innerHTML = '<tr><td colspan="3" style="text-align:center; padding:2rem; color:#a08d75;">Loading admins...</td></tr>';
+      try {
+        const snap = await db.collection('admins').get();
+        if (snap.empty) { adminListBody.innerHTML = '<tr><td colspan="3" style="text-align:center; padding:2rem; color:#a08d75;">No admins in the list.</td></tr>'; return; }
+        let html = '';
+        snap.forEach(doc => {
+          const d = doc.data();
+          const added = d.addedAt ? new Date(d.addedAt.seconds * 1000).toLocaleDateString() : 'N/A';
+          const isMe = auth.currentUser && doc.id === auth.currentUser.email;
+          html += `<tr><td>${doc.id}${isMe ? ' <span style="color:#6fbf8b; font-size:0.7rem;">(you)</span>' : ''}</td><td>${added}</td><td>${isMe ? '<span style="font-size:0.7rem; color:#a08d75;">—</span>' : `<button class="doc-btn delete" data-email="${doc.id}"><i class="fas fa-trash-alt"></i> Remove</button>`}</td></tr>`;
+        });
+        adminListBody.innerHTML = html;
+        adminListBody.querySelectorAll('.doc-btn.delete').forEach(b => b.addEventListener('click', async () => {
+          const email = b.dataset.email;
+          if (!confirm(`Remove admin access for ${email}?`)) return;
+          try { await db.collection('admins').doc(email).delete(); showToast(`Removed ${email}`); renderAdminList(); }
+          catch (err) { console.error(err); showToast('Failed to remove.'); }
+        }));
+      } catch (err) { console.error(err); adminListBody.innerHTML = '<tr><td colspan="3" style="text-align:center; padding:2rem; color:#ff9f8a;">Error loading admins.</td></tr>'; }
+    }
+
+    addAdminBtn.addEventListener('click', async () => {
+      const email = newAdminEmail.value.trim().toLowerCase();
+      if (!email || !email.includes('@')) return showToast('Enter a valid email address.');
+      try {
+        const doc = await db.collection('admins').doc(email).get();
+        if (doc.exists) return showToast('This email is already an admin.');
+        await db.collection('admins').doc(email).set({ addedAt: firebase.firestore.FieldValue.serverTimestamp(), addedBy: auth.currentUser.email });
+        showToast(`Added ${email} as admin.`);
+        newAdminEmail.value = '';
+        renderAdminList();
+      } catch (err) { console.error(err); showToast('Failed to add admin.'); }
+    });
+
+    // ============================================================
+    // INIT
     // ============================================================
     renderProducts('all');
     updateCartUI();
