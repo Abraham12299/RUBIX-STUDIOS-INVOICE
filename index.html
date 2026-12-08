@@ -72,6 +72,11 @@
     .admin-thumb { width: 36px; height: 36px; border-radius: 8px; object-fit: cover; background: #4a3e31; display: block; }
     .admin-thumb-placeholder { width: 36px; height: 36px; border-radius: 8px; background: #4a3e31; display: flex; align-items: center; justify-content: center; color: #a08d75; font-size: 0.7rem; cursor: pointer; }
     .admin-thumb-upload { display: none; }
+    .admin-thumb-cell { position: relative; display: inline-block; }
+    .admin-thumb-cell img.admin-thumb { cursor: pointer; transition: opacity 0.15s; }
+    .admin-thumb-cell img.admin-thumb:hover { opacity: 0.7; }
+    .admin-thumb-remove { position: absolute; top: -6px; right: -6px; width: 18px; height: 18px; background: #b05e4b; color: white; border: 2px solid #2c2c2c; border-radius: 50%; font-size: 0.6rem; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; line-height: 1; }
+    .admin-thumb-remove:hover { background: #8a3e2e; }
 
     .admin-docs-table td { font-size: 0.8rem; }
     .doc-actions { display: flex; gap: 0.4rem; flex-wrap: wrap; }
@@ -840,13 +845,18 @@
     });
 
     // ============================================================
-    // ADMIN: PRODUCT TABLE
+    // ADMIN: PRODUCT TABLE (with editable images)
     // ============================================================
     function renderAdminTable() {
       if (!isAdminLoggedIn) return;
       let html = '';
       PRODUCTS.forEach(p => {
-        const t = p.image ? `<img src="${p.image}" class="admin-thumb" alt="thumb">` : `<div class="admin-thumb-placeholder" title="Click to upload image" data-product-id="${p.id}"><i class="fas fa-upload"></i></div>`;
+        const t = `<div class="admin-thumb-cell">
+          ${p.image
+            ? `<img src="${p.image}" class="admin-thumb" alt="thumb" data-product-id="${p.id}" title="Click to change image">
+               <button class="admin-thumb-remove" data-product-id="${p.id}" title="Remove image"><i class="fas fa-times"></i></button>`
+            : `<div class="admin-thumb-placeholder" title="Click to upload image" data-product-id="${p.id}"><i class="fas fa-upload"></i></div>`}
+        </div>`;
         html += `<tr data-product-id="${p.id}"><td>${t}<input type="file" class="admin-thumb-upload" accept="image/*" data-product-id="${p.id}" style="display:none;"></td>
           <td><input type="text" class="admin-input" data-field="name" data-product-id="${p.id}" value="${p.name.replace(/"/g, '&quot;')}"></td>
           <td><input type="text" class="admin-input" data-field="category" data-product-id="${p.id}" value="${p.category}"></td>
@@ -861,11 +871,28 @@
       attachAdminEvents();
     }
     function attachAdminEvents() {
-      adminProductBody.querySelectorAll('.admin-thumb-placeholder').forEach(ph => ph.addEventListener('click', () => {
-        const pid = ph.dataset.productId;
+      // Click placeholder OR existing image to open file picker (add or replace)
+      adminProductBody.querySelectorAll('.admin-thumb-placeholder, .admin-thumb-cell img.admin-thumb').forEach(el => el.addEventListener('click', () => {
+        const pid = el.dataset.productId;
         const fi = adminProductBody.querySelector(`.admin-thumb-upload[data-product-id="${pid}"]`);
         if (fi) fi.click();
       }));
+
+      // Remove image button
+      adminProductBody.querySelectorAll('.admin-thumb-remove').forEach(btn => btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const pid = parseInt(btn.dataset.productId);
+        const p = PRODUCTS.find(x => x.id === pid);
+        if (!p) return;
+        if (!confirm(`Remove image for "${p.name}"?`)) return;
+        p.image = null;
+        saveProducts();
+        renderProducts(document.querySelector('.cat-btn.active')?.dataset.category || 'all');
+        renderAdminTable();
+        showToast(`Image removed for ${p.name}`);
+      }));
+
+      // File upload handler (works for both add and replace)
       adminProductBody.querySelectorAll('.admin-thumb-upload').forEach(fi => fi.addEventListener('change', () => {
         const pid = parseInt(fi.dataset.productId); const f = fi.files[0]; if (!f) return;
         const r = new FileReader();
@@ -875,6 +902,8 @@
         };
         r.readAsDataURL(f);
       }));
+
+      // Save row
       adminProductBody.querySelectorAll('.save-row').forEach(b => b.addEventListener('click', () => {
         const pid = parseInt(b.dataset.productId); const p = PRODUCTS.find(x => x.id === pid); if (!p) return;
         const row = b.closest('tr');
@@ -893,6 +922,8 @@
         updateCartUI();
         showToast(`Saved ${p.name}`);
       }));
+
+      // Delete product
       adminProductBody.querySelectorAll('.delete-btn').forEach(b => b.addEventListener('click', () => {
         const pid = parseInt(b.dataset.productId); const p = PRODUCTS.find(x => x.id === pid); if (!p) return;
         if (!confirm(`Delete "${p.name}"?`)) return;
