@@ -8,10 +8,10 @@ admin.initializeApp({
 //  CHANGE THIS to your Gmail address
 const emailToMakeAdmin = 'abrahamsosu16@gmail.com';
 
-admin.auth().getUserByEmail(emailToMakeAdmin)
+admin.auth().getUserByEmail(abrahamsosu16@gmail.com)
   .then((user) => admin.auth().setCustomUserClaims(user.uid, { admin: true }))
   .then(() => {
-    console.log(` Admin claim set for ${emailToMakeAdmin}`);
+    console.log(` Admin claim set for ${abrahamsosu16@gmail.com}`);
     console.log('Now sign out and sign back in on the site to activate it.');
   })
   .catch((err) => console.error(' Error:', err));
