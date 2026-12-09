@@ -27,7 +27,6 @@
   input[type=number]::-webkit-outer-spin-button,
   input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
   input[type=number] { -moz-appearance: textfield; }
-
   .kicker { font-size: 10px; font-weight: 900; text-transform: uppercase; letter-spacing: .22em; color: #8A8A82; }
   .pill { display:inline-flex; align-items:center; gap:.25rem; border-radius:999px; padding:.18rem .55rem;
           font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:.07em;
@@ -36,7 +35,6 @@
   .pill-amber { background:#FEF3C7; color:#92400E; }
   .pill-red { background:#FEE2E2; color:#991B1B; }
   .pill-dark { background:#101010; color:#FFFFFF; }
-
   .btn-primary { display:inline-flex; align-items:center; justify-content:center; border-radius:999px;
                  background:#101010; color:#fff; padding:.95rem 1.7rem; font-size:11px; font-weight:900;
                  text-transform:uppercase; letter-spacing:.16em; transition:background .15s ease; }
@@ -45,7 +43,6 @@
                border:1px solid #E5E3DD; color:#101010; padding:.95rem 1.7rem; font-size:11px; font-weight:900;
                text-transform:uppercase; letter-spacing:.16em; background:#fff; transition:border-color .15s, background .15s; }
   .btn-ghost:hover { border-color:#101010; background:#FAF9F6; }
-
   .teebg { background: radial-gradient(120% 120% at 50% 0%, #FFFFFF 0%, #F1EFE9 100%); }
   .pay-option { display:flex; gap:.7rem; align-items:flex-start; border:1px solid #E5E3DD; border-radius:16px;
                 padding:.8rem .9rem; cursor:pointer; transition:border-color .15s, background .15s; }
@@ -55,7 +52,6 @@
   .no-scrollbar::-webkit-scrollbar { display:none; }
   .no-scrollbar { -ms-overflow-style:none; scrollbar-width:none; }
 
-  /* ========== ENTRY / GLASS ========== */
   .entry-bg {
     background:
       radial-gradient(900px 600px at 15% 10%, rgba(200,155,60,.20), transparent 60%),
@@ -77,7 +73,6 @@
   @keyframes fadeUp { from { opacity:0; transform: translateY(14px); } to { opacity:1; transform:none; } }
   .delay-1 { animation-delay:.08s; } .delay-2 { animation-delay:.16s; } .delay-3 { animation-delay:.24s; }
 
-  /* ========== PRINT APP ========== */
   .print-app { font-family: 'Inter', system-ui, -apple-system, sans-serif;
     background: #f7f5f0; color: #1e1e1e; padding: 2rem 1.5rem 4rem; line-height: 1.5; min-height: 100vh; }
   .print-app * { box-sizing: border-box; }
@@ -101,16 +96,13 @@
   .print-app .p-suggestion-item { padding:.7rem 1.5rem; cursor:pointer; font-size:.9rem; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #f5f0e9; }
   .print-app .p-suggestion-item:hover { background:#f7f3ed; }
   .print-app .p-suggestion-cat { font-size:.7rem; text-transform:uppercase; color:#a08d75; letter-spacing:.4px; }
-
   .print-app .p-context-note { background:#efe8de; border-left:6px solid #b38b5d; padding:1.2rem 1.8rem; border-radius:16px; margin-bottom:2rem; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem; font-size:.95rem; color:#4a3e31; }
   .print-app .p-share-btn { background:#fff; border:1.5px solid #b38b5d; color:#4a3e31; padding:.5rem 1.3rem; border-radius:40px; font-weight:600; font-size:.85rem; cursor:pointer; display:flex; align-items:center; gap:.5rem; transition:all .15s; white-space:nowrap; }
   .print-app .p-share-btn:hover { background:#b38b5d; color:#fff; }
-
   .print-app .p-cat-bar { display:flex; flex-wrap:wrap; gap:.6rem; margin-bottom:2rem; }
   .print-app .p-cat-btn { background:transparent; border:1.5px solid #cfc3b2; padding:.6rem 1.4rem; border-radius:40px; font-weight:500; color:#3d352c; cursor:pointer; transition:all .2s; font-size:.9rem; }
   .print-app .p-cat-btn.active { background:#2c2c2c; border-color:#2c2c2c; color:#f7f5f0; }
   .print-app .p-cat-btn:hover { background:#e3d9cd; border-color:#b8aa94; }
-
   .print-app .p-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:1.8rem; margin-bottom:3.5rem; }
   .print-app .p-card { background:#fff; border-radius:24px; padding:0 0 1.5rem; box-shadow:0 8px 20px rgba(0,0,0,.03), 0 2px 6px rgba(0,0,0,.02); border:1px solid #ede7de; transition:transform .15s, box-shadow .2s; display:flex; flex-direction:column; overflow:hidden; }
   .print-app .p-card:hover { box-shadow:0 16px 30px -8px rgba(0,0,0,.08); transform:translateY(-2px); }
@@ -131,7 +123,6 @@
   .print-app .p-qty span { flex:1; text-align:center; font-weight:600; font-size:.9rem; color:#2c2c2c; }
   .print-app .p-add { background:#2c2c2c; color:#fff; border:none; padding:0 1.2rem; border-radius:40px; font-weight:600; font-size:.8rem; letter-spacing:.3px; cursor:pointer; height:36px; display:flex; align-items:center; gap:5px; }
   .print-app .p-add:hover { background:#4d3a28; }
-
   .print-app .p-order-section { background:#fff; border-radius:28px; padding:2.2rem 2rem; box-shadow:0 12px 30px rgba(0,0,0,.04); border:1px solid #e8dfd4; margin-top:2rem; }
   .print-app .p-section-title { font-size:1.6rem; font-weight:700; letter-spacing:-.02em; margin-bottom:1.5rem; display:flex; align-items:center; gap:.8rem; }
   .print-app .p-section-title i { color:#b38b5d; font-size:1.5rem; }
@@ -146,7 +137,6 @@
   .print-app .p-empty { text-align:center; padding:2rem 0; color:#a08d75; font-style:italic; }
   .print-app .p-total { text-align:right; font-size:1.2rem; font-weight:700; margin:1.5rem 0 1.8rem; padding-top:.8rem; border-top:2px dashed #dbd0c2; }
   .print-app .p-total span { color:#2c2c2c; font-size:1.6rem; margin-left:.5rem; }
-
   .print-app .p-form-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; margin-bottom:1.8rem; }
   .print-app .p-form-field { display:flex; flex-direction:column; gap:.4rem; }
   .print-app .p-form-field label { font-size:.8rem; font-weight:600; text-transform:uppercase; letter-spacing:.4px; color:#7a6a55; }
@@ -156,18 +146,14 @@
   .print-app .p-file-wrap { grid-column:span 2; background:#f6f1ea; padding:1.4rem; border-radius:20px; border:1px dashed #cbbca9; text-align:center; }
   .print-app .p-file-wrap i { font-size:2rem; color:#a08d75; margin-bottom:.5rem; }
   .print-app .p-file-wrap input[type=file] { display:block; margin:.8rem auto 0; font-size:.85rem; max-width:280px; }
-
   .print-app .p-delivery { display:flex; gap:1.5rem; align-items:center; flex-wrap:wrap; }
   .print-app .p-delivery label { display:flex; align-items:center; gap:.5rem; font-weight:500; font-size:.95rem; color:#3d352c; cursor:pointer; }
   .print-app .p-delivery input[type=radio] { accent-color:#2c2c2c; width:18px; height:18px; }
-
   .print-app .p-payment-info { background:#f0eae2; border-radius:16px; padding:1rem 1.5rem; font-size:.9rem; color:#4a3e31; margin:1.5rem 0; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; border-left:4px solid #b38b5d; }
   .print-app .p-payment-info strong { color:#1f1a14; }
-
   .print-app .p-whatsapp-btn { background:#1f7a4c; color:#fff; border:none; padding:1.2rem 2.5rem; border-radius:60px; font-weight:700; font-size:1.1rem; letter-spacing:.3px; display:flex; align-items:center; justify-content:center; gap:.8rem; width:100%; cursor:pointer; margin-top:1rem; }
   .print-app .p-whatsapp-btn:hover { background:#16613c; }
   .print-app .p-whatsapp-btn i { font-size:1.3rem; }
-
   .print-app .p-receipt-actions { display:flex; gap:1rem; margin-top:1.5rem; flex-wrap:wrap; }
   .print-app .p-print-btn { background:#2c2c2c; color:#fff; border:none; padding:.9rem 2rem; border-radius:60px; font-weight:600; font-size:.95rem; cursor:pointer; display:flex; align-items:center; gap:.6rem; }
   .print-app .p-print-btn:hover { background:#4d3a28; }
@@ -175,7 +161,6 @@
   .print-app .p-share-section { margin-top:1.5rem; text-align:center; }
   .print-app .p-share-large { background:transparent; border:1.5px solid #b38b5d; color:#4a3e31; padding:.9rem 2.2rem; border-radius:60px; font-weight:600; font-size:1rem; cursor:pointer; display:inline-flex; align-items:center; gap:.7rem; }
   .print-app .p-share-large:hover { background:#b38b5d; color:#fff; }
-
   @media (max-width:700px) {
     .print-app { padding:1.5rem 1rem; }
     .print-app .p-form-grid { grid-template-columns:1fr; }
@@ -185,7 +170,6 @@
     .print-app .p-context-note { flex-direction:column; align-items:flex-start; }
   }
 
-  /* ========== ADMIN ========== */
   .adm-tab { background:transparent; border:none; color:#7a6a55; padding:.6rem 1.2rem; font-weight:700; font-size:12px; cursor:pointer; border-bottom:2px solid transparent; text-transform:uppercase; letter-spacing:.1em; }
   .adm-tab:hover { color:#101010; }
   .adm-tab.active { color:#101010; border-bottom-color:#C89B3C; }
@@ -216,9 +200,8 @@
       </span>
       <span class="text-white font-black tracking-tight text-lg">RUBIX <span class="text-gold">ONLINE STORE</span></span>
     </div>
-    <button id="entryAdminBtn"
-            class="glass-chip rounded-full px-4 py-2 text-[10px] font-black uppercase tracking-widest text-white/80 hover:text-white hover:bg-white/15 transition">
-      <i class="fas fa-lock mr-1"></i> Admin
+    <button class="glass-chip rounded-full px-4 py-2 text-[10px] font-black uppercase tracking-widest text-white/80 hover:text-white hover:bg-white/15 transition" data-auth-btn>
+      Sign in
     </button>
   </div>
 
@@ -287,7 +270,10 @@
   </div>
 
   <div class="relative z-10 px-5 sm:px-8 py-5 text-center">
-    <p class="text-[10px] text-white/25 font-bold">© <span id="entryYear"></span> RUBIX ONLINE STORE · +233 50 983 5215</p>
+    <p class="text-[10px] text-white/25 font-bold">
+      <span id="secretAdminTap" class="cursor-default select-none">©</span>
+      <span id="entryYear"></span> RUBIX ONLINE STORE · +233 50 983 5215
+    </p>
   </div>
 </section>
 
@@ -324,8 +310,8 @@
       </nav>
 
       <div class="flex items-center gap-2">
-        <button id="shopAdminBtn" class="rounded-full border border-line px-4 py-2 text-[11px] font-black uppercase tracking-widest hover:border-ink transition">
-          Admin
+        <button class="rounded-full border border-line px-4 py-2 text-[11px] font-black uppercase tracking-widest hover:border-ink transition" data-auth-btn>
+          Sign in
         </button>
         <button id="cartBtn" class="relative rounded-full bg-ink text-white px-4 py-2 flex items-center gap-2 hover:bg-neutral-800 transition">
           <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -402,7 +388,7 @@
 </div>
 
 <!-- =====================================================
-     SHIRT PRINT VIEW — simple request form (NO price list)
+     SHIRT PRINT VIEW
      ===================================================== -->
 <div id="shirtPrintView" class="hidden min-h-screen bg-paper">
 
@@ -416,9 +402,12 @@
         </span>
         <span class="font-black text-sm">RUBIX <span class="text-gold">SHIRT PRINT</span></span>
       </button>
-      <button data-goto="shop" class="rounded-full border border-line px-4 py-2 text-[10px] font-black uppercase tracking-widest hover:border-ink transition">
-        Back to shop
-      </button>
+      <div class="flex items-center gap-2">
+        <button class="rounded-full border border-line px-4 py-2 text-[10px] font-black uppercase tracking-widest hover:border-ink transition" data-auth-btn>Sign in</button>
+        <button data-goto="shop" class="rounded-full border border-line px-4 py-2 text-[10px] font-black uppercase tracking-widest hover:border-ink transition">
+          Back to shop
+        </button>
+      </div>
     </div>
   </header>
 
@@ -502,7 +491,7 @@
 </div>
 
 <!-- =====================================================
-     PRINT VIEW — full price list (general print services)
+     PRINT VIEW
      ===================================================== -->
 <div id="printView" class="hidden print-app">
   <div class="container">
@@ -515,7 +504,7 @@
       <div class="p-header-actions">
         <button class="p-back-btn" data-goto="shop"><i class="fas fa-arrow-left"></i> Back to shop</button>
         <button class="p-back-btn" data-goto="shirtPrint"><i class="fas fa-tshirt"></i> Shirt print</button>
-        <button class="p-back-btn" id="printAdminBtn"><i class="fas fa-lock"></i> Admin</button>
+        <button class="p-back-btn" data-auth-btn>Sign in</button>
         <button class="p-cart-icon" id="prCartBtn">
           <i class="fas fa-shopping-bag"></i>
           <span class="p-cart-count" id="prCartCount">0</span>
@@ -574,7 +563,7 @@
             <p style="font-size:.75rem; color:#a08d75; margin-top:.4rem;">
               Max 10MB. We'll confirm via WhatsApp.<br>
               <strong style="color:#b05e4b;">📎 Also attach this file in the WhatsApp chat after ordering.</strong><br>
-              <strong style="color:#1f7a4c;">💾 A backup copy is saved for the admin.</strong>
+              <strong style="color:#1f7a4c;">💾 A backup copy is saved to the cloud for the admin.</strong>
             </p>
           </div>
         </div>
@@ -608,7 +597,56 @@
 </div>
 
 <!-- =====================================================
-     ADMIN VIEW
+     ACCOUNT VIEW — user's 30-day history
+     ===================================================== -->
+<div id="accountView" class="hidden min-h-screen bg-paper">
+
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-line">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <button data-goto="shop" class="flex items-center gap-2">
+        <span class="w-8 h-8 rounded-lg bg-ink grid place-items-center">
+          <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 2v6M15 2v6"/><path d="M6 8h12v3a6 6 0 0 1-12 0V8Z"/><path d="M12 17v5"/>
+          </svg>
+        </span>
+        <span class="font-black text-sm">RUBIX <span class="text-gold">ACCOUNT</span></span>
+      </button>
+      <button data-goto="shop" class="rounded-full border border-line px-4 py-2 text-[10px] font-black uppercase tracking-widest hover:border-ink transition">
+        Back to shop
+      </button>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+
+    <div class="rounded-2xl bg-white border border-line p-5 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <p class="kicker">Signed in</p>
+        <p class="mt-1 font-extrabold" id="accountEmail">—</p>
+        <p class="text-[11px] text-neutral-500 mt-1">History is kept for 30 days, then automatically clears.</p>
+      </div>
+      <button id="accountSignOut" class="rounded-full border border-line px-4 py-2 text-[10px] font-black uppercase tracking-widest hover:border-red-400 hover:text-red-600 transition">
+        Sign out
+      </button>
+    </div>
+
+    <section class="mt-8">
+      <h2 class="text-xl font-black tracking-tight">Your shop orders</h2>
+      <p class="mt-1 text-[11px] font-bold uppercase tracking-widest text-neutral-500">Last 30 days</p>
+      <div id="accountOrders" class="mt-3 space-y-3"></div>
+    </section>
+
+    <section class="mt-8">
+      <h2 class="text-xl font-black tracking-tight">Your shirt print requests</h2>
+      <p class="mt-1 text-[11px] font-bold uppercase tracking-widest text-neutral-500">Last 30 days</p>
+      <div id="accountPrints" class="mt-3 space-y-3"></div>
+    </section>
+
+  </main>
+</div>
+
+<!-- =====================================================
+     ADMIN VIEW — hidden, full dashboard
      ===================================================== -->
 <div id="adminView" class="hidden max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
 
@@ -620,7 +658,6 @@
     </div>
     <div class="flex flex-wrap items-center gap-2">
       <button id="admExportOrders" class="rounded-full border border-line px-4 py-2 text-[11px] font-black uppercase tracking-widest hover:border-emerald-500 hover:text-emerald-700 transition">Export shop orders</button>
-      <button id="admReset" class="rounded-full border border-line px-4 py-2 text-[11px] font-black uppercase tracking-widest hover:border-red-400 hover:text-red-600 transition">Reset shop demo</button>
       <button id="admExit" class="rounded-full bg-ink text-white px-4 py-2 text-[11px] font-black uppercase tracking-widest hover:bg-neutral-800 transition">Exit admin</button>
       <button id="admSignOut" class="rounded-full border border-line px-4 py-2 text-[11px] font-black uppercase tracking-widest hover:border-ink transition">Sign out</button>
     </div>
@@ -633,10 +670,7 @@
     <button class="adm-tab" data-admtab="admins"><i class="fas fa-users mr-1.5"></i> Manage admins</button>
   </div>
 
-  <!-- Shop tab -->
   <div id="admTabShop" class="mt-6">
-
-    <!-- STOCK VISIBILITY TOGGLE (prominent) -->
     <div class="rounded-2xl border-2 border-gold bg-gradient-to-br from-amber-50 to-white p-5 flex flex-wrap items-center justify-between gap-4">
       <div>
         <p class="kicker">Storefront visibility toggle</p>
@@ -673,7 +707,6 @@
     </section>
   </div>
 
-  <!-- Print tab -->
   <div id="admTabPrint" class="hidden mt-6">
     <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
       <div>
@@ -702,12 +735,10 @@
     </div>
   </div>
 
-  <!-- Docs tab -->
   <div id="admTabDocs" class="hidden mt-6">
     <div id="admDocsContainer"></div>
   </div>
 
-  <!-- Admins tab -->
   <div id="admTabAdmins" class="hidden mt-6">
     <div class="rounded-2xl border border-line bg-white overflow-x-auto">
       <table class="w-full text-[12px]">
@@ -728,7 +759,7 @@
 </div>
 
 <!-- =====================================================
-     CART DRAWER (shop only)
+     CART DRAWER
      ===================================================== -->
 <div id="drawerOverlay" class="fixed inset-0 z-40 bg-black/40 opacity-0 pointer-events-none transition-opacity duration-300"></div>
 
@@ -819,6 +850,7 @@
               </label>
               <button id="peImageClear" type="button" class="rounded-full border border-line px-4 py-2 text-[10px] font-black uppercase tracking-widest hover:border-red-400 hover:text-red-600 transition">Remove</button>
             </div>
+            <p class="text-[10px] text-neutral-400">Uploads go to Firebase Storage and sync to all devices.</p>
           </div>
         </div>
 
@@ -874,13 +906,14 @@
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-storage-compat.js"></script>
 
 <script>
 /* ================================================================
-   RUBIX ONLINE STORE — Shop + Shirt Print + Full Print
-   Shop data → localStorage  |  Print products → localStorage
-   Shirt print requests → localStorage
-   Uploads → IndexedDB       |  Admins → Firestore (Firebase)
+   RUBIX ONLINE STORE
+   Catalog/orders/prints/admins → Firestore (cross-device, real-time)
+   Images → Firebase Storage
+   Guest checkout → works without login
    ================================================================ */
 
 const firebaseConfig = {
@@ -897,15 +930,17 @@ const firebaseConfig = {
 firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth();
 const db = firebase.firestore();
+const storage = firebase.storage();
 
 /* ---------- CONFIG ---------- */
-const SHOP_STORAGE_KEY  = 'rubix.state.v1';
-const PRINT_STORAGE_KEY = 'rubixProducts';
-const TIER_MIN          = 12;
-const RUBIX_DISCOUNT    = 3;
-const WHATSAPP_NUM      = '233509835215';
-const MOMO_NUMBER       = '050 983 5215';
-const MOMO_NAME         = 'RUBIX ONLINE STORE';
+const CATALOG_STORAGE_KEY = 'rubix.state.v1';
+const PRINT_STORAGE_KEY   = 'rubixProducts';
+const TIER_MIN            = 12;
+const RUBIX_DISCOUNT      = 3;
+const WHATSAPP_NUM        = '233509835215';
+const MOMO_NUMBER         = '050 983 5215';
+const MOMO_NAME           = 'RUBIX ONLINE STORE';
+const HISTORY_DAYS        = 30;
 
 /* ---------- HELPERS ---------- */
 const $  = (sel, root = document) => root.querySelector(sel);
@@ -947,7 +982,7 @@ function toast(msg, type = 'success') {
 }
 
 /* ================================================================
-   SHOP STATE
+   SEED DATA (fallback when Firestore catalog is empty)
    ================================================================ */
 const SHOP_SEED = [
   { id:'p1', name:'230gsm Plain Shirt', tag:'Lightweight everyday blank', retail:60, wholesale:55, wholesaleOnly:false, initial:200, stock:145, restock:'Next shipment in 5 days', color:'#1C1C1C', swatches:['#1C1C1C','#F2F0EA','#B9C4CC','#7B3F2E'], image:'' },
@@ -960,83 +995,6 @@ const SHOP_SEED = [
   { id:'p8', name:'Ladies Crop Top & Basic Top', tag:'Ladies fit basics', retail:null, wholesale:50, wholesaleOnly:true, initial:140, stock:98, restock:'Next shipment in 5 days', color:'#B76E79', swatches:['#B76E79','#1C1C1C','#F2F0EA'], image:'' }
 ];
 
-function computeLines(products, rawItems) {
-  return rawItems.map(({ productId, qty }) => {
-    const p = products.find(x => x.id === productId);
-    if (!p) return null;
-    const wholesale = qty >= TIER_MIN && p.wholesale != null;
-    const unit = wholesale ? p.wholesale : (p.retail != null ? p.retail : p.wholesale);
-    return { productId:p.id, name:p.name, qty, unit, tier: wholesale ? 'Wholesale' : 'Retail', lineTotal: unit * qty };
-  }).filter(Boolean);
-}
-
-function buildOrder(products, data) {
-  const lines = computeLines(products, data.items);
-  const subtotal = lines.reduce((s,l) => s + l.lineTotal, 0);
-  const shirtCount = lines.reduce((s,l) => s + l.qty, 0);
-  const discount = data.rubix ? shirtCount * RUBIX_DISCOUNT : 0;
-  return { id:data.id, customer:data.customer, items:lines, shirtCount, subtotal, discount,
-    total: Math.max(0, subtotal - discount), rubix:!!data.rubix, payment:data.payment,
-    status: data.status || 'pending', createdAt: data.createdAt || Date.now(), soldAt: data.soldAt || null };
-}
-
-function seedShopState() {
-  const now = Date.now();
-  const products = SHOP_SEED.map(p => ({ ...p }));
-  const orders = [
-    buildOrder(products, { id:'RBX-7K2M4Q', customer:{ name:'Ama Mensah', phone:'0244 000 111', location:'East Legon, Accra' },
-      items:[{ productId:'p1', qty:12 },{ productId:'p2', qty:6 }], rubix:true, payment:'momo', status:'pending', createdAt: now - 1000*60*42 }),
-    buildOrder(products, { id:'RBX-3F8T1B', customer:{ name:'Kwame Boateng', phone:'0209 999 888', location:'Asokwa, Kumasi' },
-      items:[{ productId:'p5', qty:3 },{ productId:'p6', qty:1 }], rubix:false, payment:'cod', status:'pending', createdAt: now - 1000*60*60*5 })
-  ];
-  return { settings: { showStockInfo: true }, products, orders, shirtPrintRequests: [], cart: { items: [], rubix: false } };
-}
-
-function loadShopState() {
-  try {
-    const raw = localStorage.getItem(SHOP_STORAGE_KEY);
-    if (!raw) return null;
-    const s = JSON.parse(raw);
-    if (!s || !Array.isArray(s.products) || !s.products.length) return null;
-    if (!s.settings) s.settings = { showStockInfo: true };
-    if (typeof s.settings.showStockInfo !== 'boolean') s.settings.showStockInfo = true;
-    if (!s.cart) s.cart = { items: [], rubix: false };
-    if (!Array.isArray(s.orders)) s.orders = [];
-    if (!Array.isArray(s.shirtPrintRequests)) s.shirtPrintRequests = [];
-    return s;
-  } catch { return null; }
-}
-
-let state = loadShopState() || seedShopState();
-function saveShop() {
-  try { localStorage.setItem(SHOP_STORAGE_KEY, JSON.stringify(state)); return true; }
-  catch { toast('Storage full — use image URLs instead of uploads', 'error'); return false; }
-}
-saveShop();
-
-const getProduct = id => state.products.find(p => p.id === id);
-
-function cartLines() {
-  return state.cart.items.map(it => {
-    const p = getProduct(it.productId);
-    if (!p) return null;
-    const qty = it.qty;
-    const wholesale = qty >= TIER_MIN && p.wholesale != null;
-    const unit = wholesale ? p.wholesale : (p.retail != null ? p.retail : p.wholesale);
-    return { product:p, qty, unit, wholesale, lineTotal: unit * qty };
-  }).filter(Boolean);
-}
-function cartTotals() {
-  const lines = cartLines();
-  const subtotal = lines.reduce((s,l) => s + l.lineTotal, 0);
-  const shirts = lines.reduce((s,l) => s + l.qty, 0);
-  const discount = state.cart.rubix ? shirts * RUBIX_DISCOUNT : 0;
-  return { lines, subtotal, shirts, discount, total: Math.max(0, subtotal - discount) };
-}
-
-/* ================================================================
-   PRINT STATE
-   ================================================================ */
 const PRINT_DEFAULT_PRODUCTS = [
   { id:1, name:'Art Paper A4', category:'Paper', price:1.00, unit:'GHC', feeEnabled:false, feeMinQty:12, feeAmount:50.00, image:null },
   { id:2, name:'Art Paper A4 (F&B)', category:'Paper', price:1.80, unit:'PS', feeEnabled:false, feeMinQty:12, feeAmount:50.00, image:null },
@@ -1098,126 +1056,365 @@ const PRINT_DEFAULT_PRODUCTS = [
   { id:58, name:'A3', category:'UV DTF', price:34.00, unit:'GHC', feeEnabled:false, feeMinQty:12, feeAmount:50.00, image:null }
 ];
 
-let PRINT_PRODUCTS = (() => {
-  try {
-    const raw = localStorage.getItem(PRINT_STORAGE_KEY);
-    if (raw) { const arr = JSON.parse(raw); if (Array.isArray(arr) && arr.length) return arr; }
-  } catch {}
-  return PRINT_DEFAULT_PRODUCTS.map(p => ({ ...p }));
-})();
-function savePrintProducts() { try { localStorage.setItem(PRINT_STORAGE_KEY, JSON.stringify(PRINT_PRODUCTS)); } catch {} }
-savePrintProducts();
+/* ================================================================
+   STATE
+   ================================================================ */
+let state = {
+  settings: { showStockInfo: true },
+  products: SHOP_SEED.map(p => ({ ...p })),
+  orders: [],               // populated only for admins
+  shirtPrintRequests: [],   // populated only for admins
+  cart: { items: [], rubix: false }
+};
+
+let PRINT_PRODUCTS = PRINT_DEFAULT_PRODUCTS.map(p => ({ ...p }));
+let nextPrintId = Math.max(...PRINT_PRODUCTS.map(p => p.id), 0) + 1;
 
 let printCart = [];
 let printSearchQuery = '';
 let printCurrentCategory = 'all';
-let nextPrintId = Math.max(...PRINT_PRODUCTS.map(p => p.id), 0) + 1;
+
+let currentUser = null;
+let isAdmin = false;
+let userOrders = [];        // signed-in user's own orders
+let userPrints = [];        // signed-in user's own print requests
+let userOrdersUnsub = null;
+let userPrintsUnsub = null;
+let publicUnsub = null;
+let adminUnsubs = [];
+let cloudSeeded = false;
+
+const getProduct = id => state.products.find(p => p.id === id);
 
 /* ================================================================
-   INDEXEDDB (uploads for full print orders)
+   CART MATH
    ================================================================ */
-const DB_NAME = 'rubixStudioDB', DB_VERSION = 1, STORE = 'uploads';
-function openDB() {
-  return new Promise((res, rej) => {
-    const req = indexedDB.open(DB_NAME, DB_VERSION);
-    req.onupgradeneeded = e => {
-      const d = e.target.result;
-      if (!d.objectStoreNames.contains(STORE)) d.createObjectStore(STORE, { keyPath:'id', autoIncrement:true });
-    };
-    req.onsuccess = () => res(req.result);
-    req.onerror = () => rej(req.error);
-  });
+function computeLines(products, rawItems) {
+  return rawItems.map(({ productId, qty }) => {
+    const p = products.find(x => x.id === productId);
+    if (!p) return null;
+    const wholesale = qty >= TIER_MIN && p.wholesale != null;
+    const unit = wholesale ? p.wholesale : (p.retail != null ? p.retail : p.wholesale);
+    return { productId:p.id, name:p.name, qty, unit, tier: wholesale ? 'Wholesale' : 'Retail', lineTotal: unit * qty };
+  }).filter(Boolean);
 }
-async function addUpload(u) {
-  const d = await openDB();
-  return new Promise((res, rej) => {
-    const tx = d.transaction(STORE, 'readwrite');
-    const r = tx.objectStore(STORE).add(u);
-    r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
-  });
+
+function buildOrder(products, data) {
+  const lines = computeLines(products, data.items);
+  const subtotal = lines.reduce((s,l) => s + l.lineTotal, 0);
+  const shirtCount = lines.reduce((s,l) => s + l.qty, 0);
+  const discount = data.rubix ? shirtCount * RUBIX_DISCOUNT : 0;
+  return {
+    id:data.id, userId:data.userId || null, customer:data.customer, items:lines,
+    shirtCount, subtotal, discount, total: Math.max(0, subtotal - discount),
+    rubix:!!data.rubix, payment:data.payment, status: data.status || 'pending',
+    createdAt: data.createdAt || Date.now(), soldAt: data.soldAt || null
+  };
 }
-async function getAllUploads() {
-  const d = await openDB();
-  return new Promise((res, rej) => {
-    const tx = d.transaction(STORE, 'readonly');
-    const r = tx.objectStore(STORE).getAll();
-    r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
-  });
+
+function cartLines() {
+  return state.cart.items.map(it => {
+    const p = getProduct(it.productId);
+    if (!p) return null;
+    const qty = it.qty;
+    const wholesale = qty >= TIER_MIN && p.wholesale != null;
+    const unit = wholesale ? p.wholesale : (p.retail != null ? p.retail : p.wholesale);
+    return { product:p, qty, unit, wholesale, lineTotal: unit * qty };
+  }).filter(Boolean);
 }
-async function deleteUpload(id) {
-  const d = await openDB();
-  return new Promise((res, rej) => {
-    const tx = d.transaction(STORE, 'readwrite');
-    const r = tx.objectStore(STORE).delete(id);
-    r.onsuccess = () => res(); r.onerror = () => rej(r.error);
-  });
+
+function cartTotals() {
+  const lines = cartLines();
+  const subtotal = lines.reduce((s,l) => s + l.lineTotal, 0);
+  const shirts = lines.reduce((s,l) => s + l.qty, 0);
+  const discount = state.cart.rubix ? shirts * RUBIX_DISCOUNT : 0;
+  return { lines, subtotal, shirts, discount, total: Math.max(0, subtotal - discount) };
 }
 
 /* ================================================================
-   VIEW ROUTING
+   CLOUD SYNC — FIRESTORE + STORAGE
    ================================================================ */
-const VIEWS = { entry:'#entryView', shop:'#shopView', shirtPrint:'#shirtPrintView', print:'#printView', admin:'#adminView' };
-let currentView = 'entry';
+const CATALOG_REF        = db.collection('catalog').doc('rubix');
+const ORDERS_COL         = db.collection('orders');
+const PRINT_REQUESTS_COL = db.collection('printRequests');
 
-function showView(name) {
-  Object.values(VIEWS).forEach(sel => $(sel)?.classList.add('hidden'));
-  $(VIEWS[name])?.classList.remove('hidden');
-  currentView = name;
-  if (name === 'shop') { renderShopProducts(); updateCartBadge(); }
-  if (name === 'print') { renderPrintProducts(); updatePrintCartUI(); }
-  if (name === 'admin') { renderAdmin(); }
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+async function saveCatalogToCloud() {
+  if (!isAdmin) return;
+  try {
+    await CATALOG_REF.set({
+      products: state.products,
+      settings: state.settings,
+      printProducts: PRINT_PRODUCTS,
+      updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
+      updatedBy: currentUser?.email || 'admin'
+    }, { merge: true });
+  } catch (err) {
+    console.error('[save catalog]', err);
+    toast('Cloud save failed — check connection', 'error');
+  }
+}
+
+async function ensureCatalogSeeded() {
+  if (!isAdmin || cloudSeeded) return;
+  try {
+    const snap = await CATALOG_REF.get();
+    if (!snap.exists) {
+      await saveCatalogToCloud();
+      toast('Catalog seeded to cloud');
+    }
+    cloudSeeded = true;
+  } catch (err) { console.error('[seed]', err); }
+}
+
+function initPublicSync() {
+  if (publicUnsub) publicUnsub();
+  publicUnsub = CATALOG_REF.onSnapshot(snap => {
+    if (!snap.exists) return;
+    const data = snap.data();
+    if (Array.isArray(data.products)) state.products = data.products;
+    if (data.settings) state.settings = data.settings;
+    if (Array.isArray(data.printProducts)) {
+      PRINT_PRODUCTS = data.printProducts;
+      nextPrintId = Math.max(...PRINT_PRODUCTS.map(p => p.id), 0) + 1;
+    }
+    // filter out cart items whose product was removed
+    state.cart.items = state.cart.items.filter(it => getProduct(it.productId));
+    renderShopProducts();
+    if (currentView === 'print') renderPrintProducts();
+    if (currentView === 'admin') renderAdmin();
+  }, err => console.error('[catalog sync]', err.code, err.message));
+}
+
+function initUserSync(uid) {
+  if (userOrdersUnsub) userOrdersUnsub();
+  if (userPrintsUnsub) userPrintsUnsub();
+
+  userOrdersUnsub = ORDERS_COL.where('userId', '==', uid).onSnapshot(snap => {
+    userOrders = snap.docs.map(d => ({ ...d.data(), id: d.id }));
+    if (currentView === 'account') renderAccount();
+  }, err => console.error('[user orders]', err.code, err.message));
+
+  userPrintsUnsub = PRINT_REQUESTS_COL.where('userId', '==', uid).onSnapshot(snap => {
+    userPrints = snap.docs.map(d => ({ ...d.data(), id: d.id }));
+    if (currentView === 'account') renderAccount();
+  }, err => console.error('[user prints]', err.code, err.message));
+}
+
+function teardownUserSync() {
+  if (userOrdersUnsub) { userOrdersUnsub(); userOrdersUnsub = null; }
+  if (userPrintsUnsub) { userPrintsUnsub(); userPrintsUnsub = null; }
+  userOrders = [];
+  userPrints = [];
+}
+
+function initAdminSync() {
+  adminUnsubs.forEach(fn => fn());
+  adminUnsubs = [];
+
+  adminUnsubs.push(ORDERS_COL.onSnapshot(snap => {
+    state.orders = snap.docs.map(d => ({ ...d.data(), id: d.id }))
+      .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    if (currentView === 'admin') renderAdmin();
+  }, err => console.error('[admin orders]', err.code, err.message)));
+
+  adminUnsubs.push(PRINT_REQUESTS_COL.onSnapshot(snap => {
+    state.shirtPrintRequests = snap.docs.map(d => ({ ...d.data(), id: d.id }))
+      .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    if (currentView === 'admin') renderAdmin();
+  }, err => console.error('[admin prints]', err.code, err.message)));
+}
+
+function teardownAdminSync() {
+  adminUnsubs.forEach(fn => fn());
+  adminUnsubs = [];
+  state.orders = [];
+  state.shirtPrintRequests = [];
+}
+
+async function pushOrderToCloud(order) {
+  try { await ORDERS_COL.doc(order.id).set(order); }
+  catch (err) { console.error('[push order]', err); toast('Order saved locally — cloud sync failed', 'error'); }
+}
+
+async function pushPrintRequestToCloud(req) {
+  try { await PRINT_REQUESTS_COL.doc(req.id).set(req); }
+  catch (err) { console.error('[push print]', err); }
+}
+
+async function updateOrderInCloud(orderId, patch) {
+  if (!isAdmin) return;
+  try { await ORDERS_COL.doc(orderId).update(patch); }
+  catch (err) { console.error('[update order]', err); }
+}
+
+async function uploadProductImage(file, prefix = 'shop') {
+  const ext = (file.name.split('.').pop() || 'jpg').toLowerCase();
+  const path = `product-images/${prefix}-${Date.now()}.${ext}`;
+  const ref = storage.ref(path);
+  await ref.put(file);
+  return await ref.getDownloadURL();
+}
+
+async function uploadPrintFile(file, requestId) {
+  const ext = (file.name.split('.').pop() || 'bin').toLowerCase();
+  const path = `print-files/${requestId}/${file.name || 'design.' + ext}`;
+  const ref = storage.ref(path);
+  await ref.put(file);
+  return await ref.getDownloadURL();
 }
 
 /* ================================================================
-   FIREBASE AUTH — UNIFIED ADMIN GATE
+   AUTH
    ================================================================ */
-let isAdminLoggedIn = false;
-let currentAdminEmail = '';
-
-function requestAdmin() {
-  if (isAdminLoggedIn) { showView('admin'); return; }
-  const provider = new firebase.auth.GoogleAuthProvider();
-  auth.signInWithPopup(provider)
-    .then(result => {
-      const email = result.user.email;
-      return db.collection('admins').doc(email).get().then(doc => {
-        if (doc.exists) {
-          isAdminLoggedIn = true;
-          currentAdminEmail = email;
-          toast('Welcome, ' + email);
-          showView('admin');
-        } else {
-          auth.signOut();
-          toast('This account is not authorised as admin.', 'error');
-        }
-      });
-    })
-    .catch(err => {
-      if (err.code !== 'auth/popup-closed-by-user') toast('Sign-in failed: ' + err.message, 'error');
-    });
+function renderAuthUI() {
+  $$('[data-auth-btn]').forEach(btn => {
+    if (currentUser) {
+      btn.textContent = 'Account';
+    } else {
+      btn.textContent = 'Sign in';
+    }
+  });
 }
 
-auth.onAuthStateChanged(user => {
-  if (user) {
-    db.collection('admins').doc(user.email).get().then(doc => {
-      if (doc.exists) {
-        isAdminLoggedIn = true;
-        currentAdminEmail = user.email;
-        if (currentView === 'admin') renderAdmin();
-      } else {
-        isAdminLoggedIn = false;
-        if (currentView === 'admin') { showView('entry'); toast('Not authorised', 'error'); }
-      }
-    });
-  } else {
-    isAdminLoggedIn = false;
-    if (currentView === 'admin') showView('entry');
+async function signIn() {
+  try {
+    const provider = new firebase.auth.GoogleAuthProvider();
+    await auth.signInWithPopup(provider);
+    showView('account');
+  } catch (err) {
+    if (err.code !== 'auth/popup-closed-by-user') {
+      toast('Sign in failed', 'error');
+    }
+  }
+}
+
+async function signOut() {
+  try {
+    await auth.signOut();
+    toast('Signed out');
+    showView('entry');
+  } catch { toast('Sign out failed', 'error'); }
+}
+
+function onAuthButtonClick() {
+  if (currentUser) showView('account');
+  else signIn();
+}
+
+async function requestAdminAccess() {
+  // If not signed in yet, sign in first
+  if (!currentUser) {
+    try {
+      const provider = new firebase.auth.GoogleAuthProvider();
+      await auth.signInWithPopup(provider);
+    } catch { return; }
+    // Wait for onAuthStateChanged to settle
+    let attempts = 0;
+    while (!currentUser && attempts < 30) {
+      await new Promise(r => setTimeout(r, 100));
+      attempts++;
+    }
+  }
+  if (isAdmin) {
+    showView('admin');
+  }
+  // else: silent fail — do not reveal admin exists
+}
+
+/* ----- Auth state listener ----- */
+auth.onAuthStateChanged(async user => {
+  currentUser = user;
+
+  teardownUserSync();
+  teardownAdminSync();
+
+  if (!user) {
+    isAdmin = false;
+    renderAuthUI();
+    if (currentView === 'admin' || currentView === 'account') showView('entry');
+    return;
+  }
+
+  // Check admin status
+  try {
+    const doc = await db.collection('admins').doc(user.email).get();
+    isAdmin = doc.exists;
+  } catch { isAdmin = false; }
+
+  // Always subscribe to user's own history
+  initUserSync(user.uid);
+
+  if (isAdmin) {
+    initAdminSync();
+    ensureCatalogSeeded();
+  }
+
+  renderAuthUI();
+
+  // If current view became invalid, redirect
+  if (currentView === 'admin' && !isAdmin) showView('shop');
+  if (currentView === 'account') renderAccount();
+});
+
+/* ================================================================
+   HIDDEN ADMIN TRIGGERS
+   ================================================================ */
+let _typedBuffer = '';
+const _tapTimes = [];
+const _TAP_WINDOW_MS = 2000;
+const _TAPS_REQUIRED = 5;
+
+document.addEventListener('keydown', e => {
+  if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') {
+    e.preventDefault();
+    requestAdminAccess();
+    return;
+  }
+  if (e.target.matches('input, textarea, select, [contenteditable]')) return;
+  if (e.key.length !== 1) return;
+  _typedBuffer = (_typedBuffer + e.key.toLowerCase()).slice(-5);
+  if (_typedBuffer === 'rubix') {
+    _typedBuffer = '';
+    requestAdminAccess();
+  }
+});
+
+document.addEventListener('click', e => {
+  const el = e.target.closest('#secretAdminTap');
+  if (!el) return;
+  const now = Date.now();
+  while (_tapTimes.length && now - _tapTimes[0] > _TAP_WINDOW_MS) _tapTimes.shift();
+  _tapTimes.push(now);
+  if (_tapTimes.length >= _TAPS_REQUIRED) {
+    _tapTimes.length = 0;
+    requestAdminAccess();
   }
 });
 
 /* ================================================================
-   SHOP — RENDER
+   VIEW ROUTING
+   ================================================================ */
+const VIEWS = { entry:'#entryView', shop:'#shopView', shirtPrint:'#shirtPrintView', print:'#printView', account:'#accountView', admin:'#adminView' };
+let currentView = 'entry';
+
+function showView(name) {
+  // Guard: account needs signed in; admin needs admin
+  if (name === 'account' && !currentUser) { signIn(); return; }
+  if (name === 'admin' && !isAdmin) { return; }
+
+  Object.values(VIEWS).forEach(sel => $(sel)?.classList.add('hidden'));
+  $(VIEWS[name])?.classList.remove('hidden');
+  currentView = name;
+
+  if (name === 'shop') { renderShopProducts(); updateCartBadge(); }
+  if (name === 'print') { renderPrintProducts(); updatePrintCartUI(); }
+  if (name === 'account') renderAccount();
+  if (name === 'admin') renderAdmin();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ================================================================
+   SHOP RENDER
    ================================================================ */
 let cardQty = {};
 
@@ -1303,10 +1500,10 @@ function renderShopProducts() {
 }
 
 /* ================================================================
-   SHOP — CART
+   SHOP CART
    ================================================================ */
 function renderShopCart() {
-  const { lines, shirts, subtotal, discount, total } = cartTotals();
+  const { lines, shirts } = cartTotals();
   const itemsEl = $('#cartItems');
   if (itemsEl) {
     if (!lines.length) {
@@ -1417,7 +1614,7 @@ function addToCart(productId, qty) {
   const next = Math.min(p.stock, current + q);
   if (next === current) { toast(`Only ${p.stock} pcs left`, 'error'); return; }
   if (existing) existing.qty = next; else state.cart.items.push({ productId, qty: next });
-  saveShop(); updateCartBadge(); renderShopCart();
+  updateCartBadge(); renderShopCart();
   toast(`${p.name} added · ${next} pcs`);
 }
 
@@ -1427,17 +1624,17 @@ function setCartQty(productId, qty) {
   if (!p || !item) return;
   const min = p.wholesaleOnly ? TIER_MIN : 1;
   item.qty = Math.max(min, Math.min(p.stock, Math.floor(Number(qty)) || min));
-  saveShop(); renderShopCart(); updateCartBadge();
+  renderShopCart(); updateCartBadge();
 }
 
 function removeFromCart(productId) {
   state.cart.items = state.cart.items.filter(i => i.productId !== productId);
-  saveShop(); renderShopCart(); updateCartBadge();
+  renderShopCart(); updateCartBadge();
 }
 
 function applyRubix() {
   const val = ($('#rubixInput')?.value || '').trim().toUpperCase();
-  if (val === 'RUBIX') { state.cart.rubix = true; saveShop(); renderShopCart(); toast('RUBIX applied'); }
+  if (val === 'RUBIX') { state.cart.rubix = true; renderShopCart(); toast('RUBIX applied'); }
   else toast('Invalid code. Try RUBIX', 'error');
 }
 
@@ -1462,7 +1659,7 @@ function closeCart() {
 }
 
 /* ================================================================
-   SHOP — CHECKOUT
+   SHOP CHECKOUT
    ================================================================ */
 function buildShopWhatsAppMessage(o) {
   const lines = o.items.map(l => `• ${l.name} × ${l.qty} @ ${money(l.unit)} = ${money(l.lineTotal)} (${l.tier})`).join('\n');
@@ -1550,17 +1747,18 @@ function placeOrder(e) {
   if (!payment) return toast('Choose a payment method', 'error');
 
   const order = buildOrder(state.products, {
-    id: newOrderId(), customer:{ name, phone, location },
+    id: newOrderId(),
+    userId: currentUser?.uid || null,
+    customer:{ name, phone, location },
     items: lines.map(l => ({ productId: l.product.id, qty: l.qty })),
     rubix: state.cart.rubix, payment, status:'pending', createdAt: Date.now()
   });
-  state.orders.unshift(order);
+
   state.cart = { items: [], rubix: false };
-  saveShop();
+  pushOrderToCloud(order);
 
   $('#orderForm')?.reset();
   renderShopProducts(); updateCartBadge(); renderShopCart();
-  if (currentView === 'admin') renderAdmin();
 
   showConfirmation(order);
   try { window.open(shopWhatsAppLink(order), '_blank', 'noopener'); } catch {}
@@ -1568,22 +1766,14 @@ function placeOrder(e) {
 }
 
 /* ================================================================
-   SHIRT PRINT — simple request form
+   SHIRT PRINT
    ================================================================ */
 function buildShirtPrintMessage(r) {
   return [
-    'Hello RUBIX! I have a *shirt print request*.',
-    '',
-    `Ref: ${r.id}`,
-    `Name: ${r.name}`,
-    `Phone: ${r.phone}`,
-    `Print type: ${r.printType}`,
-    `Quantity: ${r.qty}`,
-    `Garment / item: ${r.item}`,
-    '',
-    '*Design brief:*',
-    r.notes || '(no notes provided)',
-    '',
+    'Hello RUBIX! I have a *shirt print request*.', '',
+    `Ref: ${r.id}`, `Name: ${r.name}`, `Phone: ${r.phone}`,
+    `Print type: ${r.printType}`, `Quantity: ${r.qty}`, `Garment / item: ${r.item}`, '',
+    '*Design brief:*', r.notes || '(no notes provided)', '',
     'Please send me a quote. Thank you!'
   ].join('\n');
 }
@@ -1599,7 +1789,6 @@ function submitShirtPrint(e) {
   const qtyRaw = ($('#spQty')?.value || '').trim();
   const item  = ($('#spItem')?.value || '').trim();
   const notes = ($('#spNotes')?.value || '').trim();
-
   if (name.length < 2) return toast('Enter your name', 'error');
   if (!/^[0-9+\s()-]{9,}$/.test(phone)) return toast('Enter a valid phone number', 'error');
   const qty = Math.max(1, Math.floor(Number(qtyRaw) || 1));
@@ -1607,23 +1796,19 @@ function submitShirtPrint(e) {
 
   const request = {
     id: newRequestId(),
+    userId: currentUser?.uid || null,
     name, phone, printType, qty, item, notes,
     createdAt: Date.now()
   };
-  state.shirtPrintRequests.unshift(request);
-  saveShop();
 
-  try {
-    const win = window.open(shirtPrintWhatsAppLink(request), '_blank', 'noopener');
-    if (!win) toast('Pop-up blocked — allow pop-ups for this site');
-  } catch {}
-
+  pushPrintRequestToCloud(request);
+  try { window.open(shirtPrintWhatsAppLink(request), '_blank', 'noopener'); } catch {}
   $('#shirtPrintForm')?.reset();
   toast(`Shirt print request ${request.id} created — opening WhatsApp`);
 }
 
 /* ================================================================
-   PRINT — RENDER
+   PRINT RENDER
    ================================================================ */
 function getFeeForItem(item) {
   if (!item.feeEnabled) return 0;
@@ -1735,21 +1920,23 @@ function updatePrintCartUI() {
 }
 
 /* ================================================================
-   PRINT — ORDER / RECEIPT
+   PRINT ORDER
    ================================================================ */
-function submitPrintOrder(e) {
+async function submitPrintOrder(e) {
   e.preventDefault();
   const name = $('#prFullName').value.trim();
   const phone = $('#prPhoneNumber').value.trim();
   const address = $('#prAddressNote').value.trim();
   const fi = $('#prDesignFile');
   const fileObj = fi.files.length > 0 ? fi.files[0] : null;
-  const fileName = fileObj ? fileObj.name : 'No file attached';
   const fulfilment = document.querySelector('input[name="prFulfilment"]:checked').value;
   if (!name) return toast('Enter your full name', 'error');
   if (!phone) return toast('Enter your phone number', 'error');
   if (printCart.length === 0) return toast('Your print cart is empty', 'error');
+
   const { subtotal, totalFees, grandTotal } = calculatePrintTotals();
+  const reqId = newRequestId();
+
   let itemsSummary = '';
   printCart.forEach(i => {
     const ls = i.price * i.quantity;
@@ -1758,17 +1945,42 @@ function submitPrintOrder(e) {
     const fee = getFeeForItem(i);
     if (fee > 0) itemsSummary += `   ⚠ Small-quantity fee: ${formatPrintPrice(fee)}\n`;
   });
-  let msg = `*NEW PRINT ORDER — RUBIX STUDIOS PRINT*\n\n*Customer:* ${name}\n*Phone:* ${phone}\n*Fulfilment:* ${fulfilment}\n*Address/Note:* ${address || '—'}\n*Design file:* ${fileName}\n\n*ORDER ITEMS:*\n${itemsSummary}\n*Subtotal: ${formatPrintPrice(subtotal)}*`;
+
+  let fileUrl = null;
+  let fileName = null;
+  if (fileObj) {
+    toast('Uploading file…');
+    try {
+      fileUrl = await uploadPrintFile(fileObj, reqId);
+      fileName = fileObj.name;
+    } catch (err) {
+      console.error('[upload print file]', err);
+      toast('File upload failed — attach it in WhatsApp', 'error');
+    }
+  }
+
+  const request = {
+    id: reqId, userId: currentUser?.uid || null,
+    type: 'full-print',
+    name, phone, address, fulfilment,
+    items: printCart.map(i => ({ name:i.name, qty:i.quantity, unit:i.unit, price:i.price })),
+    subtotal, totalFees, total: grandTotal,
+    fileUrl, fileName,
+    createdAt: Date.now()
+  };
+  pushPrintRequestToCloud(request);
+
+  let msg = `*NEW PRINT ORDER — RUBIX STUDIOS PRINT*\n\n*Ref:* ${reqId}\n*Customer:* ${name}\n*Phone:* ${phone}\n*Fulfilment:* ${fulfilment}\n*Address/Note:* ${address || '—'}\n*Design file:* ${fileName || 'No file attached'}\n\n*ORDER ITEMS:*\n${itemsSummary}\n*Subtotal: ${formatPrintPrice(subtotal)}*`;
   if (totalFees > 0) msg += `\n*Small-quantity fees: ${formatPrintPrice(totalFees)}*`;
   msg += `\n*TOTAL: ${formatPrintPrice(grandTotal)}*\n\n`;
-  if (fileObj) msg += `📎 *Please attach your design file* ("${fileName}") in this WhatsApp chat.\n\n`;
+  if (fileObj && fileName) msg += `📎 *Please also attach your design file* ("${fileName}") in this WhatsApp chat.\n\n`;
   msg += `Please send payment details. Thank you!`;
   window.open(`https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(msg)}`, '_blank');
-  if (fileObj) {
-    addUpload({ fileName:fileObj.name, fileType:fileObj.type, fileSize:fileObj.size, fileBlob:fileObj, customerName:name, customerPhone:phone, fulfilment, address, orderSummary:itemsSummary, total:grandTotal, date:new Date().toISOString() })
-      .then(() => { refreshDocCount(); if (isAdminLoggedIn && currentView === 'admin') renderAdminDocs(); toast('Design saved for admin — also attach it in WhatsApp.'); })
-      .catch(() => toast('WhatsApp opened — attach file in chat.'));
-  } else toast('Opening WhatsApp… complete your order there.');
+
+  $('#prOrderForm')?.reset();
+  printCart = [];
+  updatePrintCartUI();
+  toast(`Print order ${reqId} created — opening WhatsApp`);
 }
 
 function printReceipt() {
@@ -1793,9 +2005,6 @@ function printReceipt() {
   const w = window.open('', '_blank'); w.document.write(r); w.document.close(); w.focus(); setTimeout(() => w.print(), 300);
 }
 
-/* ================================================================
-   PRINT — SEARCH
-   ================================================================ */
 function renderPrintSearchSuggestions(query) {
   const el = $('#prSearchSuggestions');
   if (!el) return;
@@ -1819,11 +2028,82 @@ function renderPrintSearchSuggestions(query) {
 }
 
 /* ================================================================
-   ADMIN — RENDER
+   ACCOUNT RENDER (30-day history)
+   ================================================================ */
+function renderAccount() {
+  if (!currentUser) { showView('shop'); return; }
+  $('#accountEmail').textContent = currentUser.email;
+
+  const cutoff = Date.now() - HISTORY_DAYS * 24 * 60 * 60 * 1000;
+  const recentOrders = userOrders.filter(o => (o.createdAt || 0) > cutoff).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+  const recentPrints = userPrints.filter(p => (p.createdAt || 0) > cutoff).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+  const ordersEl = $('#accountOrders');
+  if (ordersEl) {
+    ordersEl.innerHTML = recentOrders.length
+      ? recentOrders.map(accountOrderCard).join('')
+      : `<div class="rounded-2xl border border-dashed border-line p-6 text-center text-sm text-neutral-500">No shop orders in the last 30 days.</div>`;
+  }
+
+  const printsEl = $('#accountPrints');
+  if (printsEl) {
+    printsEl.innerHTML = recentPrints.length
+      ? recentPrints.map(accountPrintCard).join('')
+      : `<div class="rounded-2xl border border-dashed border-line p-6 text-center text-sm text-neutral-500">No print requests in the last 30 days.</div>`;
+  }
+}
+
+function accountOrderCard(o) {
+  const statusStyles = { pending:'bg-amber-50 text-amber-700 border-amber-200', sold:'bg-emerald-50 text-emerald-700 border-emerald-200', cancelled:'bg-neutral-100 text-neutral-500 border-neutral-200' };
+  const statusLabels = { pending:'Pending', sold:'Confirmed', cancelled:'Cancelled' };
+  const items = (o.items || []).map(l => `<li class="flex justify-between gap-3 text-[12px] py-1">
+    <span class="min-w-0 truncate">${esc(l.name)} <span class="text-neutral-400">× ${l.qty}</span></span>
+    <span class="font-bold shrink-0">${money(l.lineTotal)}</span>
+  </li>`).join('');
+  return `<div class="rounded-2xl border border-line bg-white p-4">
+    <div class="flex flex-wrap items-start justify-between gap-2">
+      <div>
+        <div class="flex flex-wrap items-center gap-2">
+          <p class="font-black tracking-wide">${esc(o.id)}</p>
+          <span class="pill border ${statusStyles[o.status]}">${statusLabels[o.status]}</span>
+        </div>
+        <p class="mt-1 text-[11px] text-neutral-500">${new Date(o.createdAt).toLocaleString('en-GB', { day:'2-digit', month:'short', hour:'2-digit', minute:'2-digit' })}</p>
+      </div>
+      <div class="text-right"><p class="text-lg font-black">${money(o.total)}</p></div>
+    </div>
+    <ul class="mt-2">${items}</ul>
+  </div>`;
+}
+
+function accountPrintCard(r) {
+  const isShirtPrint = !r.items;
+  return `<div class="rounded-2xl border border-line bg-white p-4">
+    <div class="flex flex-wrap items-start justify-between gap-2">
+      <div>
+        <div class="flex flex-wrap items-center gap-2">
+          <p class="font-black tracking-wide">${esc(r.id)}</p>
+          <span class="pill pill-dark">${isShirtPrint ? 'Shirt print' : 'Print order'}</span>
+        </div>
+        <p class="mt-1 text-[11px] text-neutral-500">${new Date(r.createdAt).toLocaleString('en-GB', { day:'2-digit', month:'short', hour:'2-digit', minute:'2-digit' })}</p>
+      </div>
+      ${!isShirtPrint ? `<p class="text-lg font-black">${money(r.total)}</p>` : ''}
+    </div>
+    ${isShirtPrint
+      ? `<p class="mt-2 text-[13px]"><b>${esc(r.printType)}</b> · ${esc(r.item)} · ${r.qty} pcs</p>
+         ${r.notes ? `<p class="mt-1 text-[12px] text-neutral-600 whitespace-pre-wrap">${esc(r.notes)}</p>` : ''}`
+      : `<ul class="mt-2">${(r.items || []).map(i => `<li class="flex justify-between gap-3 text-[12px] py-1">
+            <span class="min-w-0 truncate">${esc(i.name)} <span class="text-neutral-400">× ${i.qty}</span></span>
+            <span class="font-bold shrink-0">GH₵ ${(i.price * i.qty).toFixed(2)}</span>
+          </li>`).join('')}</ul>`}
+  </div>`;
+}
+
+/* ================================================================
+   ADMIN RENDER
    ================================================================ */
 function renderAdmin() {
-  if (!isAdminLoggedIn) { showView('entry'); return; }
-  $('#admEmail').textContent = currentAdminEmail;
+  if (!isAdmin) { showView('entry'); return; }
+  $('#admEmail').textContent = currentUser?.email || 'admin';
 
   const todayKey = new Date().toDateString();
   const soldToday = state.orders.filter(o => o.status === 'sold' && o.soldAt && new Date(o.soldAt).toDateString() === todayKey);
@@ -1840,7 +2120,6 @@ function renderAdmin() {
     ${kpiCard('RUBIX usage', rubixOrders, 'orders with referral')}
   `;
 
-  // Shirt print requests
   const spl = $('#admShirtPrintsList');
   if (spl) spl.innerHTML = state.shirtPrintRequests.length
     ? state.shirtPrintRequests.map(shirtPrintRequestCard).join('')
@@ -1848,16 +2127,13 @@ function renderAdmin() {
   const spc = $('#admShirtPrintsCount');
   if (spc) spc.textContent = `${state.shirtPrintRequests.length} request${state.shirtPrintRequests.length === 1 ? '' : 's'}`;
 
-  // Shop orders
   const list = $('#admOrdersList');
   if (list) list.innerHTML = state.orders.length ? state.orders.map(adminOrderCard).join('') : `<div class="rounded-2xl border border-dashed border-line p-6 text-center text-sm text-neutral-500">No orders yet.</div>`;
   const cnt = $('#admOrdersCount'); if (cnt) cnt.textContent = `${state.orders.length} order${state.orders.length === 1 ? '' : 's'}`;
 
-  // Inventory
   const inv = $('#admInventoryList');
   if (inv) inv.innerHTML = state.products.map(adminInventoryRow).join('');
 
-  // Stock toggle
   const st = $('#admStockToggle'); if (st) st.checked = state.settings.showStockInfo !== false;
   const sl = $('#admStockLabel'); if (sl) sl.textContent = state.settings.showStockInfo !== false ? 'On' : 'Off';
 
@@ -1881,6 +2157,7 @@ function shirtPrintRequestCard(r) {
         <div class="flex flex-wrap items-center gap-2">
           <p class="font-black tracking-wide">${esc(r.id)}</p>
           <span class="pill pill-dark">Shirt print</span>
+          ${r.userId ? `<span class="pill pill-wholesale">Registered</span>` : `<span class="pill">Guest</span>`}
         </div>
         <p class="mt-1 text-[11px] text-neutral-500">${new Date(r.createdAt).toLocaleString('en-GB', { day:'2-digit', month:'short', hour:'2-digit', minute:'2-digit' })}</p>
       </div>
@@ -1915,6 +2192,7 @@ function adminOrderCard(o) {
           <p class="font-black tracking-wide">${o.id}</p>
           <span class="pill border ${styles[o.status]}">${labels[o.status]}</span>
           ${o.rubix ? `<span class="pill pill-wholesale">RUBIX</span>` : ''}
+          ${o.userId ? `<span class="pill pill-wholesale">Registered</span>` : `<span class="pill">Guest</span>`}
         </div>
         <p class="mt-1 text-[11px] text-neutral-500">${new Date(o.createdAt).toLocaleString('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})} · ${o.payment === 'momo' ? 'Mobile Money' : 'Pay on delivery'}</p>
       </div>
@@ -2010,15 +2288,30 @@ function renderAdminPrintTable() {
     const pid = parseInt(btn.dataset.admPrintRm);
     const p = PRINT_PRODUCTS.find(x => x.id === pid);
     if (!p || !confirm(`Remove image for "${p.name}"?`)) return;
-    p.image = null; savePrintProducts(); renderAdminPrintTable(); renderPrintProducts();
+    p.image = null; saveCatalogToCloud(); renderAdminPrintTable(); renderPrintProducts();
   }));
-  body.querySelectorAll('[data-adm-print-upload]').forEach(fi => fi.addEventListener('change', () => {
+  body.querySelectorAll('[data-adm-print-upload]').forEach(fi => fi.addEventListener('change', async () => {
     const pid = parseInt(fi.dataset.admPrintUpload);
     const f = fi.files[0]; if (!f) return;
+    if (!f.type.startsWith('image/')) return toast('Choose an image', 'error');
+    if (f.size > 8 * 1024 * 1024) return toast('Image too large (max 8MB)', 'error');
+
+    if (isAdmin) {
+      try {
+        toast('Uploading…');
+        const url = await uploadProductImage(f, 'print');
+        const p = PRINT_PRODUCTS.find(x => x.id === pid);
+        if (p) { p.image = url; saveCatalogToCloud(); renderAdminPrintTable(); renderPrintProducts(); toast('Image uploaded'); }
+        return;
+      } catch (err) {
+        console.error('[print upload]', err);
+        toast('Cloud upload failed — saving locally', 'error');
+      }
+    }
     const r = new FileReader();
     r.onload = e => {
       const p = PRINT_PRODUCTS.find(x => x.id === pid);
-      if (p) { p.image = e.target.result; savePrintProducts(); renderAdminPrintTable(); renderPrintProducts(); toast('Image updated'); }
+      if (p) { p.image = e.target.result; saveCatalogToCloud(); renderAdminPrintTable(); renderPrintProducts(); toast('Image saved locally'); }
     };
     r.readAsDataURL(f);
   }));
@@ -2035,8 +2328,7 @@ function renderAdminPrintTable() {
       if (f === 'feeMinQty' && (isNaN(v) || v < 1)) return toast('Min qty ≥ 1', 'error');
       p[f] = v;
     });
-    savePrintProducts();
-    printCart.forEach(i => { if (i.productId === pid) { i.name = p.name; i.price = p.price; i.unit = p.unit; i.feeEnabled = p.feeEnabled; i.feeMinQty = p.feeMinQty; i.feeAmount = p.feeAmount; } });
+    saveCatalogToCloud();
     renderAdminPrintTable(); renderPrintProducts(); updatePrintCartUI();
     toast(`Saved ${p.name}`);
   }));
@@ -2045,8 +2337,8 @@ function renderAdminPrintTable() {
     const p = PRINT_PRODUCTS.find(x => x.id === pid); if (!p) return;
     if (!confirm(`Delete "${p.name}"?`)) return;
     PRINT_PRODUCTS = PRINT_PRODUCTS.filter(x => x.id !== pid);
-    savePrintProducts();
     printCart = printCart.filter(x => x.productId !== pid);
+    saveCatalogToCloud();
     renderAdminPrintTable(); renderPrintProducts(); updatePrintCartUI();
     toast(`Deleted ${p.name}`);
   }));
@@ -2054,42 +2346,16 @@ function renderAdminPrintTable() {
 
 async function renderAdminDocs() {
   const el = $('#admDocsContainer'); if (!el) return;
+  // Cloud print requests with files
   try {
-    const uploads = (await getAllUploads()).sort((a,b) => new Date(b.date) - new Date(a.date));
-    const cnt = $('#admDocCount'); if (cnt) cnt.textContent = uploads.length;
-    if (!uploads.length) { el.innerHTML = `<div class="rounded-2xl border border-dashed border-line p-8 text-center text-sm text-neutral-500">No uploaded documents yet.</div>`; return; }
-    el.innerHTML = `<div class="rounded-2xl border border-line bg-white overflow-x-auto"><table class="w-full text-[12px]"><thead class="bg-paper text-[10px] uppercase tracking-widest text-neutral-500"><tr><th class="text-left p-2">Date</th><th class="text-left p-2">Customer</th><th class="text-left p-2">Phone</th><th class="text-left p-2">File</th><th class="text-left p-2">Size</th><th class="text-left p-2">Actions</th></tr></thead><tbody>
-      ${uploads.map(u => `<tr><td class="p-2">${new Date(u.date).toLocaleString()}</td><td class="p-2">${esc(u.customerName || '—')}</td><td class="p-2">${esc(u.customerPhone || '—')}</td><td class="p-2">${esc(u.fileName || 'file')}</td><td class="p-2">${formatBytes(u.fileSize)}</td><td class="p-2"><div class="flex gap-2"><button data-doc-dl="${u.id}" class="rounded-full bg-emerald-600 text-white px-3 py-1 text-[10px] font-black uppercase tracking-wider hover:bg-emerald-700">Download</button><button data-doc-rm="${u.id}" class="rounded-full border border-red-300 text-red-600 px-3 py-1 text-[10px] font-black uppercase tracking-wider hover:bg-red-50">Delete</button></div></td></tr>`).join('')}
+    const snap = await PRINT_REQUESTS_COL.where('fileUrl', '!=', null).get();
+    const docs = snap.docs.map(d => d.data()).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    const cnt = $('#admDocCount'); if (cnt) cnt.textContent = docs.length;
+    if (!docs.length) { el.innerHTML = `<div class="rounded-2xl border border-dashed border-line p-8 text-center text-sm text-neutral-500">No uploaded files yet.</div>`; return; }
+    el.innerHTML = `<div class="rounded-2xl border border-line bg-white overflow-x-auto"><table class="w-full text-[12px]"><thead class="bg-paper text-[10px] uppercase tracking-widest text-neutral-500"><tr><th class="text-left p-2">Date</th><th class="text-left p-2">Customer</th><th class="text-left p-2">Phone</th><th class="text-left p-2">File</th><th class="text-left p-2">Actions</th></tr></thead><tbody>
+      ${docs.map(u => `<tr><td class="p-2">${new Date(u.createdAt).toLocaleString()}</td><td class="p-2">${esc(u.name || '—')}</td><td class="p-2">${esc(u.phone || '—')}</td><td class="p-2">${esc(u.fileName || 'file')}</td><td class="p-2"><a href="${esc(u.fileUrl)}" target="_blank" rel="noopener" class="rounded-full bg-emerald-600 text-white px-3 py-1 text-[10px] font-black uppercase tracking-wider hover:bg-emerald-700 inline-block">Download</a></td></tr>`).join('')}
     </tbody></table></div>`;
-    el.querySelectorAll('[data-doc-dl]').forEach(b => b.addEventListener('click', () => downloadUpload(parseInt(b.dataset.docDl))));
-    el.querySelectorAll('[data-doc-rm]').forEach(b => b.addEventListener('click', async () => {
-      if (!confirm('Delete permanently?')) return;
-      await deleteUpload(parseInt(b.dataset.docRm));
-      renderAdminDocs(); toast('Deleted');
-    }));
-  } catch { el.innerHTML = `<div class="text-sm text-red-600 p-4">Error loading uploads.</div>`; }
-}
-
-async function downloadUpload(id) {
-  try {
-    const u = (await getAllUploads()).find(x => x.id === id);
-    if (!u || !u.fileBlob) return toast('File not found', 'error');
-    const url = URL.createObjectURL(u.fileBlob);
-    const a = document.createElement('a'); a.href = url; a.download = u.fileName || 'design-file';
-    document.body.appendChild(a); a.click(); document.body.removeChild(a);
-    setTimeout(() => URL.revokeObjectURL(url), 1500);
-  } catch { toast('Download failed', 'error'); }
-}
-
-function formatBytes(b) {
-  if (!b || b === 0) return '0 B';
-  if (b < 1024) return b + ' B';
-  if (b < 1048576) return (b/1024).toFixed(1) + ' KB';
-  return (b/1048576).toFixed(2) + ' MB';
-}
-
-async function refreshDocCount() {
-  try { const list = await getAllUploads(); const el = $('#admDocCount'); if (el) el.textContent = list.length; } catch {}
+  } catch (err) { console.error(err); el.innerHTML = `<div class="text-sm text-red-600 p-4">Error loading uploads.</div>`; }
 }
 
 async function renderAdminList() {
@@ -2101,7 +2367,7 @@ async function renderAdminList() {
     body.innerHTML = snap.docs.map(doc => {
       const d = doc.data();
       const added = d.addedAt ? new Date(d.addedAt.seconds * 1000).toLocaleDateString() : 'N/A';
-      const isMe = auth.currentUser && doc.id === auth.currentUser.email;
+      const isMe = currentUser && doc.id === currentUser.email;
       return `<tr><td class="p-2">${esc(doc.id)}${isMe ? ' <span class="text-emerald-600 text-[10px] font-bold">(you)</span>' : ''}</td><td class="p-2">${added}</td><td class="p-2">${isMe ? '<span class="text-neutral-400 text-[11px]">—</span>' : `<button data-adm-rm-admin="${esc(doc.id)}" class="rounded-full border border-red-300 text-red-600 px-3 py-1 text-[10px] font-black uppercase tracking-wider hover:bg-red-50">Remove</button>`}</td></tr>`;
     }).join('');
     body.querySelectorAll('[data-adm-rm-admin]').forEach(b => b.addEventListener('click', async () => {
@@ -2114,37 +2380,42 @@ async function renderAdminList() {
 }
 
 /* ================================================================
-   ADMIN — ACTIONS
+   ADMIN ACTIONS
    ================================================================ */
-function confirmOrder(id) {
+async function confirmOrder(id) {
   const o = state.orders.find(x => x.id === id);
   if (!o || o.status !== 'pending') return;
   for (const l of o.items) {
     const p = getProduct(l.productId);
     if (!p || p.stock < l.qty) return toast(`Not enough stock for ${l.name}`, 'error');
   }
+  // Deduct stock from catalog
   o.items.forEach(l => { const p = getProduct(l.productId); if (p) p.stock = Math.max(0, p.stock - l.qty); });
   o.status = 'sold'; o.soldAt = Date.now();
-  saveShop(); renderShopProducts(); renderAdmin(); updateCartBadge();
+  await saveCatalogToCloud();
+  await updateOrderInCloud(o.id, { status: 'sold', soldAt: o.soldAt });
+  renderShopProducts(); renderAdmin(); updateCartBadge();
   toast(`Order ${o.id} confirmed · stock deducted`);
 }
-function cancelOrder(id) {
+async function cancelOrder(id) {
   const o = state.orders.find(x => x.id === id);
   if (!o || o.status !== 'pending') return;
-  o.status = 'cancelled'; saveShop(); renderAdmin();
+  o.status = 'cancelled';
+  await updateOrderInCloud(o.id, { status: 'cancelled' });
+  renderAdmin();
   toast(`Order ${o.id} cancelled`, 'error');
 }
 
 function exportOrdersCSV() {
   if (!state.orders.length) return toast('No orders to export', 'error');
-  const header = ['Order ID','Date','Customer','Phone','Location','Items','Shirts','Subtotal (GHS)','RUBIX Discount (GHS)','Total (GHS)','Payment','RUBIX Used','Status'];
+  const header = ['Order ID','Date','Customer','Phone','Location','Items','Shirts','Subtotal (GHS)','RUBIX Discount (GHS)','Total (GHS)','Payment','RUBIX Used','Registered','Status'];
   const statusLabel = s => s === 'sold' ? 'Confirmed / Sold' : s === 'pending' ? 'Pending' : 'Cancelled';
   const rows = state.orders.map(o => [
     o.id, new Date(o.createdAt).toLocaleString('en-GB'), o.customer.name, o.customer.phone, o.customer.location,
     o.items.map(l => `${l.name} x${l.qty} (${l.tier})`).join(' | '), o.shirtCount,
     o.subtotal.toFixed(2), o.discount.toFixed(2), o.total.toFixed(2),
     o.payment === 'momo' ? 'Mobile Money' : 'Pay on Delivery',
-    o.rubix ? 'Yes' : 'No', statusLabel(o.status)
+    o.rubix ? 'Yes' : 'No', o.userId ? 'Yes' : 'Guest', statusLabel(o.status)
   ]);
   downloadCSV(`rubix-orders-${new Date().toISOString().slice(0,10)}.csv`, [header, ...rows]);
   toast(`${state.orders.length} orders exported`);
@@ -2193,15 +2464,30 @@ function fileToDataURL(file, maxDim = 900, quality = 0.82) {
 async function handleShopImage(file) {
   if (!file) return;
   if (!file.type.startsWith('image/')) return toast('Choose an image', 'error');
-  if (file.size > 12 * 1024 * 1024) return toast('Image too large (max 12MB)', 'error');
+  if (file.size > 8 * 1024 * 1024) return toast('Image too large (max 8MB)', 'error');
+
+  if (isAdmin) {
+    toast('Uploading to cloud…');
+    try {
+      const url = await uploadProductImage(file, 'shop');
+      pendingImage = url;
+      if ($('#peImageUrl')) $('#peImageUrl').value = url;
+      renderImagePreview();
+      toast('Image uploaded — now save the product');
+      return;
+    } catch (err) {
+      console.error('[storage upload]', err);
+      toast('Cloud upload failed — saving locally', 'error');
+    }
+  }
   try {
     const dataUrl = await fileToDataURL(file);
     const kb = Math.round(dataUrl.length * 0.75 / 1024);
-    if (kb > 900) return toast('Image still too big — try smaller or use URL', 'error');
+    if (kb > 900) return toast('Image too big — try smaller or paste URL', 'error');
     pendingImage = dataUrl;
     if ($('#peImageUrl')) $('#peImageUrl').value = '';
     renderImagePreview();
-    toast('Image attached — save the product');
+    toast('Image saved locally — paste a URL to sync');
   } catch { toast('Could not read image', 'error'); }
 }
 
@@ -2210,7 +2496,7 @@ function renderImagePreview() {
   const color = $('#peColor')?.value || '#1C1C1C';
   box.innerHTML = pendingImage ? `<img src="${esc(pendingImage)}" alt="" class="w-full h-full object-contain">` : teeSVG(color);
   const note = $('#peImageNote');
-  if (note) note.textContent = pendingImage ? `Attached · ~${Math.round(pendingImage.length * 0.75 / 1024)} KB` : 'No image — placeholder tee will show.';
+  if (note) note.textContent = pendingImage ? (pendingImage.startsWith('http') ? 'Cloud URL · syncs to all devices' : 'Local image — device only') : 'No image — placeholder tee will show.';
 }
 
 function syncWholesaleOnly() {
@@ -2253,19 +2539,7 @@ function closeProductEditor() {
   editingProductId = null; pendingImage = '';
 }
 
-function sanitizeCart() {
-  state.cart.items = state.cart.items.filter(it => {
-    const p = getProduct(it.productId);
-    if (!p || p.stock <= 0) return false;
-    const min = p.wholesaleOnly ? TIER_MIN : 1;
-    it.qty = Math.min(it.qty, p.stock);
-    if (it.qty < min) { if (p.stock >= min) it.qty = min; else return false; }
-    return true;
-  });
-  saveShop(); renderShopCart(); updateCartBadge();
-}
-
-function saveProduct() {
+async function saveProduct() {
   const name = peVal('peName');
   const wholesale = Number(peVal('peWholesale'));
   const wholesaleOnly = $('#peWholesaleOnly').checked;
@@ -2292,16 +2566,22 @@ function saveProduct() {
   } else {
     state.products.push({ id: 'p' + Date.now().toString(36), ...payload });
   }
-  if (saveShop() === false) return;
-  closeProductEditor(); sanitizeCart(); renderShopProducts(); renderAdmin();
+  closeProductEditor();
+  renderShopProducts();
+  await saveCatalogToCloud();
+  renderAdmin();
   toast(wasEdit ? 'Product updated' : 'Product added');
 }
 
-function deleteProduct(id) {
+async function deleteProduct(id) {
   const p = getProduct(id); if (!p) return;
   if (!confirm(`Delete "${p.name}"?`)) return;
   state.products = state.products.filter(x => x.id !== id);
-  saveShop(); closeProductEditor(); sanitizeCart(); renderShopProducts(); renderAdmin();
+  state.cart.items = state.cart.items.filter(x => x.productId !== id);
+  closeProductEditor();
+  renderShopProducts(); updateCartBadge();
+  await saveCatalogToCloud();
+  renderAdmin();
   toast('Product deleted');
 }
 
@@ -2321,20 +2601,13 @@ function fallbackShare(t) {
    EVENT BINDING
    ================================================================ */
 function bindEvents() {
-
-  // Global view routing
   $$('[data-goto]').forEach(btn => btn.addEventListener('click', () => showView(btn.dataset.goto)));
+  $$('[data-auth-btn]').forEach(btn => btn.addEventListener('click', onAuthButtonClick));
 
-  // Entry / admin gates
-  $('#entryAdminBtn')?.addEventListener('click', requestAdmin);
-  $('#shopAdminBtn')?.addEventListener('click', requestAdmin);
-  $('#printAdminBtn')?.addEventListener('click', requestAdmin);
-
-  // ============ SHOP ============
+  // Shop
   $('#cartBtn')?.addEventListener('click', openCart);
   $('#closeCartBtn')?.addEventListener('click', closeCart);
   $('#drawerOverlay')?.addEventListener('click', closeCart);
-
   $('#copyRubix')?.addEventListener('click', () => {
     if (navigator.clipboard?.writeText) navigator.clipboard.writeText('RUBIX').then(() => toast('RUBIX copied'), () => toast('Code: RUBIX'));
     else toast('Code: RUBIX');
@@ -2387,7 +2660,7 @@ function bindEvents() {
       return;
     }
     if (e.target.closest('#applyRubix')) { applyRubix(); return; }
-    if (e.target.closest('#removeRubix')) { state.cart.rubix = false; saveShop(); renderShopCart(); toast('RUBIX removed'); return; }
+    if (e.target.closest('#removeRubix')) { state.cart.rubix = false; renderShopCart(); toast('RUBIX removed'); return; }
     const copyBtn = e.target.closest('[data-copy]');
     if (copyBtn) {
       const text = copyBtn.dataset.copy;
@@ -2408,16 +2681,16 @@ function bindEvents() {
   $('#cartConfirm')?.addEventListener('click', e => {
     const btn = e.target.closest('[data-done-whatsapp]');
     if (!btn) return;
-    const order = state.orders.find(o => o.id === btn.dataset.doneWhatsapp);
+    const order = state.orders.find(o => o.id === btn.dataset.doneWhatsapp) || userOrders.find(o => o.id === btn.dataset.doneWhatsapp);
     if (!order) return;
     window.open(shopWhatsAppLink(order), '_blank', 'noopener');
     setTimeout(closeCart, 350);
   });
 
-  // ============ SHIRT PRINT ============
+  // Shirt print
   $('#shirtPrintForm')?.addEventListener('submit', submitShirtPrint);
 
-  // ============ PRINT ============
+  // Print
   $('#prCategoryBar')?.addEventListener('click', e => {
     const b = e.target.closest('.p-cat-btn'); if (!b) return;
     document.querySelectorAll('.p-cat-btn').forEach(x => x.classList.remove('active'));
@@ -2425,20 +2698,21 @@ function bindEvents() {
     printCurrentCategory = b.dataset.category;
     renderPrintProducts();
   });
-
   const prSearch = $('#prSearchInput');
   prSearch?.addEventListener('input', e => { printSearchQuery = e.target.value; renderPrintSearchSuggestions(printSearchQuery); });
   prSearch?.addEventListener('keydown', e => { if (e.key === 'Enter') { $('#prSearchSuggestions')?.classList.remove('visible'); renderPrintProducts(); } });
   prSearch?.addEventListener('focus', () => { if (printSearchQuery.trim()) renderPrintSearchSuggestions(printSearchQuery); });
   prSearch?.addEventListener('blur', () => setTimeout(() => $('#prSearchSuggestions')?.classList.remove('visible'), 200));
-
   $('#prCartBtn')?.addEventListener('click', () => $('#prOrderSection')?.scrollIntoView({ behavior:'smooth' }));
   $('#prShareTop')?.addEventListener('click', sharePrintList);
   $('#prShareBottom')?.addEventListener('click', sharePrintList);
   $('#prPrintReceiptBtn')?.addEventListener('click', printReceipt);
   $('#prOrderForm')?.addEventListener('submit', submitPrintOrder);
 
-  // ============ ADMIN ============
+  // Account
+  $('#accountSignOut')?.addEventListener('click', signOut);
+
+  // Admin tabs
   document.querySelectorAll('.adm-tab').forEach(tab => tab.addEventListener('click', () => {
     document.querySelectorAll('.adm-tab').forEach(t => t.classList.remove('active'));
     tab.classList.add('active');
@@ -2451,23 +2725,15 @@ function bindEvents() {
     if (target === 'admins') renderAdminList();
   }));
 
-  $('#admExit')?.addEventListener('click', () => showView('entry'));
-  $('#admSignOut')?.addEventListener('click', () => {
-    auth.signOut().then(() => { toast('Signed out'); showView('entry'); });
-  });
-
+  $('#admExit')?.addEventListener('click', () => showView('shop'));
+  $('#admSignOut')?.addEventListener('click', signOut);
   $('#admExportOrders')?.addEventListener('click', exportOrdersCSV);
-  $('#admReset')?.addEventListener('click', () => {
-    if (!confirm('Reset shop demo data?')) return;
-    state = seedShopState(); saveShop(); cardQty = {};
-    renderShopProducts(); updateCartBadge(); renderShopCart(); renderAdmin();
-    toast('Shop demo restored');
-  });
 
-  $('#admStockToggle')?.addEventListener('change', e => {
+  $('#admStockToggle')?.addEventListener('change', async e => {
     state.settings.showStockInfo = !!e.target.checked;
-    saveShop(); renderShopProducts(); renderAdmin();
-    toast(state.settings.showStockInfo ? 'Stock info visible to customers' : 'Stock info hidden from customers');
+    renderShopProducts(); renderAdmin();
+    await saveCatalogToCloud();
+    toast(state.settings.showStockInfo ? 'Stock info visible' : 'Stock info hidden');
   });
 
   $('#admOrdersList')?.addEventListener('click', e => {
@@ -2477,7 +2743,7 @@ function bindEvents() {
     if (btn.dataset.orderAction === 'cancel') cancelOrder(btn.dataset.id);
   });
 
-  $('#admInventoryList')?.addEventListener('click', e => {
+  $('#admInventoryList')?.addEventListener('click', async e => {
     const edit = e.target.closest('[data-edit-product]');
     if (edit) { openProductEditor(edit.dataset.editProduct); return; }
     const restockBtn = e.target.closest('[data-restock]');
@@ -2488,7 +2754,8 @@ function bindEvents() {
       const qty = Math.floor(Number(input?.value) || 0);
       if (!p || qty <= 0) return toast('Enter a restock qty', 'error');
       p.stock += qty; p.initial += qty;
-      saveShop(); renderShopProducts(); renderAdmin();
+      renderShopProducts(); renderAdmin();
+      await saveCatalogToCloud();
       toast(`${qty} pcs restocked`);
       return;
     }
@@ -2500,28 +2767,31 @@ function bindEvents() {
       const v = Math.max(0, Math.floor(Number(input?.value) || 0));
       if (!p) return;
       p.stock = v; if (p.stock > p.initial) p.initial = p.stock;
-      saveShop(); renderShopProducts(); renderAdmin();
+      renderShopProducts(); renderAdmin();
+      await saveCatalogToCloud();
       toast(`${p.name} stock set to ${v}`);
     }
   });
 
-  $('#admInventoryList')?.addEventListener('change', e => {
+  $('#admInventoryList')?.addEventListener('change', async e => {
     const t = e.target.closest('[data-restock-text]');
     if (!t) return;
     const p = getProduct(t.dataset.restockText);
     if (!p) return;
     p.restock = t.value.trim() || 'Restock date to be announced';
-    saveShop(); renderShopProducts();
+    renderShopProducts();
+    await saveCatalogToCloud();
     toast('Restock timeline updated');
   });
 
-  $('#admAddPrintProduct')?.addEventListener('click', () => {
+  $('#admAddPrintProduct')?.addEventListener('click', async () => {
     const n = prompt('Product name:', 'New print item'); if (!n) return;
     const c = prompt('Category:', 'Paper'); if (!c) return;
     const p = parseFloat(prompt('Price:', '1.00')); if (isNaN(p) || p < 0) return toast('Invalid price', 'error');
     const u = (prompt('Unit (GHC or PS):', 'GHC') || '').toUpperCase() === 'PS' ? 'PS' : 'GHC';
     PRINT_PRODUCTS.push({ id: nextPrintId++, name: n.trim(), category: c.trim(), price: p, unit: u, feeEnabled:false, feeMinQty:12, feeAmount:50, image:null });
-    savePrintProducts(); renderAdminPrintTable(); renderPrintProducts();
+    renderAdminPrintTable(); renderPrintProducts();
+    await saveCatalogToCloud();
     toast(`Added "${n}"`);
   });
 
@@ -2531,12 +2801,12 @@ function bindEvents() {
     try {
       const doc = await db.collection('admins').doc(email).get();
       if (doc.exists) return toast('Already an admin', 'error');
-      await db.collection('admins').doc(email).set({ addedAt: firebase.firestore.FieldValue.serverTimestamp(), addedBy: auth.currentUser.email });
+      await db.collection('admins').doc(email).set({ addedAt: firebase.firestore.FieldValue.serverTimestamp(), addedBy: currentUser.email });
       toast(`Added ${email}`); $('#admNewAdminEmail').value = ''; renderAdminList();
     } catch { toast('Failed to add admin', 'error'); }
   });
 
-  // Shop product editor
+  // Product editor
   $('#peClose')?.addEventListener('click', closeProductEditor);
   $('#peCancel')?.addEventListener('click', closeProductEditor);
   $('#peSave')?.addEventListener('click', saveProduct);
@@ -2553,7 +2823,6 @@ function bindEvents() {
   });
   $('#productModal')?.addEventListener('click', e => { if (e.target.closest('[data-pe-close]')) closeProductEditor(); });
 
-  // Keyboard
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') {
       if (!$('#productModal')?.classList.contains('hidden')) { closeProductEditor(); return; }
@@ -2574,12 +2843,12 @@ function init() {
   updateCartBadge();
   renderPrintProducts();
   updatePrintCartUI();
-  refreshDocCount();
+  renderAuthUI();
+  initPublicSync();
   bindEvents();
 }
 
 init();
-
 window.closeCart = closeCart;
 </script>
 </body>
