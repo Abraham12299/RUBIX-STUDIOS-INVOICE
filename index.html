@@ -52,6 +52,16 @@
   .no-scrollbar::-webkit-scrollbar { display: none; }
   .no-scrollbar { -ms-overflow-style:none; scrollbar-width:none; }
 
+  .size-chip { padding:.25rem .65rem; font-size:11px; font-weight:800; border:1px solid #E5E3DD;
+    border-radius:999px; background:#fff; cursor:pointer; transition:all .15s; font-family:inherit; }
+  .size-chip:hover { border-color:#101010; }
+  .size-chip.active { background:#101010; color:#fff; border-color:#101010; }
+
+  .color-swatch { width:24px; height:24px; border-radius:50%; border:2px solid transparent;
+    cursor:pointer; transition:all .15s; outline:1px solid #E5E3DD; outline-offset:1px; padding:0; }
+  .color-swatch:hover { transform:scale(1.1); }
+  .color-swatch.active { border-color:#101010; box-shadow:0 0 0 2px #fff, 0 0 0 3px #101010; }
+
   .entry-bg {
     background:
       radial-gradient(900px 600px at 15% 10%, rgba(200,155,60,.20), transparent 60%),
@@ -186,7 +196,7 @@
 
 <body class="bg-white text-ink antialiased">
 
-<!-- ENTRY VIEW -->
+<!-- ==================== ENTRY ==================== -->
 <section id="entryView" class="relative min-h-screen entry-bg grain overflow-hidden flex flex-col">
   <div class="relative z-10 flex items-center justify-between px-5 sm:px-8 py-5">
     <div class="flex items-center gap-2">
@@ -240,7 +250,7 @@
   </div>
 </section>
 
-<!-- SHOP VIEW -->
+<!-- ==================== SHOP ==================== -->
 <div id="shopView" class="hidden min-h-screen bg-white">
   <div class="bg-ink text-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center text-[10px] sm:text-[11px] uppercase tracking-[0.18em] font-semibold">
@@ -316,7 +326,7 @@
         <p class="kicker">How it works</p>
         <h2 class="mt-2 text-2xl sm:text-3xl font-black tracking-tight">Order in four steps</h2>
         <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div class="rounded-2xl bg-white border border-line p-5"><p class="text-3xl font-black text-line">01</p><p class="mt-2 font-extrabold">Pick your blanks</p><p class="mt-1 text-sm text-neutral-600">Choose styles and quantities. Tier switches at 12 pcs.</p></div>
+          <div class="rounded-2xl bg-white border border-line p-5"><p class="text-3xl font-black text-line">01</p><p class="mt-2 font-extrabold">Pick your blanks</p><p class="mt-1 text-sm text-neutral-600">Choose styles, sizes, colours and quantities. Tier switches at 12 pcs.</p></div>
           <div class="rounded-2xl bg-white border border-line p-5"><p class="text-3xl font-black text-line">02</p><p class="mt-2 font-extrabold">Tell us who referred</p><p class="mt-1 text-sm text-neutral-600">GH₵3 off every shirt, credited via the referrer's name.</p></div>
           <div class="rounded-2xl bg-white border border-line p-5"><p class="text-3xl font-black text-line">03</p><p class="mt-2 font-extrabold">Send on WhatsApp</p><p class="mt-1 text-sm text-neutral-600">Your cart lands in our WhatsApp with full details.</p></div>
           <div class="rounded-2xl bg-white border border-line p-5"><p class="text-3xl font-black text-line">04</p><p class="mt-2 font-extrabold">We confirm &amp; ship</p><p class="mt-1 text-sm text-neutral-600">MoMo or pay on delivery. Nationwide.</p></div>
@@ -333,7 +343,7 @@
   </footer>
 </div>
 
-<!-- SHIRT PRINT VIEW -->
+<!-- ==================== SHIRT PRINT ==================== -->
 <div id="shirtPrintView" class="hidden min-h-screen bg-paper">
   <header class="sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-line">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
@@ -394,7 +404,7 @@
   </main>
 </div>
 
-<!-- PRINT VIEW -->
+<!-- ==================== PRINT ==================== -->
 <div id="printView" class="hidden print-app">
   <div class="container">
     <div class="p-header">
@@ -486,7 +496,7 @@
   </div>
 </div>
 
-<!-- ACCOUNT VIEW -->
+<!-- ==================== ACCOUNT ==================== -->
 <div id="accountView" class="hidden min-h-screen bg-paper">
   <header class="sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-line">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
@@ -524,7 +534,7 @@
   </main>
 </div>
 
-<!-- ADMIN VIEW -->
+<!-- ==================== ADMIN ==================== -->
 <div id="adminView" class="hidden max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
   <div class="flex flex-wrap items-center justify-between gap-3">
     <div>
@@ -609,9 +619,7 @@
     </div>
   </div>
 
-  <div id="admTabDocs" class="hidden mt-6">
-    <div id="admDocsContainer"></div>
-  </div>
+  <div id="admTabDocs" class="hidden mt-6"><div id="admDocsContainer"></div></div>
 
   <div id="admTabAdmins" class="hidden mt-6">
     <div class="rounded-2xl border border-line bg-white overflow-x-auto">
@@ -630,7 +638,7 @@
   </div>
 </div>
 
-<!-- CART DRAWER -->
+<!-- ==================== CART DRAWER ==================== -->
 <div id="drawerOverlay" class="fixed inset-0 z-40 bg-black/40 opacity-0 pointer-events-none transition-opacity duration-300"></div>
 
 <aside id="cartDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-[430px] bg-white shadow-2xl translate-x-full transition-transform duration-300 ease-out flex flex-col">
@@ -647,28 +655,14 @@
       <div class="flex-1 overflow-y-auto no-scrollbar px-5 py-4 space-y-5">
         <div id="cartItems"></div>
         <div id="referralBox"></div>
-
         <div class="space-y-3 pb-2">
           <p class="kicker">Delivery details</p>
           <input id="custName" type="text" autocomplete="name" placeholder="Full name" class="w-full rounded-xl border border-line px-4 py-3 text-sm outline-none focus:border-ink transition" />
           <input id="custPhone" type="tel" autocomplete="tel" placeholder="Phone / WhatsApp" class="w-full rounded-xl border border-line px-4 py-3 text-sm outline-none focus:border-ink transition" />
           <input id="custLocation" type="text" autocomplete="address-level2" placeholder="Delivery location" class="w-full rounded-xl border border-line px-4 py-3 text-sm outline-none focus:border-ink transition" />
-
           <p class="kicker pt-2">Payment method</p>
-          <label class="pay-option">
-            <input type="radio" name="payment" value="momo" checked />
-            <span class="block">
-              <span class="block text-sm font-extrabold">Mobile Money / Paystack</span>
-              <span class="block text-[11px] text-neutral-500 leading-snug">Reference code follows on WhatsApp.</span>
-            </span>
-          </label>
-          <label class="pay-option">
-            <input type="radio" name="payment" value="cod" />
-            <span class="block">
-              <span class="block text-sm font-extrabold">Pay on Delivery</span>
-              <span class="block text-[11px] text-neutral-500 leading-snug">Cash when your order arrives.</span>
-            </span>
-          </label>
+          <label class="pay-option"><input type="radio" name="payment" value="momo" checked /><span class="block"><span class="block text-sm font-extrabold">Mobile Money / Paystack</span><span class="block text-[11px] text-neutral-500 leading-snug">Reference code follows on WhatsApp.</span></span></label>
+          <label class="pay-option"><input type="radio" name="payment" value="cod" /><span class="block"><span class="block text-sm font-extrabold">Pay on Delivery</span><span class="block text-[11px] text-neutral-500 leading-snug">Cash when your order arrives.</span></span></label>
         </div>
       </div>
       <div id="cartFooter" class="border-t border-line px-5 py-4 bg-white shrink-0"></div>
@@ -680,7 +674,7 @@
 
 <div id="toast" class="fixed z-[60] bottom-5 left-1/2 -translate-x-1/2 opacity-0 translate-y-3 pointer-events-none px-4 py-3 rounded-full text-sm font-semibold shadow-2xl transition-all duration-300 bg-ink text-white"></div>
 
-<!-- PRODUCT EDITOR MODAL -->
+<!-- ==================== PRODUCT EDITOR MODAL ==================== -->
 <div id="productModal" class="hidden fixed inset-0 z-[70]">
   <div class="absolute inset-0 bg-black/50" data-pe-close></div>
   <div class="relative h-full w-full flex items-center justify-center p-3 sm:p-6">
@@ -708,7 +702,7 @@
               </label>
               <button id="peImageClear" type="button" class="rounded-full border border-line px-4 py-2 text-[10px] font-black uppercase tracking-widest hover:border-red-400 hover:text-red-600 transition">Remove</button>
             </div>
-            <p class="text-[10px] text-neutral-400">Uploads go to Firebase Storage and sync to all devices.</p>
+            <p class="text-[10px] text-neutral-400">Uploads go to Firebase Storage. Falls back to inline base64 if storage fails.</p>
           </div>
         </div>
 
@@ -735,15 +729,25 @@
             <input id="peStock" type="number" min="0" class="mt-1 w-full rounded-xl border border-line px-3 py-2.5 text-sm outline-none focus:border-ink"></label>
           <label class="block"><span class="kicker">Initial stock</span>
             <input id="peInitial" type="number" min="0" class="mt-1 w-full rounded-xl border border-line px-3 py-2.5 text-sm outline-none focus:border-ink"></label>
-          <label class="block"><span class="kicker">Colour</span>
-            <input id="peColor" type="color" class="mt-1 w-full h-[42px] rounded-xl border border-line px-1 py-1 bg-white"></label>
-        </div>
-
-        <div class="grid sm:grid-cols-2 gap-3">
           <label class="block"><span class="kicker">Restock timeline text</span>
             <input id="peRestock" type="text" class="mt-1 w-full rounded-xl border border-line px-3 py-2.5 text-sm outline-none focus:border-ink"></label>
-          <label class="block"><span class="kicker">Swatches (hex, comma-separated)</span>
-            <input id="peSwatches" type="text" placeholder="#1C1C1C, #F2F0EA" class="mt-1 w-full rounded-xl border border-line px-3 py-2.5 text-sm outline-none focus:border-ink"></label>
+        </div>
+
+        <div class="rounded-2xl border border-line p-4">
+          <p class="kicker">Sizes available</p>
+          <p class="mt-1 text-[11px] text-neutral-500">Check the sizes buyers can pick for this shirt.</p>
+          <div id="peSizesGrid" class="mt-3 flex flex-wrap gap-2"></div>
+        </div>
+
+        <div class="rounded-2xl border border-line p-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="kicker">Colors available</p>
+              <p class="mt-1 text-[11px] text-neutral-500">Manage color options per shirt.</p>
+            </div>
+            <button type="button" id="peAddColor" class="rounded-full border border-line px-3 py-1.5 text-[10px] font-black uppercase tracking-widest hover:border-ink transition">+ Add color</button>
+          </div>
+          <div id="peColorsList" class="mt-3 space-y-2"></div>
         </div>
       </div>
 
@@ -766,7 +770,7 @@
 
 <script>
 /* ================================================================
-   RUBIX ONLINE STORE
+   RUBIX ONLINE STORE — sizes, colors, image upload, delete orders
    ================================================================ */
 const firebaseConfig = {
   apiKey: "AIzaSyDhJnMLF0YWzFEFGIA0O_Al9el10M4sXsg",
@@ -788,9 +792,10 @@ const storage = firebase.storage();
 const TIER_MIN            = 12;
 const RUBIX_DISCOUNT      = 3;
 const WHATSAPP_NUM        = '233509835215';
-const MOMO_NUMBER         = '050 983 5215';
-const MOMO_NAME           = 'RUBIX ONLINE STORE';
 const HISTORY_DAYS        = 30;
+
+const ALL_SIZES = ['XS','S','M','L','XL','XXL','3XL'];
+const DEFAULT_AVAIL_SIZES = ['S','M','L','XL'];
 
 /* ---------- HELPERS ---------- */
 const $  = (sel, root = document) => root.querySelector(sel);
@@ -806,18 +811,8 @@ function teeSVG(color, cls = 'w-full h-full') {
   </svg>`;
 }
 
-function newOrderId() {
-  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-  let s = '';
-  for (let i = 0; i < 6; i++) s += chars[Math.floor(Math.random() * chars.length)];
-  return 'RBX-' + s;
-}
-function newRequestId() {
-  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-  let s = '';
-  for (let i = 0; i < 6; i++) s += chars[Math.floor(Math.random() * chars.length)];
-  return 'SP-' + s;
-}
+function newOrderId() { const c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let s=''; for(let i=0;i<6;i++) s+=c[Math.floor(Math.random()*c.length)]; return 'RBX-'+s; }
+function newRequestId() { const c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let s=''; for(let i=0;i<6;i++) s+=c[Math.floor(Math.random()*c.length)]; return 'SP-'+s; }
 
 let toastTimer;
 function toast(msg, type = 'success') {
@@ -831,18 +826,40 @@ function toast(msg, type = 'success') {
   toastTimer = setTimeout(() => el.classList.add('opacity-0', 'translate-y-3'), 2800);
 }
 
+function fileToDataURL(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = e => resolve(e.target.result);
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
 /* ================================================================
-   SEED DATA
+   SEED
    ================================================================ */
+const DEFAULT_COLORS = [
+  { name: 'Black', hex: '#1C1C1C', available: true },
+  { name: 'White', hex: '#F2F0EA', available: true },
+  { name: 'Navy',  hex: '#2F4B6E', available: true },
+  { name: 'Grey',  hex: '#8A8F7B', available: true },
+  { name: 'Red',   hex: '#A33B3B', available: false },
+  { name: 'Blue',  hex: '#5C6B8A', available: false }
+];
+
+function defaultSizes(active = DEFAULT_AVAIL_SIZES) {
+  return ALL_SIZES.map(s => ({ size: s, available: active.includes(s) }));
+}
+
 const SHOP_SEED = [
-  { id:'p1', name:'230gsm Plain Shirt', tag:'Lightweight everyday blank', retail:60, wholesale:55, wholesaleOnly:false, initial:200, stock:145, restock:'Next shipment in 5 days', color:'#1C1C1C', swatches:['#1C1C1C','#F2F0EA','#B9C4CC','#7B3F2E'], image:'' },
-  { id:'p2', name:'240gsm Sleeveless', tag:'Muscle-fit tank blank', retail:55, wholesale:50, wholesaleOnly:false, initial:150, stock:84, restock:'Next shipment in 4 days', color:'#2F4B6E', swatches:['#2F4B6E','#1C1C1C','#F2F0EA','#A33B3B'], image:'' },
-  { id:'p3', name:'260gsm Plain Shirt', tag:'Mid-weight premium blank', retail:70, wholesale:65, wholesaleOnly:false, initial:180, stock:12, restock:'Low stock — restocking Friday', color:'#8A8F7B', swatches:['#8A8F7B','#1C1C1C','#F2F0EA','#5B6B7C'], image:'' },
-  { id:'p4', name:'260gsm Long Sleeves', tag:'Long sleeve heavyweight blank', retail:null, wholesale:90, wholesaleOnly:true, initial:120, stock:60, restock:'Next shipment in 7 days', color:'#3F3F3F', swatches:['#3F3F3F','#F2F0EA','#6B4B3E'], image:'' },
-  { id:'p5', name:'300gsm Plain T-Shirt', tag:'Heavyweight streetwear blank', retail:90, wholesale:85, wholesaleOnly:false, initial:100, stock:22, restock:'Next shipment in 9 days', color:'#A8552F', swatches:['#A8552F','#1C1C1C','#F2F0EA','#4B6B52'], image:'' },
-  { id:'p6', name:'320gsm Plain Shirt', tag:'Ultra-heavy premium blank', retail:110, wholesale:95, wholesaleOnly:false, initial:90, stock:45, restock:'Next shipment in 6 days', color:'#5C6B8A', swatches:['#5C6B8A','#1C1C1C','#F2F0EA'], image:'' },
-  { id:'p7', name:'Raglan Sleeve', tag:'Contrast raglan blank', retail:null, wholesale:90, wholesaleOnly:true, initial:160, stock:0, restock:'Restocking soon — new batch in transit', color:'#C9C2B6', swatches:['#C9C2B6','#1C1C1C','#7B3F2E'], image:'' },
-  { id:'p8', name:'Ladies Crop Top & Basic Top', tag:'Ladies fit basics', retail:null, wholesale:50, wholesaleOnly:true, initial:140, stock:98, restock:'Next shipment in 5 days', color:'#B76E79', swatches:['#B76E79','#1C1C1C','#F2F0EA'], image:'' }
+  { id:'p1', name:'230gsm Plain Shirt', tag:'Lightweight everyday blank', retail:60, wholesale:55, wholesaleOnly:false, initial:200, stock:145, restock:'Next shipment in 5 days', color:'#1C1C1C', image:'', sizes: defaultSizes(), colors: DEFAULT_COLORS.map(c => ({...c})) },
+  { id:'p2', name:'240gsm Sleeveless', tag:'Muscle-fit tank blank', retail:55, wholesale:50, wholesaleOnly:false, initial:150, stock:84, restock:'Next shipment in 4 days', color:'#2F4B6E', image:'', sizes: defaultSizes(), colors: DEFAULT_COLORS.map(c => ({...c})) },
+  { id:'p3', name:'260gsm Plain Shirt', tag:'Mid-weight premium blank', retail:70, wholesale:65, wholesaleOnly:false, initial:180, stock:12, restock:'Low stock — restocking Friday', color:'#8A8F7B', image:'', sizes: defaultSizes(), colors: DEFAULT_COLORS.map(c => ({...c})) },
+  { id:'p4', name:'260gsm Long Sleeves', tag:'Long sleeve heavyweight blank', retail:null, wholesale:90, wholesaleOnly:true, initial:120, stock:60, restock:'Next shipment in 7 days', color:'#3F3F3F', image:'', sizes: defaultSizes(), colors: DEFAULT_COLORS.map(c => ({...c})) },
+  { id:'p5', name:'300gsm Plain T-Shirt', tag:'Heavyweight streetwear blank', retail:90, wholesale:85, wholesaleOnly:false, initial:100, stock:22, restock:'Next shipment in 9 days', color:'#A8552F', image:'', sizes: defaultSizes(), colors: DEFAULT_COLORS.map(c => ({...c})) },
+  { id:'p6', name:'320gsm Plain Shirt', tag:'Ultra-heavy premium blank', retail:110, wholesale:95, wholesaleOnly:false, initial:90, stock:45, restock:'Next shipment in 6 days', color:'#5C6B8A', image:'', sizes: defaultSizes(), colors: DEFAULT_COLORS.map(c => ({...c})) },
+  { id:'p7', name:'Raglan Sleeve', tag:'Contrast raglan blank', retail:null, wholesale:90, wholesaleOnly:true, initial:160, stock:0, restock:'Restocking soon — new batch in transit', color:'#C9C2B6', image:'', sizes: defaultSizes(), colors: DEFAULT_COLORS.map(c => ({...c})) },
+  { id:'p8', name:'Ladies Crop Top & Basic Top', tag:'Ladies fit basics', retail:null, wholesale:50, wholesaleOnly:true, initial:140, stock:98, restock:'Next shipment in 5 days', color:'#B76E79', image:'', sizes: defaultSizes(['XS','S','M','L']), colors: DEFAULT_COLORS.map(c => ({...c})) }
 ];
 
 const PRINT_DEFAULT_PRODUCTS = [
@@ -933,19 +950,62 @@ let publicUnsub = null;
 let adminUnsubs = [];
 let cloudSeeded = false;
 
+const cardSize  = {};   // { productId: 'M' }
+const cardColor = {};   // { productId: 'Black' }
+
 const getProduct = id => state.products.find(p => p.id === id);
+const lineKey = it => `${it.productId}__${it.size || ''}__${it.color || ''}`;
+
+/* Migration: ensure every product has sizes & colors */
+function migrateProducts() {
+  state.products = state.products.map(p => {
+    const sizes = Array.isArray(p.sizes) && p.sizes.length
+      ? p.sizes
+      : defaultSizes();
+    const colors = Array.isArray(p.colors) && p.colors.length
+      ? p.colors
+      : DEFAULT_COLORS.map(c => ({ ...c }));
+    return { ...p, sizes, colors };
+  });
+}
 
 /* ================================================================
-   CART MATH
+   CART MATH — qty is per (product,size,color) line;
+   wholesale tier counts total qty across all variants of one product.
    ================================================================ */
-function computeLines(products, rawItems) {
-  return rawItems.map(({ productId, qty }) => {
-    const p = products.find(x => x.id === productId);
+function cartLines() {
+  const qtyByProduct = {};
+  state.cart.items.forEach(it => {
+    qtyByProduct[it.productId] = (qtyByProduct[it.productId] || 0) + it.qty;
+  });
+
+  return state.cart.items.map(it => {
+    const p = getProduct(it.productId);
     if (!p) return null;
-    const wholesale = qty >= TIER_MIN && p.wholesale != null;
+    const totalQty = qtyByProduct[it.productId];
+    const wholesale = totalQty >= TIER_MIN && p.wholesale != null;
     const unit = wholesale ? p.wholesale : (p.retail != null ? p.retail : p.wholesale);
-    return { productId:p.id, name:p.name, qty, unit, tier: wholesale ? 'Wholesale' : 'Retail', lineTotal: unit * qty };
+    return {
+      product: p,
+      productId: p.id,
+      size: it.size || 'One size',
+      color: it.color || 'Default',
+      qty: it.qty,
+      unit,
+      wholesale,
+      lineTotal: unit * it.qty,
+      key: lineKey(it)
+    };
   }).filter(Boolean);
+}
+
+function cartTotals() {
+  const lines = cartLines();
+  const subtotal = lines.reduce((s,l) => s + l.lineTotal, 0);
+  const shirts = lines.reduce((s,l) => s + l.qty, 0);
+  const referral = (state.cart.referral || '').trim();
+  const discount = referral ? shirts * RUBIX_DISCOUNT : 0;
+  return { lines, subtotal, shirts, discount, total: Math.max(0, subtotal - discount), referral };
 }
 
 function buildOrder(products, data) {
@@ -962,28 +1022,29 @@ function buildOrder(products, data) {
   };
 }
 
-function cartLines() {
-  return state.cart.items.map(it => {
-    const p = getProduct(it.productId);
+function computeLines(products, rawItems) {
+  const qtyByProduct = {};
+  rawItems.forEach(it => {
+    qtyByProduct[it.productId] = (qtyByProduct[it.productId] || 0) + it.qty;
+  });
+  return rawItems.map(it => {
+    const p = products.find(x => x.id === it.productId);
     if (!p) return null;
-    const qty = it.qty;
-    const wholesale = qty >= TIER_MIN && p.wholesale != null;
+    const totalQty = qtyByProduct[it.productId];
+    const wholesale = totalQty >= TIER_MIN && p.wholesale != null;
     const unit = wholesale ? p.wholesale : (p.retail != null ? p.retail : p.wholesale);
-    return { product:p, qty, unit, wholesale, lineTotal: unit * qty };
+    return {
+      productId: p.id, name: p.name,
+      size: it.size || 'One size', color: it.color || 'Default',
+      qty: it.qty, unit,
+      tier: wholesale ? 'Wholesale' : 'Retail',
+      lineTotal: unit * it.qty
+    };
   }).filter(Boolean);
 }
 
-function cartTotals() {
-  const lines = cartLines();
-  const subtotal = lines.reduce((s,l) => s + l.lineTotal, 0);
-  const shirts = lines.reduce((s,l) => s + l.qty, 0);
-  const referral = (state.cart.referral || '').trim();
-  const discount = referral ? shirts * RUBIX_DISCOUNT : 0;
-  return { lines, subtotal, shirts, discount, total: Math.max(0, subtotal - discount), referral };
-}
-
 /* ================================================================
-   CLOUD SYNC
+   CLOUD
    ================================================================ */
 const CATALOG_REF        = db.collection('catalog').doc('rubix');
 const ORDERS_COL         = db.collection('orders');
@@ -999,6 +1060,7 @@ async function saveCatalogToCloud() {
       updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
       updatedBy: currentUser?.email || 'admin'
     }, { merge: true });
+    console.log('[catalog] saved');
   } catch (err) {
     console.error('[save catalog]', err);
     toast('Cloud save failed — check connection', 'error');
@@ -1025,6 +1087,7 @@ function initPublicSync() {
       PRINT_PRODUCTS = data.printProducts;
       nextPrintId = Math.max(...PRINT_PRODUCTS.map(p => p.id), 0) + 1;
     }
+    migrateProducts();
     state.cart.items = state.cart.items.filter(it => getProduct(it.productId));
     renderShopProducts();
     if (currentView === 'print') renderPrintProducts();
@@ -1088,29 +1151,47 @@ async function updateOrderInCloud(orderId, patch) {
   catch (err) { console.error('[update order]', err); }
 }
 
+async function deleteOrder(orderId) {
+  if (!isAdmin) return;
+  try { await ORDERS_COL.doc(orderId).delete(); toast(`Order ${orderId} deleted`); }
+  catch (err) { console.error('[delete order]', err); toast('Failed to delete', 'error'); }
+}
+
+async function deletePrintRequest(requestId) {
+  if (!isAdmin) return;
+  try { await PRINT_REQUESTS_COL.doc(requestId).delete(); toast(`Request ${requestId} deleted`); }
+  catch (err) { console.error('[delete print]', err); toast('Failed to delete', 'error'); }
+}
+
 async function uploadProductImage(file, prefix = 'shop') {
   const ext = (file.name.split('.').pop() || 'jpg').toLowerCase();
   const path = `product-images/${prefix}-${Date.now()}.${ext}`;
-  const ref = storage.ref(path);
-  await ref.put(file);
-  return await ref.getDownloadURL();
+  console.log('[upload] attempting:', path, file.size, 'bytes');
+  try {
+    const ref = storage.ref(path);
+    const snap = await ref.put(file);
+    const url = await snap.ref.getDownloadURL();
+    console.log('[upload] success:', url);
+    return url;
+  } catch (err) {
+    console.warn('[upload] storage failed, will use base64:', err.code, err.message);
+    throw err;
+  }
 }
 
 async function uploadPrintFile(file, requestId) {
   const ext = (file.name.split('.').pop() || 'bin').toLowerCase();
   const path = `print-files/${requestId}/${file.name || 'design.' + ext}`;
   const ref = storage.ref(path);
-  await ref.put(file);
-  return await ref.getDownloadURL();
+  const snap = await ref.put(file);
+  return await snap.ref.getDownloadURL();
 }
 
 /* ================================================================
    AUTH
    ================================================================ */
 function renderAuthUI() {
-  $$('[data-auth-btn]').forEach(btn => {
-    btn.textContent = currentUser ? 'Account' : 'Sign in';
-  });
+  $$('[data-auth-btn]').forEach(btn => { btn.textContent = currentUser ? 'Account' : 'Sign in'; });
 }
 
 async function signIn() {
@@ -1129,8 +1210,7 @@ async function signOut() {
 }
 
 function onAuthButtonClick() {
-  if (currentUser) showView('account');
-  else signIn();
+  if (currentUser) showView('account'); else signIn();
 }
 
 async function requestAdminAccess() {
@@ -1216,7 +1296,7 @@ document.addEventListener('click', e => {
 /* ================================================================
    SHOP RENDER
    ================================================================ */
-let cardQty = {};
+let cardQtyMap = {};
 
 function renderShopHero() {
   const el = $('#heroTee');
@@ -1224,46 +1304,76 @@ function renderShopHero() {
 }
 
 function shopProductCard(p) {
+  const availSizes  = (p.sizes  || []).filter(s => s.available);
+  const availColors = (p.colors || []).filter(c => c.available);
+  const chosenSize  = cardSize[p.id]  || (availSizes[0]?.size || 'One size');
+  const chosenColor = cardColor[p.id] || (availColors[0]?.name || 'Default');
+
   const min = p.wholesaleOnly ? TIER_MIN : 1;
-  const qty = cardQty[p.id] ?? min;
+  const qty = cardQtyMap[p.id] ?? min;
   const out = p.stock <= 0;
   const pct = p.initial > 0 ? Math.max(0, Math.min(100, (p.stock / p.initial) * 100)) : 0;
   const lowStock = !out && (p.stock <= 20 || pct <= 15);
   const showInfo = state.settings.showStockInfo !== false;
+
   const barColor = out ? 'bg-red-500' : lowStock ? 'bg-amber-500' : 'bg-emerald-600';
   const stockCls = out ? 'text-red-600' : lowStock ? 'text-amber-600' : 'text-emerald-700';
   const stockText = out ? 'Sold out' : `${p.stock} of ${p.initial} shirts left`;
   const badge = p.wholesaleOnly ? `<span class="pill pill-dark">Wholesale only</span>`
     : lowStock ? `<span class="pill pill-amber">Low stock</span>` : `<span class="pill pill-wholesale">In stock</span>`;
-  const media = p.image ? `<img src="${esc(p.image)}" alt="${esc(p.name)}" class="w-full h-full object-contain">` : teeSVG(p.color);
+
+  const media = p.image
+    ? `<img src="${esc(p.image)}" alt="${esc(p.name)}" class="w-full h-full object-contain">`
+    : teeSVG(p.color);
+
   const priceBlock = p.retail != null
     ? `<div><div class="text-2xl font-black leading-none">${money(p.retail)}</div><div class="text-[10px] uppercase tracking-widest text-neutral-500 font-bold mt-1">Retail / piece</div></div>
        <div class="text-right"><div class="text-sm font-extrabold">${money(p.wholesale)}</div><div class="text-[9px] uppercase tracking-widest text-neutral-500 font-bold">at 12+ pcs</div></div>`
     : `<div><div class="text-2xl font-black leading-none">${money(p.wholesale)}</div><div class="text-[10px] uppercase tracking-widest text-neutral-500 font-bold mt-1">Wholesale / piece</div></div>
        <div class="text-right"><div class="text-sm font-extrabold">Min 12</div><div class="text-[9px] uppercase tracking-widest text-neutral-500 font-bold">pieces</div></div>`;
+
   const stockBlock = showInfo
-    ? `<div class="mt-4">
+    ? `<div class="mt-3">
          <div class="flex items-center justify-between text-[11px] font-bold"><span class="${stockCls}">${stockText}</span><span class="text-neutral-400">${Math.round(pct)}%</span></div>
          <div class="mt-1.5 h-1.5 rounded-full bg-line overflow-hidden"><div class="h-full ${barColor} rounded-full transition-all duration-500" style="width:${pct}%"></div></div>
          <p class="mt-2 flex items-center gap-1.5 text-[11px] text-neutral-500">
            <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-           ${esc(p.restock)}
+           ${esc(p.restock || '')}
          </p>
        </div>`
-    : `<div class="mt-4 h-[54px] flex items-center"><p class="text-[11px] text-neutral-400">${out ? 'Currently unavailable' : 'Available to order'}</p></div>`;
+    : `<div class="mt-3"><p class="text-[11px] text-neutral-400">${out ? 'Currently unavailable' : 'Available to order'}</p></div>`;
+
+  const sizeRow = availSizes.length
+    ? `<div class="mt-3">
+         <p class="text-[10px] font-black uppercase tracking-wider text-neutral-500 mb-1.5">Size · ${esc(chosenSize)}</p>
+         <div class="flex flex-wrap gap-1.5">
+           ${availSizes.map(s => `<button type="button" class="size-chip ${s.size === chosenSize ? 'active' : ''}" data-size-select="${esc(s.size)}" data-pid="${esc(p.id)}">${esc(s.size)}</button>`).join('')}
+         </div>
+       </div>`
+    : '';
+
+  const colorRow = availColors.length
+    ? `<div class="mt-3">
+         <p class="text-[10px] font-black uppercase tracking-wider text-neutral-500 mb-1.5">Color · ${esc(chosenColor)}</p>
+         <div class="flex flex-wrap gap-1.5">
+           ${availColors.map(c => `<button type="button" class="color-swatch ${c.name === chosenColor ? 'active' : ''}" style="background:${esc(c.hex)}" data-color-select="${esc(c.name)}" data-pid="${esc(p.id)}" title="${esc(c.name)}"></button>`).join('')}
+         </div>
+       </div>`
+    : '';
 
   return `
   <article class="group flex flex-col rounded-2xl border border-line bg-white overflow-hidden transition hover:shadow-[0_20px_45px_-28px_rgba(0,0,0,.45)] hover:-translate-y-0.5 duration-200">
     <div class="relative teebg aspect-[4/3] p-7">
       <div class="w-full h-full">${media}</div>
       <div class="absolute top-3 left-3">${badge}</div>
-      <div class="absolute bottom-3 left-3 flex items-center gap-1.5">${(p.swatches || []).map(c => `<span class="w-3.5 h-3.5 rounded-full border border-black/10" style="background:${c}"></span>`).join('')}</div>
     </div>
     <div class="p-4 flex flex-col flex-1">
       <h3 class="font-extrabold leading-tight">${esc(p.name)}</h3>
       <p class="mt-1 text-[10px] uppercase tracking-widest text-neutral-400 font-bold">${esc(p.tag)}</p>
       <div class="mt-3 flex items-end justify-between gap-2">${priceBlock}</div>
       ${stockBlock}
+      ${sizeRow}
+      ${colorRow}
       <div class="mt-4 flex items-stretch gap-2">
         <div class="flex items-center rounded-full border border-line overflow-hidden shrink-0">
           <button type="button" data-step="-1" data-id="${p.id}" class="w-8 h-9 grid place-items-center text-sm hover:bg-paper transition">−</button>
@@ -1282,8 +1392,46 @@ function shopProductCard(p) {
 function renderShopProducts() {
   const grid = $('#productGrid');
   if (!grid) return;
+  migrateProducts();
+  state.products.forEach(p => {
+    const availSizes = (p.sizes || []).filter(s => s.available);
+    if (!cardSize[p.id] && availSizes.length) cardSize[p.id] = availSizes[0].size;
+    if (cardSize[p.id] && !availSizes.find(s => s.size === cardSize[p.id]))
+      cardSize[p.id] = availSizes[0]?.size || 'One size';
+    const availColors = (p.colors || []).filter(c => c.available);
+    if (!cardColor[p.id] && availColors.length) cardColor[p.id] = availColors[0].name;
+    if (cardColor[p.id] && !availColors.find(c => c.name === cardColor[p.id]))
+      cardColor[p.id] = availColors[0]?.name || 'Default';
+  });
   grid.innerHTML = state.products.map(shopProductCard).join('');
 }
+
+/* Size/color selectors */
+document.addEventListener('click', e => {
+  const s = e.target.closest('[data-size-select]');
+  if (s) {
+    const pid = s.dataset.pid;
+    cardSize[pid] = s.dataset.sizeSelect;
+    document.querySelectorAll(`[data-size-select][data-pid="${pid}"]`).forEach(b => {
+      b.classList.toggle('active', b.dataset.sizeSelect === s.dataset.sizeSelect);
+    });
+    // update label
+    const label = s.closest('[data-size-select]').parentElement.previousElementSibling;
+    if (label) label.textContent = `Size · ${s.dataset.sizeSelect}`;
+    return;
+  }
+  const c = e.target.closest('[data-color-select]');
+  if (c) {
+    const pid = c.dataset.pid;
+    cardColor[pid] = c.dataset.colorSelect;
+    document.querySelectorAll(`[data-color-select][data-pid="${pid}"]`).forEach(b => {
+      b.classList.toggle('active', b.dataset.colorSelect === c.dataset.colorSelect);
+    });
+    const label = c.closest('[data-color-select]').parentElement.previousElementSibling;
+    if (label) label.textContent = `Color · ${c.dataset.colorSelect}`;
+    return;
+  }
+});
 
 /* ================================================================
    SHOP CART
@@ -1291,10 +1439,7 @@ function renderShopProducts() {
 function updateCartBadge() {
   const n = state.cart.items.reduce((s, it) => s + it.qty, 0);
   const badge = $('#cartCount');
-  if (badge) {
-    badge.textContent = n;
-    if (n > 0) badge.classList.remove('hidden'); else badge.classList.add('hidden');
-  }
+  if (badge) { badge.textContent = n; badge.classList.toggle('hidden', n === 0); }
   const prBadge = $('#prCartCount');
   if (prBadge) prBadge.textContent = printCart.reduce((s, it) => s + it.qty, 0);
 }
@@ -1302,6 +1447,8 @@ function updateCartBadge() {
 function openCart() {
   const d = $('#cartDrawer'); const o = $('#drawerOverlay');
   if (!d || !o) return;
+  $('#cartMain')?.classList.remove('hidden');
+  $('#cartConfirm')?.classList.add('hidden');
   d.classList.remove('translate-x-full');
   o.classList.remove('opacity-0', 'pointer-events-none');
   renderShopCart();
@@ -1339,27 +1486,31 @@ function renderShopCart() {
 function cartLineHTML(l) {
   const p = l.product;
   const min = p.wholesaleOnly ? TIER_MIN : 1;
-  const toWholesale = (!l.wholesale && p.wholesale != null) ? (TIER_MIN - l.qty) : 0;
+  const toWholesale = (!l.wholesale && p.wholesale != null) ? (TIER_MIN - (l.qty || 0)) : 0;
   const thumb = p.image ? `<img src="${esc(p.image)}" alt="" class="w-full h-full object-contain">` : teeSVG(p.color);
+  const colourDot = (p.colors || []).find(c => c.name === l.color);
+  const swatch = colourDot ? `<span class="inline-block w-3 h-3 rounded-full" style="background:${esc(colourDot.hex)}"></span>` : '';
+
   return `
   <div class="flex gap-3 py-4 border-b border-line last:border-0">
     <div class="w-16 h-16 shrink-0 rounded-xl bg-paper p-1.5 overflow-hidden">${thumb}</div>
     <div class="flex-1 min-w-0">
       <div class="flex items-start justify-between gap-2">
         <p class="font-extrabold text-sm leading-tight">${esc(p.name)}</p>
-        <button type="button" data-remove="${p.id}" class="text-neutral-400 hover:text-red-600 text-xs leading-none px-1">✕</button>
+        <button type="button" data-remove="${l.key}" class="text-neutral-400 hover:text-red-600 text-xs leading-none px-1">✕</button>
       </div>
       <div class="mt-1 flex flex-wrap items-center gap-1.5">
+        <span class="pill">${esc(l.size)}</span>
+        <span class="pill">${swatch} ${esc(l.color)}</span>
         <span class="text-[11px] font-semibold text-neutral-500">${money(l.unit)} / pc</span>
-        ${l.wholesale ? `<span class="pill pill-wholesale">Wholesale rate</span>` : ''}
-        ${p.wholesaleOnly ? `<span class="pill">MOQ 12</span>` : ''}
+        ${l.wholesale ? `<span class="pill pill-wholesale">Wholesale</span>` : ''}
       </div>
-      ${toWholesale > 0 ? `<p class="mt-1 text-[11px] font-bold text-amber-700">Add ${toWholesale} more → ${money(p.wholesale)} ea</p>` : ''}
+      ${toWholesale > 0 ? `<p class="mt-1 text-[11px] font-bold text-amber-700">Add ${toWholesale} more of this shirt → ${money(p.wholesale)} ea</p>` : ''}
       <div class="mt-2 flex items-center justify-between">
         <div class="flex items-center rounded-full border border-line overflow-hidden">
-          <button type="button" data-cart-step="-1" data-id="${p.id}" class="w-7 h-7 grid place-items-center text-sm hover:bg-paper">−</button>
-          <input type="number" data-cart-qty data-id="${p.id}" value="${l.qty}" min="${min}" max="${p.stock}" class="w-9 h-7 text-center text-xs font-bold outline-none">
-          <button type="button" data-cart-step="1" data-id="${p.id}" class="w-7 h-7 grid place-items-center text-sm hover:bg-paper">+</button>
+          <button type="button" data-cart-step="-1" data-key="${esc(l.key)}" class="w-7 h-7 grid place-items-center text-sm hover:bg-paper">−</button>
+          <input type="number" data-cart-qty data-key="${esc(l.key)}" value="${l.qty}" min="${min}" max="${p.stock}" class="w-9 h-7 text-center text-xs font-bold outline-none">
+          <button type="button" data-cart-step="1" data-key="${esc(l.key)}" class="w-7 h-7 grid place-items-center text-sm hover:bg-paper">+</button>
         </div>
         <span class="font-black text-sm">${money(l.lineTotal)}</span>
       </div>
@@ -1372,7 +1523,6 @@ function renderReferral() {
   if (!el) return;
   const applied = (state.cart.referral || '').trim();
   const { shirts, discount } = cartTotals();
-
   el.innerHTML = `
     <div class="rounded-2xl border border-dashed border-line bg-paper/60 p-4">
       <div class="flex items-center justify-between gap-2">
@@ -1389,14 +1539,12 @@ function renderReferral() {
              <button type="button" id="removeReferral" class="text-[10px] font-black uppercase tracking-wider underline text-emerald-800 shrink-0">Remove</button>
            </div>`
         : `<div class="mt-3 flex gap-2">
-             <input id="referralInput" type="text" maxlength="60" placeholder="Name or phone number"
-                    class="flex-1 rounded-full border border-line bg-white px-4 py-2 text-sm outline-none focus:border-ink transition">
+             <input id="referralInput" type="text" maxlength="60" placeholder="Name or phone number" class="flex-1 rounded-full border border-line bg-white px-4 py-2 text-sm outline-none focus:border-ink transition">
              <button type="button" id="applyReferral" class="rounded-full bg-ink text-white px-4 py-2 text-[10px] font-black uppercase tracking-widest hover:bg-neutral-800 transition">Apply</button>
            </div>`}
     </div>`;
 }
 
-/* Referral handlers */
 document.addEventListener('click', e => {
   if (e.target.closest('#applyReferral')) {
     const input = $('#referralInput');
@@ -1414,10 +1562,7 @@ document.addEventListener('click', e => {
   }
 });
 document.addEventListener('keydown', e => {
-  if (e.target.id === 'referralInput' && e.key === 'Enter') {
-    e.preventDefault();
-    $('#applyReferral')?.click();
-  }
+  if (e.target.id === 'referralInput' && e.key === 'Enter') { e.preventDefault(); $('#applyReferral')?.click(); }
 });
 
 function renderCartFooter() {
@@ -1439,10 +1584,10 @@ function renderCartFooter() {
 }
 
 /* ================================================================
-   SHOP — ADD TO CART / QTY / REMOVE
+   ADD TO CART / QTY / REMOVE
    ================================================================ */
 document.addEventListener('click', e => {
-  // Card step buttons
+  // Card step
   const stepBtn = e.target.closest('[data-step]');
   if (stepBtn) {
     e.preventDefault();
@@ -1455,7 +1600,7 @@ document.addEventListener('click', e => {
     let v = (parseInt(input.value) || min) + parseInt(stepBtn.dataset.step);
     v = Math.max(min, Math.min(max, v));
     input.value = v;
-    cardQty[id] = v;
+    cardQtyMap[id] = v;
     return;
   }
 
@@ -1470,38 +1615,41 @@ document.addEventListener('click', e => {
     const min = p.wholesaleOnly ? TIER_MIN : 1;
     if (qty < min) { toast(`Minimum ${min} pieces for this item`, 'error'); return; }
     if (p.stock <= 0) { toast('Sold out', 'error'); return; }
-    if (qty > p.stock) { toast(`Only ${p.stock} left`, 'error'); return; }
 
-    const existing = state.cart.items.find(it => it.productId === id);
-    if (existing) existing.qty = Math.min(p.stock, existing.qty + qty);
-    else state.cart.items.push({ productId: id, qty });
+    const size = cardSize[id] || (p.sizes||[]).find(s => s.available)?.size || 'One size';
+    const color = cardColor[id] || (p.colors||[]).find(c => c.available)?.name || 'Default';
+
+    // already-in-cart total for this product
+    const inCart = state.cart.items.filter(it => it.productId === id).reduce((s, it) => s + it.qty, 0);
+    if (inCart + qty > p.stock) { toast(`Only ${p.stock - inCart} more available`, 'error'); return; }
+
+    const key = lineKey({ productId: id, size, color });
+    const existing = state.cart.items.find(it => lineKey(it) === key);
+    if (existing) existing.qty += qty;
+    else state.cart.items.push({ productId: id, size, color, qty });
+
     updateCartBadge();
     renderShopCart();
     openCart();
-    toast(`Added ${qty} × ${p.name}`);
+    toast(`Added ${qty} × ${p.name} (${size} · ${color})`);
     return;
   }
 
-  // Card qty input change
-  const cardQtyInput = e.target.closest('[data-qty]');
-  if (cardQtyInput && cardQtyInput.matches('input')) {
-    const id = cardQtyInput.dataset.id;
-    cardQty[id] = parseInt(cardQtyInput.value) || 1;
-    return;
-  }
-
-  // Drawer cart step
+  // Drawer step
   const cartStep = e.target.closest('[data-cart-step]');
   if (cartStep) {
     e.preventDefault();
-    const id = cartStep.dataset.id;
-    const it = state.cart.items.find(x => x.productId === id);
-    const p = getProduct(id);
+    const key = cartStep.dataset.key;
+    const it = state.cart.items.find(x => lineKey(x) === key);
+    const p = it ? getProduct(it.productId) : null;
     if (!it || !p) return;
     const min = p.wholesaleOnly ? TIER_MIN : 1;
     let v = it.qty + parseInt(cartStep.dataset.step);
-    if (v < min) { state.cart.items = state.cart.items.filter(x => x.productId !== id); }
-    else { it.qty = Math.min(p.stock, v); }
+    const inCartOthers = state.cart.items.filter(x => x.productId === it.productId && lineKey(x) !== key).reduce((s,x) => s + x.qty, 0);
+    const maxTotal = p.stock;
+    if (inCartOthers + v > maxTotal) v = maxTotal - inCartOthers;
+    if (v < min) state.cart.items = state.cart.items.filter(x => lineKey(x) !== key);
+    else it.qty = v;
     updateCartBadge(); renderShopCart();
     return;
   }
@@ -1510,7 +1658,8 @@ document.addEventListener('click', e => {
   const rm = e.target.closest('[data-remove]');
   if (rm) {
     e.preventDefault();
-    state.cart.items = state.cart.items.filter(x => x.productId !== rm.dataset.remove);
+    const key = rm.dataset.remove;
+    state.cart.items = state.cart.items.filter(x => lineKey(x) !== key);
     updateCartBadge(); renderShopCart();
     return;
   }
@@ -1519,20 +1668,21 @@ document.addEventListener('click', e => {
 document.addEventListener('change', e => {
   const cartQtyInput = e.target.closest('[data-cart-qty]');
   if (cartQtyInput) {
-    const id = cartQtyInput.dataset.id;
-    const it = state.cart.items.find(x => x.productId === id);
-    const p = getProduct(id);
+    const key = cartQtyInput.dataset.key;
+    const it = state.cart.items.find(x => lineKey(x) === key);
+    const p = it ? getProduct(it.productId) : null;
     if (!it || !p) return;
     const min = p.wholesaleOnly ? TIER_MIN : 1;
+    const others = state.cart.items.filter(x => x.productId === it.productId && lineKey(x) !== key).reduce((s,x) => s + x.qty, 0);
     let v = parseInt(cartQtyInput.value) || min;
-    v = Math.max(min, Math.min(p.stock, v));
+    v = Math.max(min, Math.min(p.stock - others, v));
     it.qty = v;
     updateCartBadge(); renderShopCart();
   }
 });
 
 /* ================================================================
-   SUBMIT SHOP ORDER
+   SUBMIT ORDER
    ================================================================ */
 document.addEventListener('click', async e => {
   if (!e.target.closest('#placeOrderBtn')) return;
@@ -1549,8 +1699,7 @@ document.addEventListener('click', async e => {
 
   const orderId = newOrderId();
   const order = buildOrder(state.products, {
-    id: orderId,
-    userId: currentUser?.uid || null,
+    id: orderId, userId: currentUser?.uid || null,
     customer: { name, phone, location },
     items: state.cart.items,
     referral: state.cart.referral,
@@ -1562,13 +1711,11 @@ document.addEventListener('click', async e => {
 });
 
 function showCartConfirm(order) {
-  const main = $('#cartMain');
-  const confirm = $('#cartConfirm');
+  const main = $('#cartMain'); const confirm = $('#cartConfirm');
   if (!main || !confirm) return;
-  main.classList.add('hidden');
-  confirm.classList.remove('hidden');
+  main.classList.add('hidden'); confirm.classList.remove('hidden');
 
-  const waLines = order.items.map(l => `• ${l.name} × ${l.qty} = ${money(l.lineTotal)}`).join('\n');
+  const waLines = order.items.map(l => `• ${l.name} [${l.size} · ${l.color}] × ${l.qty} = ${money(l.lineTotal)}`).join('\n');
   const referrerLine = order.referrer ? `Referral: ${order.referrer} (−${money(order.discount)})` : '';
 
   confirm.innerHTML = `
@@ -1590,9 +1737,7 @@ function showCartConfirm(order) {
        class="mt-4 w-full rounded-full bg-emerald-600 text-white py-3.5 text-[11px] font-black uppercase tracking-[0.16em] hover:bg-emerald-700 transition inline-flex items-center justify-center gap-2">
       <i class="fab fa-whatsapp"></i> Confirm on WhatsApp
     </a>
-    <button type="button" onclick="closeCart()" class="mt-2 w-full rounded-full border border-line py-3 text-[11px] font-black uppercase tracking-[0.16em] hover:border-ink transition">
-      Done
-    </button>
+    <button type="button" onclick="closeCart()" class="mt-2 w-full rounded-full border border-line py-3 text-[11px] font-black uppercase tracking-[0.16em] hover:border-ink transition">Done</button>
   `;
 
   state.cart = { items: [], referral: '' };
@@ -1614,10 +1759,7 @@ function printProductCard(p) {
   const qty = cartItem ? cartItem.qty : 1;
   const priceDisplay = p.unit === 'PS' ? `${p.price.toFixed(2)} PS` : `GH₵ ${p.price.toFixed(2)}`;
   const feeBadge = p.feeEnabled ? `<div class="p-fee-badge"><i class="fas fa-exclamation-circle"></i> Below ${p.feeMinQty} pcs: +${money(p.feeAmount)}</div>` : '';
-  const imageHTML = p.image
-    ? `<img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy">`
-    : `<div class="p-img-placeholder"><i class="fas fa-image"></i><span>No image yet</span></div>`;
-
+  const imageHTML = p.image ? `<img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy">` : `<div class="p-img-placeholder"><i class="fas fa-image"></i><span>No image yet</span></div>`;
   return `
     <div class="p-card" data-product-id="${p.id}">
       <div class="p-img-wrap">${imageHTML}</div>
@@ -1646,16 +1788,12 @@ function renderPrintProducts() {
     const q = printSearchQuery.toLowerCase().trim();
     filtered = filtered.filter(p => p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q));
   }
-  if (filtered.length === 0) {
-    grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:3rem; color:#a08d75; font-style:italic;">No products found.</div>`;
-    return;
-  }
+  if (filtered.length === 0) { grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:3rem; color:#a08d75; font-style:italic;">No products found.</div>`; return; }
   grid.innerHTML = filtered.map(printProductCard).join('');
 }
 
 function renderPrintSuggestions(query) {
-  const el = $('#prSearchSuggestions');
-  if (!el) return;
+  const el = $('#prSearchSuggestions'); if (!el) return;
   if (!query.trim()) { el.classList.remove('visible'); return; }
   const q = query.toLowerCase().trim();
   const matches = PRINT_PRODUCTS.filter(p => p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q)).slice(0, 8);
@@ -1666,11 +1804,7 @@ function renderPrintSuggestions(query) {
 }
 
 document.addEventListener('input', e => {
-  if (e.target.id === 'prSearchInput') {
-    printSearchQuery = e.target.value;
-    renderPrintSuggestions(printSearchQuery);
-    renderPrintProducts();
-  }
+  if (e.target.id === 'prSearchInput') { printSearchQuery = e.target.value; renderPrintSuggestions(printSearchQuery); renderPrintProducts(); }
 });
 document.addEventListener('click', e => {
   if (e.target.closest('#prSearchInput')) return;
@@ -1685,7 +1819,6 @@ document.addEventListener('click', e => {
   }
 });
 
-/* Category buttons */
 document.addEventListener('click', e => {
   const cat = e.target.closest('#prCategoryBar .p-cat-btn');
   if (!cat) return;
@@ -1695,7 +1828,6 @@ document.addEventListener('click', e => {
   renderPrintProducts();
 });
 
-/* Print cart actions */
 document.addEventListener('click', e => {
   const minus = e.target.closest('.pr-qty-minus');
   const plus = e.target.closest('.pr-qty-plus');
@@ -1713,15 +1845,12 @@ document.addEventListener('click', e => {
     const id = parseInt(add.dataset.productId);
     const span = document.getElementById(`prQty-${id}`);
     const qty = parseInt(span.textContent) || 1;
-    const p = PRINT_PRODUCTS.find(x => x.id === id);
-    if (!p) return;
+    const p = PRINT_PRODUCTS.find(x => x.id === id); if (!p) return;
     const existing = printCart.find(it => it.productId === id);
-    if (existing) existing.qty += qty;
-    else printCart.push({ productId: id, qty });
+    if (existing) existing.qty += qty; else printCart.push({ productId: id, qty });
     updatePrintCartUI();
     toast(`Added ${qty} × ${p.name}`);
   }
-
   const rm = e.target.closest('.p-remove');
   if (rm) {
     const id = parseInt(rm.dataset.productId);
@@ -1737,33 +1866,22 @@ function printFeeForItem(item) {
 }
 
 function updatePrintCartUI() {
-  const wrap = $('#prCartItems');
-  const totalEl = $('#prCartTotal');
+  const wrap = $('#prCartItems'); const totalEl = $('#prCartTotal');
   if (!wrap || !totalEl) return;
   if (printCart.length === 0) {
     wrap.innerHTML = `<div class="p-empty">Your print cart is empty.</div>`;
     totalEl.textContent = `Total: GH₵ 0.00`;
-    updateCartBadge();
-    return;
+    updateCartBadge(); return;
   }
-  let subtotal = 0, fees = 0, html = `<table class="p-cart-table"><thead><tr><th>Item</th><th>Qty</th><th>Price</th><th></th></tr></thead><tbody>`;
+  let subtotal = 0, fees = 0;
+  let html = `<table class="p-cart-table"><thead><tr><th>Item</th><th>Qty</th><th>Price</th><th></th></tr></thead><tbody>`;
   printCart.forEach(it => {
-    const p = PRINT_PRODUCTS.find(x => x.id === it.productId);
-    if (!p) return;
-    const line = p.price * it.qty;
-    subtotal += line;
-    const fee = printFeeForItem(it);
-    fees += fee;
+    const p = PRINT_PRODUCTS.find(x => x.id === it.productId); if (!p) return;
+    const line = p.price * it.qty; subtotal += line;
+    const fee = printFeeForItem(it); fees += fee;
     const dp = p.unit === 'PS' ? `${line.toFixed(2)} PS` : `GH₵ ${line.toFixed(2)}`;
-    html += `<tr>
-      <td class="p-item-name">${esc(p.name)}<br><span style="font-size:.75rem; color:#8a7a66;">(${esc(p.unit)})</span></td>
-      <td>${it.qty}</td>
-      <td class="p-item-price">${dp}</td>
-      <td><button class="p-remove" data-product-id="${p.id}"><i class="fas fa-trash-alt"></i></button></td>
-    </tr>`;
-    if (fee > 0) {
-      html += `<tr class="p-fee-row"><td colspan="2"><i class="fas fa-exclamation-circle"></i> Small-quantity fee (below ${p.feeMinQty} pcs)</td><td>${money(fee)}</td><td></td></tr>`;
-    }
+    html += `<tr><td class="p-item-name">${esc(p.name)}<br><span style="font-size:.75rem; color:#8a7a66;">(${esc(p.unit)})</span></td><td>${it.qty}</td><td class="p-item-price">${dp}</td><td><button class="p-remove" data-product-id="${p.id}"><i class="fas fa-trash-alt"></i></button></td></tr>`;
+    if (fee > 0) html += `<tr class="p-fee-row"><td colspan="2"><i class="fas fa-exclamation-circle"></i> Small-quantity fee (below ${p.feeMinQty} pcs)</td><td>${money(fee)}</td><td></td></tr>`;
   });
   html += `</tbody></table>`;
   wrap.innerHTML = html;
@@ -1772,14 +1890,11 @@ function updatePrintCartUI() {
 }
 
 document.addEventListener('click', e => {
-  if (e.target.closest('#prCartBtn')) {
-    e.preventDefault();
-    $('#prOrderSection')?.scrollIntoView({ behavior: 'smooth' });
-  }
+  if (e.target.closest('#prCartBtn')) { e.preventDefault(); $('#prOrderSection')?.scrollIntoView({ behavior: 'smooth' }); }
 });
 
 /* ================================================================
-   PRINT ORDER SUBMISSION
+   PRINT ORDER SUBMIT
    ================================================================ */
 document.addEventListener('click', async e => {
   if (!e.target.closest('#prSendOrderBtn')) return;
@@ -1796,21 +1911,17 @@ document.addEventListener('click', async e => {
   if (printCart.length === 0) { toast('Your print cart is empty', 'error'); return; }
 
   const requestId = newRequestId();
-  let fileUrl = null, fileError = null;
+  let fileUrl = null;
   if (file) {
     try { fileUrl = await uploadPrintFile(file, requestId); }
-    catch (err) { console.error(err); fileError = 'Upload failed — please attach in WhatsApp'; }
+    catch (err) { console.error(err); try { fileUrl = await fileToDataURL(file); } catch {} }
   }
 
-  let subtotal = 0, fees = 0;
-  let itemsSummary = '';
+  let subtotal = 0, fees = 0, itemsSummary = '';
   printCart.forEach(it => {
-    const p = PRINT_PRODUCTS.find(x => x.id === it.productId);
-    if (!p) return;
-    const line = p.price * it.qty;
-    subtotal += line;
-    const fee = printFeeForItem(it);
-    fees += fee;
+    const p = PRINT_PRODUCTS.find(x => x.id === it.productId); if (!p) return;
+    const line = p.price * it.qty; subtotal += line;
+    const fee = printFeeForItem(it); fees += fee;
     const dp = p.unit === 'PS' ? `${line.toFixed(2)} PS` : `GH₵ ${line.toFixed(2)}`;
     itemsSummary += `${p.name} × ${it.qty} (${p.unit}) — ${dp}\n`;
     if (fee > 0) itemsSummary += `   ⚠ Small-quantity fee: ${money(fee)}\n`;
@@ -1825,10 +1936,8 @@ document.addEventListener('click', async e => {
       return { productId: it.productId, name: p.name, qty: it.qty, unit: p.unit, price: p.price, fee: printFeeForItem(it) };
     }),
     subtotal, fees, total: grandTotal,
-    fileUrl, fileName: file?.name || null, fileError,
-    status: 'pending',
-    createdAt: Date.now(),
-    type: 'print'
+    fileUrl, fileName: file?.name || null,
+    status: 'pending', createdAt: Date.now(), type: 'print'
   };
   await pushPrintRequestToCloud(req);
 
@@ -1843,27 +1952,19 @@ document.addEventListener('click', async e => {
 
   printCart = [];
   updatePrintCartUI();
-  $('#prFullName').value = '';
-  $('#prPhoneNumber').value = '';
-  $('#prAddressNote').value = '';
+  $('#prFullName').value = ''; $('#prPhoneNumber').value = ''; $('#prAddressNote').value = '';
   if (fileInput) fileInput.value = '';
 });
 
-/* ================================================================
-   PRINT RECEIPT
-   ================================================================ */
+/* Print receipt */
 document.addEventListener('click', e => {
   if (!e.target.closest('#prPrintReceiptBtn')) return;
   if (printCart.length === 0) { toast('Print cart is empty', 'error'); return; }
-  let subtotal = 0, fees = 0;
-  let rows = '';
+  let subtotal = 0, fees = 0, rows = '';
   printCart.forEach(it => {
-    const p = PRINT_PRODUCTS.find(x => x.id === it.productId);
-    if (!p) return;
-    const line = p.price * it.qty;
-    subtotal += line;
-    const fee = printFeeForItem(it);
-    fees += fee;
+    const p = PRINT_PRODUCTS.find(x => x.id === it.productId); if (!p) return;
+    const line = p.price * it.qty; subtotal += line;
+    const fee = printFeeForItem(it); fees += fee;
     const dp = p.unit === 'PS' ? `${line.toFixed(2)} PS` : `GH₵ ${line.toFixed(2)}`;
     rows += `<tr><td>${esc(p.name)} (${esc(p.unit)})</td><td>${it.qty}</td><td>${dp}</td></tr>`;
     if (fee > 0) rows += `<tr style="color:#b05e4b; font-size:.85rem;"><td colspan="2">Small-quantity fee</td><td>${money(fee)}</td></tr>`;
@@ -1871,14 +1972,10 @@ document.addEventListener('click', e => {
   const name = ($('#prFullName')?.value || '—').trim();
   const phone = ($('#prPhoneNumber')?.value || '—').trim();
   const html = `<!doctype html><html><head><title>RUBIX Print Receipt</title><style>body{font-family:Arial;padding:2rem;max-width:700px;margin:0 auto}h1{font-size:1.5rem}table{width:100%;border-collapse:collapse;margin-top:1rem}th,td{text-align:left;padding:.5rem;border-bottom:1px solid #eee;font-size:.9rem}.totals{text-align:right;margin-top:1rem;font-size:1.1rem}.footer{margin-top:2rem;font-size:.8rem;color:#888;text-align:center}</style></head><body><h1>RUBIX STUDIOS PRINT</h1><p>art · print · custom · 0509835215</p><hr><p><b>Customer:</b> ${esc(name)}<br><b>Phone:</b> ${esc(phone)}<br><b>Date:</b> ${new Date().toLocaleString()}</p><table><thead><tr><th>Item</th><th>Qty</th><th>Line</th></tr></thead><tbody>${rows}</tbody></table><div class="totals"><div>Subtotal: ${money(subtotal)}</div>${fees > 0 ? `<div>Fees: ${money(fees)}</div>` : ''}<div><b>Total: ${money(subtotal + fees)}</b></div></div><div class="footer">Thank you for choosing Rubix Studios Print.</div></body></html>`;
-  const w = window.open('', '_blank');
-  w.document.write(html); w.document.close(); w.focus();
+  const w = window.open('', '_blank'); w.document.write(html); w.document.close(); w.focus();
   setTimeout(() => w.print(), 300);
 });
 
-/* ================================================================
-   SHARE
-   ================================================================ */
 document.addEventListener('click', e => {
   if (e.target.closest('#prShareTop') || e.target.closest('#prShareBottom')) {
     e.preventDefault();
@@ -1888,9 +1985,7 @@ document.addEventListener('click', e => {
   }
 });
 
-/* ================================================================
-   SHIRT PRINT FORM
-   ================================================================ */
+/* Shirt print form */
 document.addEventListener('submit', async e => {
   if (!e.target.matches('#shirtPrintForm')) return;
   e.preventDefault();
@@ -1907,14 +2002,12 @@ document.addEventListener('submit', async e => {
   const requestId = newRequestId();
   const req = {
     id: requestId, userId: currentUser?.uid || null,
-    customer: { name, phone },
-    type, qty, item, notes,
-    status: 'pending', createdAt: Date.now(),
-    requestType: 'shirtPrint'
+    customer: { name, phone }, type, qty, item, notes,
+    status: 'pending', createdAt: Date.now(), requestType: 'shirtPrint'
   };
   try { await pushPrintRequestToCloud(req); } catch (err) { console.error(err); }
 
-  let msg = `*SHIRT PRINT REQUEST — RUBIX*\n\n*Request:* ${requestId}\n*Name:* ${name}\n*Phone:* ${phone}\n*Type:* ${type}\n*Qty:* ${qty}\n*Item:* ${item}\n*Notes:* ${notes}\n\nWe'll send quote & artwork instructions next.`;
+  const msg = `*SHIRT PRINT REQUEST — RUBIX*\n\n*Request:* ${requestId}\n*Name:* ${name}\n*Phone:* ${phone}\n*Type:* ${type}\n*Qty:* ${qty}\n*Item:* ${item}\n*Notes:* ${notes}\n\nWe'll send quote & artwork instructions next.`;
   window.open(`https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(msg)}`, '_blank');
   toast(`Request ${requestId} sent — check WhatsApp`);
   e.target.reset();
@@ -1925,51 +2018,35 @@ document.addEventListener('submit', async e => {
    ================================================================ */
 function renderAccount() {
   if (!currentUser) return;
-  const emailEl = $('#accountEmail');
-  if (emailEl) emailEl.textContent = currentUser.email;
+  const emailEl = $('#accountEmail'); if (emailEl) emailEl.textContent = currentUser.email;
   renderAccountOrders();
   renderAccountPrints();
 }
 
 function renderAccountOrders() {
-  const el = $('#accountOrders');
-  if (!el) return;
+  const el = $('#accountOrders'); if (!el) return;
   if (!userOrders.length) { el.innerHTML = `<p class="text-[12px] text-neutral-500 italic">No orders yet.</p>`; return; }
   el.innerHTML = userOrders.map(o => {
     const date = new Date(o.createdAt || 0).toLocaleDateString();
     const refLine = o.referrer ? `<p class="text-[11px] text-emerald-700 mt-1">Referred by: <b>${esc(o.referrer)}</b></p>` : '';
     return `<div class="rounded-xl border border-line bg-white p-4">
       <div class="flex justify-between items-start gap-3">
-        <div>
-          <p class="font-black">${esc(o.id)}</p>
-          <p class="text-[11px] text-neutral-500">${date} · ${o.items?.length || 0} item(s)</p>
-          ${refLine}
-        </div>
-        <div class="text-right">
-          <p class="font-black">${money(o.total || 0)}</p>
-          <p class="text-[10px] uppercase tracking-wider font-bold text-neutral-500">${esc(o.status || 'pending')}</p>
-        </div>
+        <div><p class="font-black">${esc(o.id)}</p><p class="text-[11px] text-neutral-500">${date} · ${o.items?.length || 0} item(s)</p>${refLine}</div>
+        <div class="text-right"><p class="font-black">${money(o.total || 0)}</p><p class="text-[10px] uppercase tracking-wider font-bold text-neutral-500">${esc(o.status || 'pending')}</p></div>
       </div>
     </div>`;
   }).join('');
 }
 
 function renderAccountPrints() {
-  const el = $('#accountPrints');
-  if (!el) return;
+  const el = $('#accountPrints'); if (!el) return;
   if (!userPrints.length) { el.innerHTML = `<p class="text-[12px] text-neutral-500 italic">No print requests yet.</p>`; return; }
   el.innerHTML = userPrints.map(r => {
     const date = new Date(r.createdAt || 0).toLocaleDateString();
     return `<div class="rounded-xl border border-line bg-white p-4">
       <div class="flex justify-between items-start gap-3">
-        <div>
-          <p class="font-black">${esc(r.id)}</p>
-          <p class="text-[11px] text-neutral-500">${date} · ${esc(r.type || r.requestType || 'print')}</p>
-        </div>
-        <div class="text-right">
-          <p class="font-black">${r.total != null ? money(r.total) : '—'}</p>
-          <p class="text-[10px] uppercase tracking-wider font-bold text-neutral-500">${esc(r.status || 'pending')}</p>
-        </div>
+        <div><p class="font-black">${esc(r.id)}</p><p class="text-[11px] text-neutral-500">${date} · ${esc(r.type || r.requestType || 'print')}</p></div>
+        <div class="text-right"><p class="font-black">${r.total != null ? money(r.total) : '—'}</p><p class="text-[10px] uppercase tracking-wider font-bold text-neutral-500">${esc(r.status || 'pending')}</p></div>
       </div>
     </div>`;
   }).join('');
@@ -1980,7 +2057,7 @@ document.addEventListener('click', e => {
 });
 
 /* ================================================================
-   ADMIN RENDERING
+   ADMIN RENDER
    ================================================================ */
 let adminTab = 'shop';
 
@@ -1988,16 +2065,13 @@ function renderAdmin() {
   if (!isAdmin) return;
   const admEmail = $('#admEmail'); if (admEmail) admEmail.textContent = currentUser?.email || 'admin';
 
-  // Tabs
   document.querySelectorAll('.adm-tab').forEach(t => t.classList.toggle('active', t.dataset.admtab === adminTab));
   $('#admTabShop')?.classList.toggle('hidden', adminTab !== 'shop');
   $('#admTabPrint')?.classList.toggle('hidden', adminTab !== 'print');
   $('#admTabDocs')?.classList.toggle('hidden', adminTab !== 'docs');
   $('#admTabAdmins')?.classList.toggle('hidden', adminTab !== 'admins');
 
-  // Stock toggle
-  const st = $('#admStockToggle');
-  const sl = $('#admStockLabel');
+  const st = $('#admStockToggle'); const sl = $('#admStockLabel');
   if (st) st.checked = state.settings.showStockInfo !== false;
   if (sl) sl.textContent = state.settings.showStockInfo !== false ? 'On' : 'Off';
 
@@ -2008,43 +2082,27 @@ function renderAdmin() {
 }
 
 function renderAdminKpis() {
-  const el = $('#admKpis');
-  if (!el) return;
+  const el = $('#admKpis'); if (!el) return;
   const pendingOrders = state.orders.filter(o => o.status !== 'fulfilled').length;
   const pendingPrints = state.shirtPrintRequests.filter(r => r.status !== 'fulfilled').length;
   const totalRev = state.orders.reduce((s, o) => s + (o.total || 0), 0);
   const lowStock = state.products.filter(p => p.stock > 0 && p.stock <= 20).length;
-
   el.innerHTML = `
-    <div class="rounded-2xl bg-white border border-line p-4">
-      <p class="text-[10px] font-black uppercase tracking-widest text-neutral-500">Pending shop orders</p>
-      <p class="mt-2 text-2xl font-black">${pendingOrders}</p>
-    </div>
-    <div class="rounded-2xl bg-white border border-line p-4">
-      <p class="text-[10px] font-black uppercase tracking-widest text-neutral-500">Pending print requests</p>
-      <p class="mt-2 text-2xl font-black">${pendingPrints}</p>
-    </div>
-    <div class="rounded-2xl bg-white border border-line p-4">
-      <p class="text-[10px] font-black uppercase tracking-widest text-neutral-500">Revenue (all time)</p>
-      <p class="mt-2 text-2xl font-black">${money(totalRev)}</p>
-    </div>
-    <div class="rounded-2xl bg-white border border-line p-4">
-      <p class="text-[10px] font-black uppercase tracking-widest text-neutral-500">Low stock items</p>
-      <p class="mt-2 text-2xl font-black">${lowStock}</p>
-    </div>`;
+    <div class="rounded-2xl bg-white border border-line p-4"><p class="text-[10px] font-black uppercase tracking-widest text-neutral-500">Pending shop orders</p><p class="mt-2 text-2xl font-black">${pendingOrders}</p></div>
+    <div class="rounded-2xl bg-white border border-line p-4"><p class="text-[10px] font-black uppercase tracking-widest text-neutral-500">Pending print requests</p><p class="mt-2 text-2xl font-black">${pendingPrints}</p></div>
+    <div class="rounded-2xl bg-white border border-line p-4"><p class="text-[10px] font-black uppercase tracking-widest text-neutral-500">Revenue (all time)</p><p class="mt-2 text-2xl font-black">${money(totalRev)}</p></div>
+    <div class="rounded-2xl bg-white border border-line p-4"><p class="text-[10px] font-black uppercase tracking-widest text-neutral-500">Low stock items</p><p class="mt-2 text-2xl font-black">${lowStock}</p></div>`;
 }
 
 function renderAdminOrdersList() {
-  const wrap = $('#admOrdersList');
-  const count = $('#admOrdersCount');
-  if (!wrap) return;
+  const wrap = $('#admOrdersList'); const count = $('#admOrdersCount'); if (!wrap) return;
   if (count) count.textContent = `${state.orders.length} order${state.orders.length===1?'':'s'}`;
   if (!state.orders.length) { wrap.innerHTML = `<p class="text-[12px] text-neutral-500 italic">No shop orders yet.</p>`; return; }
 
   wrap.innerHTML = state.orders.map(o => {
     const date = new Date(o.createdAt || 0).toLocaleString();
     const refLine = o.referrer ? `<p class="text-[11px] text-emerald-700 mt-1">Referred by: <b>${esc(o.referrer)}</b> · −${money(o.discount || 0)}</p>` : '';
-    const items = (o.items || []).map(i => `${esc(i.name)} × ${i.qty}`).join(' · ');
+    const items = (o.items || []).map(i => `${esc(i.name)} [${esc(i.size || '')} · ${esc(i.color || '')}] × ${i.qty}`).join(' · ');
     return `<div class="rounded-2xl border border-line bg-white p-4">
       <div class="flex justify-between items-start gap-3 flex-wrap">
         <div class="min-w-0">
@@ -2053,9 +2111,10 @@ function renderAdminOrdersList() {
           <p class="text-[11px] text-neutral-600 mt-1">${items}</p>
           ${refLine}
         </div>
-        <div class="text-right">
+        <div class="text-right flex flex-col items-end gap-1">
           <p class="font-black text-lg">${money(o.total || 0)}</p>
-          <button data-order-fulfill="${esc(o.id)}" class="mt-1 rounded-full border border-line px-3 py-1 text-[10px] font-black uppercase tracking-wider hover:border-emerald-500 hover:text-emerald-700 transition">Mark fulfilled</button>
+          <button data-order-fulfill="${esc(o.id)}" class="rounded-full border border-line px-3 py-1 text-[10px] font-black uppercase tracking-wider hover:border-emerald-500 hover:text-emerald-700 transition">Mark fulfilled</button>
+          <button data-order-delete="${esc(o.id)}" class="rounded-full border border-red-200 px-3 py-1 text-[10px] font-black uppercase tracking-wider text-red-600 hover:bg-red-50 transition"><i class="fas fa-trash-alt mr-1"></i> Delete</button>
         </div>
       </div>
     </div>`;
@@ -2063,17 +2122,18 @@ function renderAdminOrdersList() {
 }
 
 document.addEventListener('click', async e => {
-  const btn = e.target.closest('[data-order-fulfill]');
-  if (!btn) return;
-  const id = btn.dataset.orderFulfill;
-  await updateOrderInCloud(id, { status: 'fulfilled', soldAt: Date.now() });
-  toast(`Order ${id} marked fulfilled`);
+  const f = e.target.closest('[data-order-fulfill]');
+  if (f) { await updateOrderInCloud(f.dataset.orderFulfill, { status: 'fulfilled', soldAt: Date.now() }); toast(`Order ${f.dataset.orderFulfill} fulfilled`); return; }
+  const d = e.target.closest('[data-order-delete]');
+  if (d) {
+    const id = d.dataset.orderDelete;
+    if (!confirm(`Delete order ${id}? This cannot be undone.`)) return;
+    await deleteOrder(id);
+  }
 });
 
 function renderAdminPrintsList() {
-  const wrap = $('#admShirtPrintsList');
-  const count = $('#admShirtPrintsCount');
-  if (!wrap) return;
+  const wrap = $('#admShirtPrintsList'); const count = $('#admShirtPrintsCount'); if (!wrap) return;
   if (count) count.textContent = `${state.shirtPrintRequests.length} request${state.shirtPrintRequests.length===1?'':'s'}`;
   if (!state.shirtPrintRequests.length) { wrap.innerHTML = `<p class="text-[12px] text-neutral-500 italic">No print requests yet.</p>`; return; }
 
@@ -2089,9 +2149,10 @@ function renderAdminPrintsList() {
           ${r.notes ? `<p class="text-[11px] text-neutral-600 italic mt-1">${esc(r.notes)}</p>` : ''}
           ${fileLine}
         </div>
-        <div class="text-right">
+        <div class="text-right flex flex-col items-end gap-1">
           ${r.total != null ? `<p class="font-black">${money(r.total)}</p>` : ''}
-          <button data-print-fulfill="${esc(r.id)}" class="mt-1 rounded-full border border-line px-3 py-1 text-[10px] font-black uppercase tracking-wider hover:border-emerald-500 hover:text-emerald-700 transition">Mark fulfilled</button>
+          <button data-print-fulfill="${esc(r.id)}" class="rounded-full border border-line px-3 py-1 text-[10px] font-black uppercase tracking-wider hover:border-emerald-500 hover:text-emerald-700 transition">Mark fulfilled</button>
+          <button data-print-delete="${esc(r.id)}" class="rounded-full border border-red-200 px-3 py-1 text-[10px] font-black uppercase tracking-wider text-red-600 hover:bg-red-50 transition"><i class="fas fa-trash-alt mr-1"></i> Delete</button>
         </div>
       </div>
     </div>`;
@@ -2099,25 +2160,28 @@ function renderAdminPrintsList() {
 }
 
 document.addEventListener('click', async e => {
-  const btn = e.target.closest('[data-print-fulfill]');
-  if (!btn) return;
-  const id = btn.dataset.printFulfill;
-  try {
-    await PRINT_REQUESTS_COL.doc(id).update({ status: 'fulfilled' });
-    toast(`Request ${id} marked fulfilled`);
-  } catch (err) { console.error(err); toast('Failed to update', 'error'); }
+  const f = e.target.closest('[data-print-fulfill]');
+  if (f) { try { await PRINT_REQUESTS_COL.doc(f.dataset.printFulfill).update({ status: 'fulfilled' }); toast(`Request ${f.dataset.printFulfill} fulfilled`); } catch (err) { console.error(err); } return; }
+  const d = e.target.closest('[data-print-delete]');
+  if (d) {
+    const id = d.dataset.printDelete;
+    if (!confirm(`Delete request ${id}? This cannot be undone.`)) return;
+    await deletePrintRequest(id);
+  }
 });
 
 function renderAdminInventory() {
-  const wrap = $('#admInventoryList');
-  if (!wrap) return;
+  const wrap = $('#admInventoryList'); if (!wrap) return;
   wrap.innerHTML = state.products.map(p => {
-    const thumb = p.image ? `<img src="${esc(p.image)}" alt="" class="w-10 h-10 rounded-lg object-cover">` : `<div class="w-10 h-10 rounded-lg bg-paper grid place-items-center text-[10px] text-neutral-500">${esc((p.name||'?')[0])}</div>`;
-    return `<div class="rounded-2xl border border-line bg-white p-4 flex items-center gap-3">
+    const thumb = p.image ? `<img src="${esc(p.image)}" alt="" class="w-12 h-12 rounded-lg object-cover">` : `<div class="w-12 h-12 rounded-lg bg-paper grid place-items-center text-[10px] text-neutral-500">${esc((p.name||'?')[0])}</div>`;
+    const availSizes = (p.sizes || []).filter(s => s.available).map(s => s.size).join(', ') || '—';
+    const availColors = (p.colors || []).filter(c => c.available).length;
+    return `<div class="rounded-2xl border border-line bg-white p-4 flex items-center gap-3 flex-wrap">
       ${thumb}
       <div class="flex-1 min-w-0">
         <p class="font-extrabold text-sm truncate">${esc(p.name)}</p>
         <p class="text-[11px] text-neutral-500">${p.stock} / ${p.initial} in stock · ${p.wholesaleOnly ? 'Wholesale only' : money(p.retail || 0) + ' retail'}</p>
+        <p class="text-[11px] text-neutral-500">Sizes: ${esc(availSizes)} · Colors: ${availColors} available</p>
       </div>
       <button type="button" data-edit-shop="${esc(p.id)}" class="rounded-full border border-line px-3 py-1.5 text-[10px] font-black uppercase tracking-wider hover:border-ink transition shrink-0">
         <i class="fas fa-pen mr-1"></i> Edit
@@ -2126,7 +2190,6 @@ function renderAdminInventory() {
   }).join('');
 }
 
-/* Admin tab clicks */
 document.addEventListener('click', e => {
   const tab = e.target.closest('.adm-tab');
   if (tab) { adminTab = tab.dataset.admtab; renderAdmin(); return; }
@@ -2137,7 +2200,7 @@ document.addEventListener('click', e => {
     const rows = [['Order ID', 'Date', 'Customer', 'Phone', 'Referrer', 'Items', 'Subtotal', 'Discount', 'Total', 'Status']];
     state.orders.forEach(o => rows.push([
       o.id, new Date(o.createdAt || 0).toLocaleString(), o.customer?.name || '', o.customer?.phone || '',
-      o.referrer || '', (o.items || []).map(i => `${i.name} x${i.qty}`).join(' | '),
+      o.referrer || '', (o.items || []).map(i => `${i.name} [${i.size || ''}/${i.color || ''}] x${i.qty}`).join(' | '),
       o.subtotal || 0, o.discount || 0, o.total || 0, o.status || 'pending'
     ]));
     const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
@@ -2151,7 +2214,6 @@ document.addEventListener('click', e => {
   }
 });
 
-/* Stock toggle */
 document.addEventListener('change', async e => {
   if (!e.target.matches('#admStockToggle')) return;
   state.settings.showStockInfo = e.target.checked;
@@ -2162,24 +2224,41 @@ document.addEventListener('change', async e => {
 });
 
 /* ================================================================
-   ADMIN — SHIRT SHOP: ADD / EDIT / DELETE
+   SHOP PRODUCT EDITOR (SIZES + COLORS + IMAGE)
    ================================================================ */
 let editingShopProductId = null;
+
+function renderSizeEditor(sizes) {
+  $('#peSizesGrid').innerHTML = ALL_SIZES.map(sz => {
+    const s = sizes.find(x => x.size === sz);
+    const checked = s?.available ? 'checked' : '';
+    return `<label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-line cursor-pointer text-xs font-bold">
+      <input type="checkbox" data-pe-size="${sz}" ${checked} class="accent-black"> ${sz}
+    </label>`;
+  }).join('');
+}
+
+function renderColorEditor(colors) {
+  const list = $('#peColorsList');
+  if (!colors.length) { list.innerHTML = `<p class="text-[11px] text-neutral-500 italic">No colors — click "Add color".</p>`; return; }
+  list.innerHTML = colors.map((c, i) => `
+    <div class="flex items-center gap-2" data-color-row="${i}">
+      <input type="color" value="${esc(c.hex)}" data-pe-color-hex="${i}" class="w-10 h-10 rounded-lg border border-line cursor-pointer">
+      <input type="text" value="${esc(c.name)}" data-pe-color-name="${i}" class="flex-1 rounded-lg border border-line px-2 py-1.5 text-xs outline-none focus:border-ink" placeholder="Color name">
+      <label class="flex items-center gap-1 text-xs shrink-0">
+        <input type="checkbox" data-pe-color-avail="${i}" ${c.available ? 'checked' : ''} class="accent-black"> Available
+      </label>
+      <button type="button" data-pe-color-del="${i}" class="text-red-500 hover:text-red-700 px-1 text-lg leading-none">✕</button>
+    </div>
+  `).join('');
+}
 
 function openShopProductEditor(productId = null) {
   editingShopProductId = productId;
   const isNew = !productId;
-
   const p = isNew
-    ? {
-        id: 'p' + Date.now(),
-        name: '', tag: '', retail: null, wholesale: null,
-        wholesaleOnly: false, initial: 0, stock: 0,
-        restock: '', color: '#1C1C1C',
-        swatches: ['#1C1C1C', '#F2F0EA'], image: ''
-      }
+    ? { id: 'p'+Date.now(), name:'', tag:'', retail:null, wholesale:null, wholesaleOnly:false, initial:0, stock:0, restock:'', color:'#1C1C1C', image:'', sizes: defaultSizes(), colors: DEFAULT_COLORS.map(c=>({...c})) }
     : { ...state.products.find(x => x.id === productId) };
-
   if (!p) { toast('Product not found', 'error'); return; }
 
   $('#peTitle').textContent = isNew ? 'Add shirt to shop' : 'Edit shirt';
@@ -2191,13 +2270,18 @@ function openShopProductEditor(productId = null) {
   $('#peWholesaleOnly').checked = !!p.wholesaleOnly;
   $('#peStock').value = p.stock ?? 0;
   $('#peInitial').value = p.initial ?? 0;
-  $('#peColor').value = p.color || '#1C1C1C';
   $('#peRestock').value = p.restock || '';
-  $('#peSwatches').value = (p.swatches || []).join(', ');
   $('#peImageUrl').value = p.image || '';
   $('#peImageFile').value = '';
   $('#peImageNote').textContent = p.image ? 'Current image' : 'No image set — upload or paste a URL';
   updateProductImagePreview(p.image || '');
+
+  const sizes = Array.isArray(p.sizes) && p.sizes.length ? p.sizes : defaultSizes();
+  const colors = Array.isArray(p.colors) && p.colors.length ? p.colors : DEFAULT_COLORS.map(c=>({...c}));
+  renderSizeEditor(sizes);
+  renderColorEditor(colors);
+  openShopProductEditor._sizes = sizes.map(s=>({...s}));
+  openShopProductEditor._colors = colors.map(c=>({...c}));
 
   $('#productModal').classList.remove('hidden');
   document.body.style.overflow = 'hidden';
@@ -2210,11 +2294,8 @@ function closeShopProductEditor() {
 }
 
 function updateProductImagePreview(url) {
-  const el = $('#peImagePreview');
-  if (!el) return;
-  el.innerHTML = url
-    ? `<img src="${esc(url)}" alt="" class="w-full h-full object-contain rounded-lg">`
-    : teeSVG('#1C1C1C');
+  const el = $('#peImagePreview'); if (!el) return;
+  el.innerHTML = url ? `<img src="${esc(url)}" alt="" class="w-full h-full object-contain rounded-lg">` : teeSVG('#1C1C1C');
 }
 
 async function saveShopProduct() {
@@ -2237,21 +2318,53 @@ async function saveShopProduct() {
   const file = $('#peImageFile').files[0];
   const saveBtn = $('#peSave');
   const originalLabel = saveBtn.textContent;
+
   if (file) {
+    saveBtn.disabled = true; saveBtn.textContent = 'Uploading…';
     try {
-      saveBtn.disabled = true; saveBtn.textContent = 'Uploading…';
       imageUrl = await uploadProductImage(file, 'shop');
     } catch (err) {
-      console.error(err); toast('Image upload failed', 'error');
-      saveBtn.disabled = false; saveBtn.textContent = originalLabel; return;
+      console.warn('[saveShopProduct] storage failed, using base64 fallback:', err);
+      try {
+        imageUrl = await fileToDataURL(file);
+        if (imageUrl.length > 950000) {
+          toast('Image too large (>950KB) — please use a smaller one', 'error');
+          saveBtn.disabled = false; saveBtn.textContent = originalLabel;
+          return;
+        }
+        toast('Storage failed — image kept as inline backup');
+      } catch (err2) {
+        console.error('[saveShopProduct] both storage and base64 failed:', err2);
+        toast('Image upload failed: ' + (err?.message || 'unknown error'), 'error');
+        saveBtn.disabled = false; saveBtn.textContent = originalLabel;
+        return;
+      }
     } finally {
       saveBtn.disabled = false; saveBtn.textContent = originalLabel;
     }
   }
 
+  // Read sizes
+  const sizes = ALL_SIZES.map(sz => {
+    const el = $(`[data-pe-size="${sz}"]`);
+    return { size: sz, available: !!el?.checked };
+  });
+
+  // Read colors
+  const colors = [];
+  $$('[data-color-row]').forEach((row, i) => {
+    const nameEl = $(`[data-pe-color-name="${i}"]`);
+    const hexEl = $(`[data-pe-color-hex="${i}"]`);
+    const availEl = $(`[data-pe-color-avail="${i}"]`);
+    if (nameEl && hexEl) colors.push({
+      name: nameEl.value.trim() || ('Color ' + (i+1)),
+      hex: hexEl.value || '#000000',
+      available: !!availEl?.checked
+    });
+  });
+
   const initial = Number($('#peInitial').value) || 0;
   const stock   = Number($('#peStock').value)   || 0;
-  const swatches = $('#peSwatches').value.split(',').map(s => s.trim()).filter(Boolean);
 
   const product = {
     id, name,
@@ -2259,13 +2372,26 @@ async function saveShopProduct() {
     retail, wholesale, wholesaleOnly,
     initial, stock,
     restock: $('#peRestock').value.trim(),
-    color: $('#peColor').value || '#1C1C1C',
-    swatches: swatches.length ? swatches : ['#1C1C1C'],
-    image: imageUrl
+    color: colors[0]?.hex || '#1C1C1C',
+    image: imageUrl,
+    sizes, colors
   };
 
   const idx = state.products.findIndex(p => p.id === id);
-  if (idx >= 0) state.products[idx] = product; else state.products.push(product);
+  if (idx >= 0) state.products[idx] = product;
+  else state.products.push(product);
+
+  // Clean up any cart items that reference now-unavailable size/color combos
+  const availSizes = sizes.filter(s => s.available).map(s => s.size);
+  const availColors = colors.filter(c => c.available).map(c => c.name);
+  state.cart.items = state.cart.items.filter(it => {
+    if (it.productId !== id) return true;
+    if (!availSizes.includes(it.size)) return false;
+    if (!availColors.includes(it.color)) return false;
+    return true;
+  });
+  updateCartBadge();
+
   await saveCatalogToCloud();
   renderShopProducts(); renderAdmin();
   toast(isNew ? `Added "${name}" to shop` : `Saved "${name}"`);
@@ -2286,43 +2412,57 @@ async function deleteShopProduct() {
   closeShopProductEditor();
 }
 
-/* Wire the product editor modal (once) */
-(function wireShopProductEditor() {
-  $('#peClose')?.addEventListener('click', closeShopProductEditor);
-  $('#peCancel')?.addEventListener('click', closeShopProductEditor);
-  $('#peSave')?.addEventListener('click', saveShopProduct);
-  $('#peDelete')?.addEventListener('click', deleteShopProduct);
-  $('#productModal')?.addEventListener('click', (e) => {
-    if (e.target.hasAttribute('data-pe-close')) closeShopProductEditor();
-  });
-  $('#peImageUrl')?.addEventListener('input', (e) => updateProductImagePreview(e.target.value.trim()));
-  $('#peImageFile')?.addEventListener('change', (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = ev => updateProductImagePreview(ev.target.result);
-    reader.readAsDataURL(file);
-  });
-  $('#peImageClear')?.addEventListener('click', () => {
-    $('#peImageUrl').value = ''; $('#peImageFile').value = '';
-    updateProductImagePreview('');
-  });
-  document.addEventListener('click', (e) => {
-    const trigger = e.target.closest('[data-edit-shop]');
-    if (trigger) { e.preventDefault(); openShopProductEditor(trigger.dataset.editShop); }
-    if (e.target.closest('#admAddShopProduct')) { e.preventDefault(); openShopProductEditor(null); }
-  });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !$('#productModal').classList.contains('hidden')) closeShopProductEditor();
-  });
-})();
+/* Wire modal controls */
+$('#peClose')?.addEventListener('click', closeShopProductEditor);
+$('#peCancel')?.addEventListener('click', closeShopProductEditor);
+$('#peSave')?.addEventListener('click', saveShopProduct);
+$('#peDelete')?.addEventListener('click', deleteShopProduct);
+$('#productModal')?.addEventListener('click', (e) => { if (e.target.hasAttribute('data-pe-close')) closeShopProductEditor(); });
+$('#peImageUrl')?.addEventListener('input', (e) => updateProductImagePreview(e.target.value.trim()));
+$('#peImageFile')?.addEventListener('change', (e) => {
+  const file = e.target.files[0]; if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => updateProductImagePreview(ev.target.result);
+  reader.readAsDataURL(file);
+});
+$('#peImageClear')?.addEventListener('click', () => {
+  $('#peImageUrl').value = ''; $('#peImageFile').value = '';
+  updateProductImagePreview('');
+});
+$('#peAddColor')?.addEventListener('click', () => {
+  const current = $$('[data-color-row]').map((_, i) => ({
+    name: $(`[data-pe-color-name="${i}"]`)?.value || '',
+    hex: $(`[data-pe-color-hex="${i}"]`)?.value || '#000000',
+    available: !!$(`[data-pe-color-avail="${i}"]`)?.checked
+  }));
+  current.push({ name: 'New color', hex: '#000000', available: true });
+  renderColorEditor(current);
+});
+document.addEventListener('click', (e) => {
+  const del = e.target.closest('[data-pe-color-del]');
+  if (del) {
+    const i = parseInt(del.dataset.peColorDel);
+    const current = $$('[data-color-row]').map((_, idx) => ({
+      name: $(`[data-pe-color-name="${idx}"]`)?.value || '',
+      hex: $(`[data-pe-color-hex="${idx}"]`)?.value || '#000000',
+      available: !!$(`[data-pe-color-avail="${idx}"]`)?.checked
+    }));
+    current.splice(i, 1);
+    renderColorEditor(current);
+  }
+  const trigger = e.target.closest('[data-edit-shop]');
+  if (trigger) { e.preventDefault(); openShopProductEditor(trigger.dataset.editShop); }
+  if (e.target.closest('#admAddShopProduct')) { e.preventDefault(); openShopProductEditor(null); }
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && !$('#productModal')?.classList.contains('hidden')) closeShopProductEditor();
+});
 
 /* ================================================================
-   ADMIN — PRINT TABLE
+   ADMIN PRINT TABLE
    ================================================================ */
 function renderAdminPrintTable() {
-  const body = $('#admPrintTableBody');
-  if (!body) return;
+  const body = $('#admPrintTableBody'); if (!body) return;
   body.innerHTML = PRINT_PRODUCTS.map(p => {
     const thumb = p.image ? `<img src="${esc(p.image)}" alt="" class="adm-thumb">` : `<div class="adm-thumb-ph">—</div>`;
     return `<tr data-print-id="${p.id}">
@@ -2347,8 +2487,7 @@ document.addEventListener('click', async e => {
   if (save) {
     const id = parseInt(save.dataset.prsave);
     const p = PRINT_PRODUCTS.find(x => x.id === id); if (!p) return;
-    const inputs = document.querySelectorAll(`[data-pid="${id}"]`);
-    inputs.forEach(inp => {
+    document.querySelectorAll(`[data-pid="${id}"]`).forEach(inp => {
       const field = inp.dataset.pf;
       if (inp.type === 'checkbox') p[field] = inp.checked;
       else if (inp.type === 'number') p[field] = parseFloat(inp.value) || 0;
@@ -2377,8 +2516,7 @@ document.addEventListener('click', async e => {
     const category = prompt('Category (e.g. Paper, Card, DTF):', 'Paper'); if (!category) return;
     const price = parseFloat(prompt('Price (number):', '1.00')); if (isNaN(price)) return toast('Invalid price', 'error');
     const unit = prompt('Unit — GHC or PS:', 'GHC').toUpperCase() === 'PS' ? 'PS' : 'GHC';
-    const newP = { id: nextPrintId++, name: name.trim(), category: category.trim(), price, unit, feeEnabled: false, feeMinQty: 12, feeAmount: 50, image: null };
-    PRINT_PRODUCTS.push(newP);
+    PRINT_PRODUCTS.push({ id: nextPrintId++, name: name.trim(), category: category.trim(), price, unit, feeEnabled: false, feeMinQty: 12, feeAmount: 50, image: null });
     await saveCatalogToCloud();
     renderAdminPrintTable(); renderPrintProducts();
     toast('Print product added');
@@ -2386,12 +2524,10 @@ document.addEventListener('click', async e => {
 });
 
 /* ================================================================
-   ADMIN — UPLOADED DOCS
+   ADMIN DOCS + ADMINS
    ================================================================ */
 async function renderAdminDocs() {
-  const wrap = $('#admDocsContainer');
-  const cnt = $('#admDocCount');
-  if (!wrap) return;
+  const wrap = $('#admDocsContainer'); const cnt = $('#admDocCount'); if (!wrap) return;
   try {
     const snap = await PRINT_REQUESTS_COL.orderBy('createdAt', 'desc').get();
     const withFiles = snap.docs.map(d => ({ ...d.data(), id: d.id })).filter(r => r.fileUrl);
@@ -2415,12 +2551,8 @@ async function renderAdminDocs() {
   }
 }
 
-/* ================================================================
-   ADMIN — ADMINS LIST
-   ================================================================ */
 async function renderAdminList() {
-  const body = $('#admAdminListBody');
-  if (!body) return;
+  const body = $('#admAdminListBody'); if (!body) return;
   body.innerHTML = `<tr><td colspan="3" class="p-4 text-center text-neutral-500">Loading…</td></tr>`;
   try {
     const snap = await db.collection('admins').get();
@@ -2468,7 +2600,7 @@ document.addEventListener('click', async e => {
 (function init() {
   const yr = $('#entryYear'); if (yr) yr.textContent = new Date().getFullYear();
   document.querySelectorAll('.jsYear').forEach(el => el.textContent = new Date().getFullYear());
-
+  migrateProducts();
   renderShopHero();
   renderShopProducts();
   updateCartBadge();
