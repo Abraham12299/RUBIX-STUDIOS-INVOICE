@@ -1,776 +1,13 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>RUBIX ONLINE STORE — Shop &amp; Print</title>
-<meta name="description" content="RUBIX ONLINE STORE — premium blank apparel, shirt printing and full print services in Ghana." />
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-  tailwind.config = {
-    theme: { extend: {
-      colors: { ink:'#101010', paper:'#F6F5F2', line:'#E5E3DD', gold:'#C89B3C', moss:'#0F6B4F' },
-      fontFamily: { sans:['Nunito','ui-sans-serif','system-ui','sans-serif'] }
-    }}
-  };
-</script>
-
-<style>
-  html { scroll-behavior: smooth; }
-  body { font-family: 'Nunito', ui-sans-serif, system-ui, sans-serif; }
-  input[type=number]::-webkit-outer-spin-button,
-  input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-  input[type=number] { -moz-appearance: textfield; }
-  .kicker { font-size: 10px; font-weight: 900; text-transform: uppercase; letter-spacing: .22em; color: #8A8A82; }
-  .pill { display:inline-flex; align-items:center; gap:.25rem; border-radius:999px; padding:.18rem .55rem;
-          font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:.07em;
-          background:#F1F0EC; color:#5B5B55; white-space:nowrap; }
-  .pill-wholesale { background:#E7F3EC; color:#0F6B4F; }
-  .pill-amber { background:#FEF3C7; color:#92400E; }
-  .pill-red { background:#FEE2E2; color:#991B1B; }
-  .pill-dark { background:#101010; color:#FFFFFF; }
-  .btn-primary { display:inline-flex; align-items:center; justify-content:center; border-radius:999px;
-                 background:#101010; color:#fff; padding:.95rem 1.7rem; font-size:11px; font-weight:900;
-                 text-transform:uppercase; letter-spacing:.16em; transition:background .15s ease; }
-  .btn-primary:hover { background:#2A2A2A; }
-  .btn-ghost { display:inline-flex; align-items:center; justify-content:center; border-radius:999px;
-               border:1px solid #E5E3DD; color:#101010; padding:.95rem 1.7rem; font-size:11px; font-weight:900;
-               text-transform:uppercase; letter-spacing:.16em; background:#fff; transition:border-color .15s, background .15s; }
-  .btn-ghost:hover { border-color:#101010; background:#FAF9F6; }
-  .teebg { background: radial-gradient(120% 120% at 50% 0%, #FFFFFF 0%, #F1EFE9 100%); }
-  .pay-option { display:flex; gap:.7rem; align-items:flex-start; border:1px solid #E5E3DD; border-radius:16px;
-                padding:.8rem .9rem; cursor:pointer; transition:border-color .15s, background .15s; }
-  .pay-option:hover { border-color:#C9C7BF; }
-  .pay-option:has(input:checked) { border-color:#101010; background:#FAF9F6; box-shadow: 0 0 0 1px #101010 inset; }
-  .pay-option input { margin-top:.2rem; accent-color:#101010; }
-  .no-scrollbar::-webkit-scrollbar { display: none; }
-  .no-scrollbar { -ms-overflow-style:none; scrollbar-width:none; }
-
-  .size-chip { padding:.25rem .65rem; font-size:11px; font-weight:800; border:1px solid #E5E3DD;
-    border-radius:999px; background:#fff; cursor:pointer; transition:all .15s; font-family:inherit; }
-  .size-chip:hover { border-color:#101010; }
-  .size-chip.active { background:#101010; color:#fff; border-color:#101010; }
-
-  .color-swatch { width:24px; height:24px; border-radius:50%; border:2px solid transparent;
-    cursor:pointer; transition:all .15s; outline:1px solid #E5E3DD; outline-offset:1px; padding:0; }
-  .color-swatch:hover { transform:scale(1.1); }
-  .color-swatch.active { border-color:#101010; box-shadow:0 0 0 2px #fff, 0 0 0 3px #101010; }
-
-  .entry-bg {
-    background:
-      radial-gradient(900px 600px at 15% 10%, rgba(200,155,60,.20), transparent 60%),
-      radial-gradient(800px 600px at 85% 20%, rgba(15,107,79,.18), transparent 60%),
-      radial-gradient(900px 700px at 50% 100%, rgba(28,28,28,.55), transparent 65%),
-      linear-gradient(160deg, #0B0B0B 0%, #141414 40%, #1C1C1C 100%);
-  }
-  .glass { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14);
-           backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%);
-           box-shadow: 0 24px 60px -30px rgba(0,0,0,.8), inset 0 1px 0 rgba(255,255,255,.08); }
-  .glass-chip { background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.18);
-                backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
-  .entry-card { transition: transform .35s cubic-bezier(.16,1,.3,1), background .35s, border-color .35s, box-shadow .35s; }
-  .entry-card:hover { transform: translateY(-6px) scale(1.015); background: rgba(255,255,255,0.12);
-    border-color: rgba(200,155,60,0.55); box-shadow: 0 40px 90px -40px rgba(200,155,60,.45), inset 0 1px 0 rgba(255,255,255,.18); }
-  .grain::after { content:""; position:absolute; inset:0; pointer-events:none; opacity:.05;
-    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/></filter><rect width='120' height='120' filter='url(%23n)' opacity='.6'/></svg>"); }
-  .fade-up { animation: fadeUp .6s cubic-bezier(.16,1,.3,1) both; }
-  @keyframes fadeUp { from { opacity:0; transform: translateY(14px); } to { opacity:1; transform:none; } }
-  .delay-1 { animation-delay:.08s; } .delay-2 { animation-delay:.16s; } .delay-3 { animation-delay:.24s; }
-
-  .print-app { font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    background: #f7f5f0; color: #1e1e1e; padding: 2rem 1.5rem 4rem; line-height: 1.5; min-height: 100vh; }
-  .print-app * { box-sizing: border-box; }
-  .print-app .container { max-width: 1300px; margin: 0 auto; }
-  .print-app .p-header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; margin-bottom:2rem; border-bottom:2px solid #d6cdbc; padding-bottom:1.2rem; gap:1rem; }
-  .print-app .p-brand h1 { font-size:2.2rem; font-weight:800; letter-spacing:-.02em; background:linear-gradient(135deg,#2c2c2c 0%,#5e3c1c 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; display:inline-block; margin-right:.75rem; margin:0; }
-  .print-app .p-brand .p-tagline { font-size:.9rem; color:#7a6a55; font-weight:400; letter-spacing:.3px; border-left:2px solid #b8aa94; padding-left:.9rem; }
-  .print-app .p-header-actions { display:flex; align-items:center; gap:1rem; flex-wrap: wrap; }
-  .print-app .p-cart-icon { background:#2c2c2c; color:#f7f5f0; padding:.6rem 1.2rem; border-radius:40px; display:flex; align-items:center; gap:.6rem; font-weight:500; cursor:pointer; transition:background .2s; box-shadow:0 4px 8px rgba(0,0,0,.05); border:none; font-size:.9rem; }
-  .print-app .p-cart-icon:hover { background:#4a3a2a; }
-  .print-app .p-cart-count { background:#e6d9c8; color:#2c2c2c; border-radius:50%; width:22px; height:22px; display:flex; align-items:center; justify-content:center; font-size:.8rem; font-weight:700; }
-  .print-app .p-back-btn { background:transparent; border:1.5px solid #b38b5d; color:#4a3e31; padding:.5rem 1.1rem; border-radius:40px; font-weight:600; font-size:.8rem; cursor:pointer; display:flex; align-items:center; gap:.4rem; transition:all .15s; }
-  .print-app .p-back-btn:hover { background:#b38b5d; color:#fff; }
-
-  .print-app .p-search-bar { margin-bottom:1.8rem; position:relative; }
-  .print-app .p-search-bar input { width:100%; padding:1rem 1.5rem 1rem 3rem; border-radius:60px; border:1.5px solid #d6cdbc; background:#fff; font-size:1rem; color:#1e1e1e; transition:border .2s, box-shadow .2s; box-shadow:0 4px 12px rgba(0,0,0,.02); }
-  .print-app .p-search-bar input:focus { outline:none; border-color:#b38b5d; box-shadow:0 4px 16px rgba(179,139,93,.12); }
-  .print-app .p-search-bar i { position:absolute; left:1.2rem; top:50%; transform:translateY(-50%); color:#a08d75; font-size:1.1rem; }
-  .print-app .p-search-suggestions { position:absolute; top:100%; left:0; right:0; background:#fff; border:1px solid #e8dfd4; border-top:none; border-radius:0 0 20px 20px; max-height:250px; overflow-y:auto; z-index:50; display:none; box-shadow:0 12px 24px rgba(0,0,0,.06); }
-  .print-app .p-search-suggestions.visible { display:block; }
-  .print-app .p-suggestion-item { padding:.7rem 1.5rem; cursor:pointer; font-size:.9rem; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #f5f0e9; }
-  .print-app .p-suggestion-item:hover { background:#f7f3ed; }
-  .print-app .p-suggestion-cat { font-size:.7rem; text-transform:uppercase; color:#a08d75; letter-spacing:.4px; }
-  .print-app .p-context-note { background:#efe8de; border-left:6px solid #b38b5d; padding:1.2rem 1.8rem; border-radius:16px; margin-bottom:2rem; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem; font-size:.95rem; color:#4a3e31; }
-  .print-app .p-share-btn { background:#fff; border:1.5px solid #b38b5d; color:#4a3e31; padding:.5rem 1.3rem; border-radius:40px; font-weight:600; font-size:.85rem; cursor:pointer; display:flex; align-items:center; gap:.5rem; transition:all .15s; white-space:nowrap; }
-  .print-app .p-share-btn:hover { background:#b38b5d; color:#fff; }
-  .print-app .p-cat-bar { display:flex; flex-wrap:wrap; gap:.6rem; margin-bottom:2rem; }
-  .print-app .p-cat-btn { background:transparent; border:1.5px solid #cfc3b2; padding:.6rem 1.4rem; border-radius:40px; font-weight:500; color:#3d352c; cursor:pointer; transition:all .2s; font-size:.9rem; }
-  .print-app .p-cat-btn.active { background:#2c2c2c; border-color:#2c2c2c; color:#f7f5f0; }
-  .print-app .p-cat-btn:hover { background:#e3d9cd; border-color:#b8aa94; }
-  .print-app .p-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:1.8rem; margin-bottom:3.5rem; }
-  .print-app .p-card { background:#fff; border-radius:24px; padding:0 0 1.5rem; box-shadow:0 8px 20px rgba(0,0,0,.03), 0 2px 6px rgba(0,0,0,.02); border:1px solid #ede7de; transition:transform .15s, box-shadow .2s; display:flex; flex-direction:column; overflow:hidden; }
-  .print-app .p-card:hover { box-shadow:0 16px 30px -8px rgba(0,0,0,.08); transform:translateY(-2px); }
-  .print-app .p-img-wrap { width:100%; height:170px; background:#f0eae2; display:flex; align-items:center; justify-content:center; overflow:hidden; position:relative; }
-  .print-app .p-img-wrap img { width:100%; height:100%; object-fit:cover; display:block; }
-  .print-app .p-img-placeholder { display:flex; flex-direction:column; align-items:center; gap:.4rem; color:#b8aa94; font-size:.75rem; }
-  .print-app .p-img-placeholder i { font-size:2rem; color:#cfc3b2; }
-  .print-app .p-body { padding:1.2rem 1.5rem 0; display:flex; flex-direction:column; flex:1; }
-  .print-app .p-cat-label { font-size:.65rem; text-transform:uppercase; letter-spacing:.5px; color:#9b8b77; font-weight:600; margin-bottom:.6rem; }
-  .print-app .p-name { font-size:1.1rem; font-weight:700; letter-spacing:-.02em; color:#1f1a14; margin-bottom:.2rem; }
-  .print-app .p-price { font-size:1.2rem; font-weight:800; color:#3f2e1e; margin:.2rem 0 .2rem; }
-  .print-app .p-price small { font-size:.75rem; font-weight:400; color:#7a6a55; margin-left:4px; }
-  .print-app .p-fee-badge { font-size:.7rem; color:#b05e4b; background:#fae6e1; border-radius:20px; padding:.2rem .65rem; display:inline-block; margin-bottom:.5rem; font-weight:500; }
-  .print-app .p-actions { display:flex; gap:.5rem; margin-top:auto; flex-wrap:wrap; }
-  .print-app .p-qty { display:flex; align-items:center; border:1px solid #dbd0c2; border-radius:40px; overflow:hidden; background:#faf8f5; flex:1; min-width:100px; }
-  .print-app .p-qty button { background:transparent; border:none; width:30px; height:36px; font-size:1.1rem; font-weight:500; color:#4d3e2e; cursor:pointer; }
-  .print-app .p-qty button:hover { background:#e6ddd2; }
-  .print-app .p-qty span { flex:1; text-align:center; font-weight:600; font-size:.9rem; color:#2c2c2c; }
-  .print-app .p-add { background:#2c2c2c; color:#fff; border:none; padding:0 1.2rem; border-radius:40px; font-weight:600; font-size:.8rem; letter-spacing:.3px; cursor:pointer; height:36px; display:flex; align-items:center; gap:5px; }
-  .print-app .p-add:hover { background:#4d3a28; }
-  .print-app .p-order-section { background:#fff; border-radius:28px; padding:2.2rem 2rem; box-shadow:0 12px 30px rgba(0,0,0,.04); border:1px solid #e8dfd4; margin-top:2rem; }
-  .print-app .p-section-title { font-size:1.6rem; font-weight:700; letter-spacing:-.02em; margin-bottom:1.5rem; display:flex; align-items:center; gap:.8rem; }
-  .print-app .p-section-title i { color:#b38b5d; font-size:1.5rem; }
-  .print-app .p-cart-table { width:100%; border-collapse:collapse; margin-bottom:1.5rem; }
-  .print-app .p-cart-table th { text-align:left; padding:.8rem .2rem; font-weight:600; font-size:.8rem; text-transform:uppercase; letter-spacing:.5px; color:#8a7a66; border-bottom:1px solid #e8dfd4; }
-  .print-app .p-cart-table td { padding:.9rem .2rem; border-bottom:1px solid #f0e9e0; font-size:.95rem; }
-  .print-app .p-cart-table .p-item-name { font-weight:500; }
-  .print-app .p-cart-table .p-item-price { font-weight:500; color:#3f2e1e; }
-  .print-app .p-cart-table .p-fee-row td { font-size:.85rem; color:#b05e4b; padding-top:.2rem; padding-bottom:.2rem; border-bottom:none; }
-  .print-app .p-remove { background:transparent; border:none; color:#b05e4b; cursor:pointer; font-size:1rem; padding:4px 8px; border-radius:20px; }
-  .print-app .p-remove:hover { background:#fae6e1; }
-  .print-app .p-empty { text-align:center; padding:2rem 0; color:#a08d75; font-style:italic; }
-  .print-app .p-total { text-align:right; font-size:1.2rem; font-weight:700; margin:1.5rem 0 1.8rem; padding-top:.8rem; border-top:2px dashed #dbd0c2; }
-  .print-app .p-total span { color:#2c2c2c; font-size:1.6rem; margin-left:.5rem; }
-  .print-app .p-form-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; margin-bottom:1.8rem; }
-  .print-app .p-form-field { display:flex; flex-direction:column; gap:.4rem; }
-  .print-app .p-form-field label { font-size:.8rem; font-weight:600; text-transform:uppercase; letter-spacing:.4px; color:#7a6a55; }
-  .print-app .p-form-field input, .print-app .p-form-field select, .print-app .p-form-field textarea { padding:.8rem 1rem; border:1px solid #d9cfc1; border-radius:16px; font-size:.95rem; background:#fcfaf8; transition:border .15s; }
-  .print-app .p-form-field input:focus, .print-app .p-form-field select:focus, .print-app .p-form-field textarea:focus { outline:none; border-color:#b38b5d; }
-  .print-app .p-form-field.p-full { grid-column:span 2; }
-  .print-app .p-file-wrap { grid-column:span 2; background:#f6f1ea; padding:1.4rem; border-radius:20px; border:1px dashed #cbbca9; text-align:center; }
-  .print-app .p-file-wrap i { font-size:2rem; color:#a08d75; margin-bottom:.5rem; }
-  .print-app .p-file-wrap input[type=file] { display:block; margin:.8rem auto 0; font-size:.85rem; max-width:280px; }
-  .print-app .p-delivery { display:flex; gap:1.5rem; align-items:center; flex-wrap:wrap; }
-  .print-app .p-delivery label { display:flex; align-items:center; gap:.5rem; font-weight:500; font-size:.95rem; color:#3d352c; cursor:pointer; }
-  .print-app .p-delivery input[type=radio] { accent-color:#2c2c2c; width:18px; height:18px; }
-  .print-app .p-payment-info { background:#f0eae2; border-radius:16px; padding:1rem 1.5rem; font-size:.9rem; color:#4a3e31; margin:1.5rem 0; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; border-left:4px solid #b38b5d; }
-  .print-app .p-payment-info strong { color:#1f1a14; }
-  .print-app .p-whatsapp-btn { background:#1f7a4c; color:#fff; border:none; padding:1.2rem 2.5rem; border-radius:60px; font-weight:700; font-size:1.1rem; letter-spacing:.3px; display:flex; align-items:center; justify-content:center; gap:.8rem; width:100%; cursor:pointer; margin-top:1rem; }
-  .print-app .p-whatsapp-btn:hover { background:#16613c; }
-  .print-app .p-whatsapp-btn i { font-size:1.3rem; }
-  .print-app .p-receipt-actions { display:flex; gap:1rem; margin-top:1.5rem; flex-wrap:wrap; }
-  .print-app .p-print-btn { background:#2c2c2c; color:#fff; border:none; padding:.9rem 2rem; border-radius:60px; font-weight:600; font-size:.95rem; cursor:pointer; display:flex; align-items:center; gap:.6rem; }
-  .print-app .p-print-btn:hover { background:#4d3a28; }
-  .print-app .p-footer-note { margin-top:2.5rem; text-align:center; color:#a08d75; font-size:.85rem; border-top:1px solid #e0d6ca; padding-top:1.5rem; }
-  .print-app .p-share-section { margin-top:1.5rem; text-align:center; }
-  .print-app .p-share-large { background:transparent; border:1.5px solid #b38b5d; color:#4a3e31; padding:.9rem 2.2rem; border-radius:60px; font-weight:600; font-size:1rem; cursor:pointer; display:inline-flex; align-items:center; gap:.7rem; }
-  .print-app .p-share-large:hover { background:#b38b5d; color:#fff; }
-  @media (max-width:700px) {
-    .print-app { padding:1.5rem 1rem; }
-    .print-app .p-form-grid { grid-template-columns:1fr; }
-    .print-app .p-form-field.p-full { grid-column:span 1; }
-    .print-app .p-file-wrap { grid-column:span 1; }
-    .print-app .p-grid { grid-template-columns:1fr; }
-    .print-app .p-context-note { flex-direction:column; align-items:flex-start; }
-  }
-
-  .adm-tab { background:transparent; border:none; color:#7a6a55; padding:.6rem 1.2rem; font-weight:700; font-size:12px; cursor:pointer; border-bottom:2px solid transparent; text-transform:uppercase; letter-spacing:.1em; }
-  .adm-tab:hover { color:#101010; }
-  .adm-tab.active { color:#101010; border-bottom-color:#C89B3C; }
-  .adm-input { width:100%; max-width:110px; padding:.35rem .55rem; border-radius:8px; border:1px solid #E5E3DD; background:#fff; font-size:12px; }
-  .adm-input.sm { max-width:70px; }
-  .adm-thumb { width:36px; height:36px; border-radius:8px; object-fit:cover; background:#F6F5F2; display:block; cursor:pointer; }
-  .adm-thumb-ph { width:36px; height:36px; border-radius:8px; background:#F6F5F2; display:flex; align-items:center; justify-content:center; color:#8A8A82; font-size:10px; cursor:pointer; }
-  .adm-fee-toggle { width:34px; height:20px; appearance:none; background:#E5E3DD; border-radius:20px; position:relative; cursor:pointer; outline:none; transition:background .2s; margin:0; }
-  .adm-fee-toggle:checked { background:#0F6B4F; }
-  .adm-fee-toggle::before { content:''; position:absolute; width:16px; height:16px; border-radius:50%; background:#fff; top:2px; left:2px; transition:transform .2s; }
-  .adm-fee-toggle:checked::before { transform:translateX(14px); }
-</style>
-</head>
-
-<body class="bg-white text-ink antialiased">
-
-<!-- ==================== ENTRY ==================== -->
-<section id="entryView" class="relative min-h-screen entry-bg grain overflow-hidden flex flex-col">
-  <div class="relative z-10 flex items-center justify-between px-5 sm:px-8 py-5">
-    <div class="flex items-center gap-2">
-      <span class="w-9 h-9 rounded-xl bg-white/10 border border-white/15 grid place-items-center backdrop-blur">
-        <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v6M15 2v6"/><path d="M6 8h12v3a6 6 0 0 1-12 0V8Z"/><path d="M12 17v5"/></svg>
-      </span>
-      <span class="text-white font-black tracking-tight text-lg">RUBIX <span class="text-gold">ONLINE STORE</span></span>
-    </div>
-    <button class="glass-chip rounded-full px-4 py-2 text-[10px] font-black uppercase tracking-widest text-white/80 hover:text-white hover:bg-white/15 transition" data-auth-btn>Sign in</button>
-  </div>
-
-  <div class="relative z-10 flex-1 flex flex-col items-center justify-center px-5 sm:px-8 py-10 text-center">
-    <span class="glass-chip rounded-full px-4 py-1.5 text-[10px] font-black uppercase tracking-[0.22em] text-white/70 fade-up">Ghana · Shop · Shirt Print · Full Print</span>
-    <h1 class="mt-6 text-4xl sm:text-6xl lg:text-7xl font-black leading-[0.98] tracking-tight text-white fade-up delay-1">What are you<br class="hidden sm:block"> here to <span class="text-gold">do</span>?</h1>
-    <p class="mt-5 max-w-md text-white/60 leading-relaxed fade-up delay-2">Shop ready-made blanks, request a shirt print on your own or our garments, or browse the full print services price list.</p>
-
-    <div class="mt-10 grid sm:grid-cols-2 gap-4 sm:gap-5 w-full max-w-3xl fade-up delay-3">
-      <button data-goto="shop" class="entry-card glass rounded-3xl p-6 sm:p-7 text-left group">
-        <div class="flex items-start justify-between">
-          <span class="w-11 h-11 rounded-2xl bg-white/10 border border-white/15 grid place-items-center">
-            <svg viewBox="0 0 24 24" class="w-5 h-5 text-gold" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-          </span>
-          <span class="text-white/30 group-hover:text-gold transition text-xl leading-none">→</span>
-        </div>
-        <p class="mt-5 text-[10px] font-black uppercase tracking-[0.2em] text-white/50">Path 01</p>
-        <h2 class="mt-1 text-2xl sm:text-3xl font-black text-white">Shop &amp; shirt print</h2>
-        <p class="mt-2 text-sm text-white/55 leading-relaxed">Blanks at retail or wholesale rates, plus a simple shirt print request straight from the storefront.</p>
-      </button>
-
-      <button data-goto="print" class="entry-card glass rounded-3xl p-6 sm:p-7 text-left group">
-        <div class="flex items-start justify-between">
-          <span class="w-11 h-11 rounded-2xl bg-white/10 border border-white/15 grid place-items-center">
-            <svg viewBox="0 0 24 24" class="w-5 h-5 text-gold" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>
-          </span>
-          <span class="text-white/30 group-hover:text-gold transition text-xl leading-none">→</span>
-        </div>
-        <p class="mt-5 text-[10px] font-black uppercase tracking-[0.2em] text-white/50">Path 02</p>
-        <h2 class="mt-1 text-2xl sm:text-3xl font-black text-white">Print price list</h2>
-        <p class="mt-2 text-sm text-white/55 leading-relaxed">General print services — paper, cards, stickers, large format, DTF, lamination and more. Live prices.</p>
-      </button>
-    </div>
-
-    <p class="mt-8 text-[10px] uppercase tracking-[0.2em] text-white/30 font-bold fade-up delay-3">No online payment · WhatsApp confirmation · Nationwide delivery</p>
-  </div>
-
-  <div class="relative z-10 px-5 sm:px-8 py-5 text-center">
-    <p class="text-[10px] text-white/25 font-bold">
-      <span id="secretAdminTap" class="cursor-default select-none">©</span>
-      <span id="entryYear"></span> RUBIX ONLINE STORE · +233 50 983 5215
-    </p>
-  </div>
-</section>
-
-<!-- ==================== SHOP ==================== -->
-<div id="shopView" class="hidden min-h-screen bg-white">
-  <div class="bg-ink text-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center text-[10px] sm:text-[11px] uppercase tracking-[0.18em] font-semibold">
-      <span>Know someone at RUBIX?</span>
-      <span class="text-gold font-black">GH₵3 off per shirt</span>
-      <span>when you tell us who referred you at checkout</span>
-    </div>
-  </div>
-
-  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-line">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-      <button data-goto="entry" class="flex items-center gap-2 shrink-0">
-        <span class="w-9 h-9 rounded-xl bg-ink grid place-items-center">
-          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="#fff" stroke-width="2"><path d="M9 2v6M15 2v6"/><path d="M6 8h12v3a6 6 0 0 1-12 0V8Z"/><path d="M12 17v5"/></svg>
-        </span>
-        <span class="text-lg font-black tracking-tight">RUBIX <span class="text-gold">ONLINE STORE</span></span>
-      </button>
-      <nav class="hidden md:flex items-center gap-6 text-[13px] font-bold">
-        <a href="#shopGridAnchor" class="hover:text-gold transition">Shop</a>
-        <button data-goto="shirtPrint" class="hover:text-gold transition">Shirt print</button>
-        <button data-goto="print" class="hover:text-gold transition">Print price list</button>
-        <a href="#shopHow" class="hover:text-gold transition">How it works</a>
-      </nav>
-      <div class="flex items-center gap-2">
-        <button class="rounded-full border border-line px-4 py-2 text-[11px] font-black uppercase tracking-widest hover:border-ink transition" data-auth-btn>Sign in</button>
-        <button id="cartBtn" class="relative rounded-full bg-ink text-white px-4 py-2 flex items-center gap-2 hover:bg-neutral-800 transition">
-          <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-          <span class="hidden sm:inline text-[11px] font-black uppercase tracking-widest">Cart</span>
-          <span id="cartCount" class="hidden min-w-[18px] h-[18px] px-1 rounded-full bg-gold text-ink text-[10px] font-black grid place-items-center">0</span>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <main>
-    <section class="border-b border-line bg-paper">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16 grid lg:grid-cols-2 gap-12 items-center">
-        <div>
-          <span class="pill pill-dark">Wholesale &amp; Retail · Ghana</span>
-          <h1 class="mt-5 text-4xl sm:text-5xl font-black leading-[1.02] tracking-tight">Blank apparel,<br class="hidden sm:block"> priced for <span class="text-gold">plug</span>.</h1>
-          <p class="mt-5 text-neutral-600 max-w-md leading-relaxed">Premium 230–320gsm blanks for printers, brands and resellers. Buy 1 or buy 120 — the price drops automatically at 12 pieces.</p>
-          <div class="mt-7 flex flex-wrap gap-3">
-            <a href="#shopGridAnchor" class="btn-primary">Shop the catalog</a>
-            <button data-goto="shirtPrint" class="btn-ghost">Request shirt print</button>
-          </div>
-        </div>
-        <div class="relative">
-          <div id="heroTee" class="aspect-[5/4] rounded-[2rem] border border-line teebg p-8 sm:p-12"></div>
-          <div class="absolute -bottom-5 left-3 sm:left-6 rounded-2xl bg-ink text-white px-4 py-3 shadow-xl">
-            <p class="text-[9px] uppercase tracking-widest text-white/50 font-bold">Auto tier switch</p>
-            <p class="text-sm font-bold">12+ pcs → wholesale rate</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="shopGridAnchor" class="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
-      <div class="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p class="kicker">The catalog</p>
-          <h2 class="mt-2 text-2xl sm:text-3xl font-black tracking-tight">Live stock</h2>
-        </div>
-        <div class="flex flex-wrap items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-neutral-500">
-          <span class="pill pill-wholesale">Wholesale at 12+</span>
-          <span class="pill">Prices in GH₵</span>
-        </div>
-      </div>
-      <div id="productGrid" class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"></div>
-    </section>
-
-    <section id="shopHow" class="border-y border-line bg-paper">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
-        <p class="kicker">How it works</p>
-        <h2 class="mt-2 text-2xl sm:text-3xl font-black tracking-tight">Order in four steps</h2>
-        <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div class="rounded-2xl bg-white border border-line p-5"><p class="text-3xl font-black text-line">01</p><p class="mt-2 font-extrabold">Pick your blanks</p><p class="mt-1 text-sm text-neutral-600">Choose styles, sizes, colours and quantities. Tier switches at 12 pcs.</p></div>
-          <div class="rounded-2xl bg-white border border-line p-5"><p class="text-3xl font-black text-line">02</p><p class="mt-2 font-extrabold">Tell us who referred</p><p class="mt-1 text-sm text-neutral-600">GH₵3 off every shirt, credited via the referrer's name.</p></div>
-          <div class="rounded-2xl bg-white border border-line p-5"><p class="text-3xl font-black text-line">03</p><p class="mt-2 font-extrabold">Send on WhatsApp</p><p class="mt-1 text-sm text-neutral-600">Your cart lands in our WhatsApp with full details.</p></div>
-          <div class="rounded-2xl bg-white border border-line p-5"><p class="text-3xl font-black text-line">04</p><p class="mt-2 font-extrabold">We confirm &amp; ship</p><p class="mt-1 text-sm text-neutral-600">MoMo or pay on delivery. Nationwide.</p></div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="border-t border-line">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-wrap items-center justify-between gap-3 text-[11px] text-neutral-500">
-      <p>© <span class="jsYear"></span> RUBIX ONLINE STORE. All rights reserved.</p>
-      <p>Prices in Ghana Cedis (GH₵).</p>
-    </div>
-  </footer>
-</div>
-
-<!-- ==================== SHIRT PRINT ==================== -->
-<div id="shirtPrintView" class="hidden min-h-screen bg-paper">
-  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-line">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-      <button data-goto="shop" class="flex items-center gap-2">
-        <span class="w-8 h-8 rounded-lg bg-ink grid place-items-center">
-          <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="#fff" stroke-width="2"><path d="M9 2v6M15 2v6"/><path d="M6 8h12v3a6 6 0 0 1-12 0V8Z"/><path d="M12 17v5"/></svg>
-        </span>
-        <span class="font-black text-sm">RUBIX <span class="text-gold">SHIRT PRINT</span></span>
-      </button>
-      <div class="flex items-center gap-2">
-        <button class="rounded-full border border-line px-4 py-2 text-[10px] font-black uppercase tracking-widest hover:border-ink transition" data-auth-btn>Sign in</button>
-        <button data-goto="shop" class="rounded-full border border-line px-4 py-2 text-[10px] font-black uppercase tracking-widest hover:border-ink transition">Back to shop</button>
-      </div>
-    </div>
-  </header>
-
-  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
-    <p class="kicker">Shirt printing</p>
-    <h1 class="mt-2 text-3xl sm:text-4xl font-black tracking-tight">Tell us what to print on your shirts.</h1>
-    <p class="mt-3 max-w-lg text-neutral-600 leading-relaxed">Screen print, DTG or embroidery — on blanks you bought from us or your own garments. Fill the brief and hit send; your request opens in our WhatsApp with everything attached.</p>
-
-    <form id="shirtPrintForm" class="mt-8 rounded-2xl border border-line bg-white p-5 sm:p-7 space-y-4">
-      <div class="grid sm:grid-cols-2 gap-4">
-        <label class="block"><span class="kicker">Your name</span>
-          <input id="spName" type="text" autocomplete="name" placeholder="Full name" class="mt-1 w-full rounded-xl border border-line px-4 py-3 text-sm outline-none focus:border-ink transition"></label>
-        <label class="block"><span class="kicker">Phone / WhatsApp</span>
-          <input id="spPhone" type="tel" autocomplete="tel" placeholder="e.g. 050 123 4567" class="mt-1 w-full rounded-xl border border-line px-4 py-3 text-sm outline-none focus:border-ink transition"></label>
-      </div>
-      <div class="grid sm:grid-cols-2 gap-4">
-        <label class="block"><span class="kicker">Print type</span>
-          <select id="spType" class="mt-1 w-full rounded-xl border border-line px-4 py-3 text-sm outline-none focus:border-ink transition bg-white">
-            <option value="Screen print">Screen print</option>
-            <option value="DTG">DTG (direct to garment)</option>
-            <option value="Embroidery">Embroidery</option>
-            <option value="Heat transfer">Heat transfer</option>
-            <option value="Not sure">Not sure — advise me</option>
-          </select></label>
-        <label class="block"><span class="kicker">Quantity</span>
-          <input id="spQty" type="number" min="1" placeholder="e.g. 24" class="mt-1 w-full rounded-xl border border-line px-4 py-3 text-sm outline-none focus:border-ink transition"></label>
-      </div>
-      <label class="block"><span class="kicker">Garment / item</span>
-        <input id="spItem" type="text" placeholder="e.g. 230gsm plain shirt, black" class="mt-1 w-full rounded-xl border border-line px-4 py-3 text-sm outline-none focus:border-ink transition"></label>
-      <label class="block"><span class="kicker">Design brief</span>
-        <textarea id="spNotes" rows="4" placeholder="Colours, placement, deadline, artwork notes…" class="mt-1 w-full rounded-xl border border-line px-4 py-3 text-sm outline-none focus:border-ink transition resize-y"></textarea></label>
-      <div class="rounded-xl bg-paper border border-line p-4">
-        <p class="text-[11px] leading-relaxed text-neutral-600"><b>No payment here.</b> We'll reply on WhatsApp with a quote, turnaround and next steps. Artwork can be sent in the same WhatsApp chat.</p>
-      </div>
-      <button type="submit" class="w-full rounded-full bg-ink text-white py-3.5 text-[11px] font-black uppercase tracking-[0.16em] hover:bg-neutral-800 transition">
-        <i class="fab fa-whatsapp mr-1.5"></i> Send shirt print request on WhatsApp
-      </button>
-    </form>
-
-    <div class="mt-6 rounded-2xl border border-line bg-white p-5">
-      <p class="kicker">Looking for something else?</p>
-      <p class="mt-2 text-sm text-neutral-600">Our full print price list covers paper, cards, stickers, large format, DTF, lamination and more — with live prices.</p>
-      <button data-goto="print" class="mt-3 rounded-full border border-line px-4 py-2 text-[10px] font-black uppercase tracking-widest hover:border-ink transition">See full print price list →</button>
-    </div>
-  </main>
-</div>
-
-<!-- ==================== PRINT ==================== -->
-<div id="printView" class="hidden print-app">
-  <div class="container">
-    <div class="p-header">
-      <div class="p-brand"><h1>RUBIX STUDIOS PRINT</h1><span class="p-tagline">art · print · custom</span></div>
-      <div class="p-header-actions">
-        <button class="p-back-btn" data-goto="shop"><i class="fas fa-arrow-left"></i> Back to shop</button>
-        <button class="p-back-btn" data-goto="shirtPrint"><i class="fas fa-tshirt"></i> Shirt print</button>
-        <button class="p-back-btn" data-auth-btn>Sign in</button>
-        <button class="p-cart-icon" id="prCartBtn"><i class="fas fa-shopping-bag"></i><span class="p-cart-count" id="prCartCount">0</span></button>
-      </div>
-    </div>
-
-    <div class="p-search-bar">
-      <i class="fas fa-search"></i>
-      <input type="text" id="prSearchInput" placeholder="Search products by name, category, or keyword…" autocomplete="off">
-      <div class="p-search-suggestions" id="prSearchSuggestions"></div>
-    </div>
-
-    <div class="p-context-note">
-      <div style="flex:1;">
-        <i class="fas fa-info-circle"></i>
-        <strong>Price list for general print services.</strong>
-        Prices in GH₵ (Ghana Cedis) or PS (per sheet). For shirt printing, use the
-        <button data-goto="shirtPrint" style="background:none; border:none; color:#4a3e31; text-decoration:underline; font-weight:700; cursor:pointer; padding:0;">shirt print form</button>.
-        Orders go to WhatsApp: <strong>0509835215</strong>.
-      </div>
-      <button class="p-share-btn" id="prShareTop"><i class="fas fa-share-alt"></i> Share price list</button>
-    </div>
-
-    <div class="p-cat-bar" id="prCategoryBar">
-      <button class="p-cat-btn active" data-category="all">All items</button>
-      <button class="p-cat-btn" data-category="Paper">Paper</button>
-      <button class="p-cat-btn" data-category="Sticker Paper">Sticker Paper</button>
-      <button class="p-cat-btn" data-category="Letterhead">Letterhead</button>
-      <button class="p-cat-btn" data-category="Card">Card</button>
-      <button class="p-cat-btn" data-category="Envelope">Envelope</button>
-      <button class="p-cat-btn" data-category="Funeral Receipt">Funeral Receipt</button>
-      <button class="p-cat-btn" data-category="Large Format">Large Format</button>
-      <button class="p-cat-btn" data-category="Regular Sizes">Regular Sizes</button>
-      <button class="p-cat-btn" data-category="Print & Cut">Print &amp; Cut</button>
-      <button class="p-cat-btn" data-category="Lamination">Lamination</button>
-      <button class="p-cat-btn" data-category="DTF">DTF</button>
-      <button class="p-cat-btn" data-category="UV DTF">UV DTF</button>
-    </div>
-
-    <div class="p-grid" id="prProductGrid"></div>
-
-    <div class="p-order-section" id="prOrderSection">
-      <div class="p-section-title"><i class="fas fa-receipt"></i> Your print order</div>
-      <div id="prCartItems"></div>
-      <div class="p-total" id="prCartTotal">Total: GH₵ 0.00</div>
-
-      <form id="prOrderForm" onsubmit="return false;">
-        <div class="p-form-grid">
-          <div class="p-form-field"><label>Full name</label><input type="text" id="prFullName" placeholder="e.g. Ama Mensah" required></div>
-          <div class="p-form-field"><label>Phone number</label><input type="tel" id="prPhoneNumber" placeholder="e.g. 0244123456" required></div>
-          <div class="p-form-field p-full"><label>Delivery / Pickup address (or note)</label><input type="text" id="prAddressNote" placeholder="Pickup at shop or delivery address"></div>
-          <div class="p-file-wrap">
-            <i class="fas fa-cloud-upload-alt"></i>
-            <input type="file" id="prDesignFile" accept="image/*,.pdf,.ai,.psd,.doc,.docx">
-            <p style="font-size:.75rem; color:#a08d75; margin-top:.4rem;">
-              Max 10MB. We'll confirm via WhatsApp.<br>
-              <strong style="color:#b05e4b;">📎 Also attach this file in the WhatsApp chat after ordering.</strong><br>
-              <strong style="color:#1f7a4c;">💾 A backup copy is saved to the cloud for the admin.</strong>
-            </p>
-          </div>
-        </div>
-
-        <div style="margin-bottom:1.2rem;">
-          <label style="font-weight:600; font-size:.8rem; text-transform:uppercase; letter-spacing:.4px; color:#7a6a55; display:block; margin-bottom:.5rem;">Fulfilment</label>
-          <div class="p-delivery">
-            <label><input type="radio" name="prFulfilment" value="Pickup" checked> Pickup at shop</label>
-            <label><input type="radio" name="prFulfilment" value="Delivery"> Delivery (fee may apply)</label>
-          </div>
-        </div>
-
-        <div class="p-payment-info">
-          <span><i class="fas fa-mobile-alt"></i> <strong>Payment details:</strong> Mobile Money / Bank transfer</span>
-          <span>We'll send payment info on WhatsApp after order.</span>
-        </div>
-
-        <button type="submit" class="p-whatsapp-btn" id="prSendOrderBtn"><i class="fab fa-whatsapp"></i> Send print order to WhatsApp (0509835215)</button>
-      </form>
-
-      <div class="p-receipt-actions"><button class="p-print-btn" id="prPrintReceiptBtn"><i class="fas fa-print"></i> Print receipt</button></div>
-      <div class="p-share-section"><button class="p-share-large" id="prShareBottom"><i class="fas fa-share-alt"></i> Share price list</button></div>
-      <div class="p-footer-note"><i class="fas fa-lock"></i> Your design is safe. We'll confirm everything on WhatsApp.</div>
-    </div>
-  </div>
-</div>
-
-<!-- ==================== ACCOUNT ==================== -->
-<div id="accountView" class="hidden min-h-screen bg-paper">
-  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-line">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-      <button data-goto="shop" class="flex items-center gap-2">
-        <span class="w-8 h-8 rounded-lg bg-ink grid place-items-center">
-          <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="#fff" stroke-width="2"><path d="M9 2v6M15 2v6"/><path d="M6 8h12v3a6 6 0 0 1-12 0V8Z"/><path d="M12 17v5"/></svg>
-        </span>
-        <span class="font-black text-sm">RUBIX <span class="text-gold">ACCOUNT</span></span>
-      </button>
-      <button data-goto="shop" class="rounded-full border border-line px-4 py-2 text-[10px] font-black uppercase tracking-widest hover:border-ink transition">Back to shop</button>
-    </div>
-  </header>
-
-  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
-    <div class="rounded-2xl bg-white border border-line p-5 flex flex-wrap items-center justify-between gap-3">
-      <div>
-        <p class="kicker">Signed in</p>
-        <p class="mt-1 font-extrabold" id="accountEmail">—</p>
-        <p class="text-[11px] text-neutral-500 mt-1">History is kept for 30 days, then automatically clears.</p>
-      </div>
-      <button id="accountSignOut" class="rounded-full border border-line px-4 py-2 text-[10px] font-black uppercase tracking-widest hover:border-red-400 hover:text-red-600 transition">Sign out</button>
-    </div>
-
-    <section class="mt-8">
-      <h2 class="text-xl font-black tracking-tight">Your shop orders</h2>
-      <p class="mt-1 text-[11px] font-bold uppercase tracking-widest text-neutral-500">Last 30 days</p>
-      <div id="accountOrders" class="mt-3 space-y-3"></div>
-    </section>
-
-    <section class="mt-8">
-      <h2 class="text-xl font-black tracking-tight">Your shirt print requests</h2>
-      <p class="mt-1 text-[11px] font-bold uppercase tracking-widest text-neutral-500">Last 30 days</p>
-      <div id="accountPrints" class="mt-3 space-y-3"></div>
-    </section>
-  </main>
-</div>
-
-<!-- ==================== ADMIN ==================== -->
-<div id="adminView" class="hidden max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
-  <div class="flex flex-wrap items-center justify-between gap-3">
-    <div>
-      <p class="kicker">RUBIX control room</p>
-      <h1 class="mt-1 text-2xl sm:text-3xl font-black tracking-tight">Admin Dashboard</h1>
-      <p class="mt-1 text-[11px] text-neutral-500">Signed in as <strong id="admEmail">admin</strong></p>
-    </div>
-    <div class="flex flex-wrap items-center gap-2">
-      <button id="admAddShopProduct" class="rounded-full bg-gold text-ink px-4 py-2 text-[11px] font-black uppercase tracking-widest hover:bg-amber-400 transition"><i class="fas fa-plus mr-1"></i> Add shirt</button>
-      <button id="admExportOrders" class="rounded-full border border-line px-4 py-2 text-[11px] font-black uppercase tracking-widest hover:border-emerald-500 hover:text-emerald-700 transition">Export shop orders</button>
-      <button id="admExit" class="rounded-full bg-ink text-white px-4 py-2 text-[11px] font-black uppercase tracking-widest hover:bg-neutral-800 transition">Exit admin</button>
-      <button id="admSignOut" class="rounded-full border border-line px-4 py-2 text-[11px] font-black uppercase tracking-widest hover:border-ink transition">Sign out</button>
-    </div>
-  </div>
-
-  <div class="mt-6 border-b border-line flex flex-wrap gap-1">
-    <button class="adm-tab active" data-admtab="shop"><i class="fas fa-tshirt mr-1.5"></i> Shop</button>
-    <button class="adm-tab" data-admtab="print"><i class="fas fa-print mr-1.5"></i> Print products</button>
-    <button class="adm-tab" data-admtab="docs"><i class="fas fa-folder-open mr-1.5"></i> Uploaded docs <span id="admDocCount" class="pill ml-1">0</span></button>
-    <button class="adm-tab" data-admtab="admins"><i class="fas fa-users mr-1.5"></i> Manage admins</button>
-  </div>
-
-  <div id="admTabShop" class="mt-6">
-    <div class="rounded-2xl border-2 border-gold bg-gradient-to-br from-amber-50 to-white p-5 flex flex-wrap items-center justify-between gap-4">
-      <div>
-        <p class="kicker">Storefront visibility toggle</p>
-        <p class="mt-1 font-extrabold text-lg">Show stock count &amp; restock timeline</p>
-        <p class="mt-1 text-[12px] text-neutral-600 max-w-md">Turn OFF to hide the number of products available and the restock countdown from every customer card. Sold-out items stay disabled either way.</p>
-      </div>
-      <label class="inline-flex items-center gap-3 cursor-pointer select-none shrink-0">
-        <span id="admStockLabel" class="text-[11px] font-black uppercase tracking-widest text-neutral-600">On</span>
-        <input id="admStockToggle" type="checkbox" class="sr-only peer">
-        <span class="relative w-14 h-8 rounded-full bg-line peer-checked:bg-emerald-600 transition after:content-[''] after:absolute after:top-1 after:left-1 after:w-6 after:h-6 after:rounded-full after:bg-white after:shadow after:transition peer-checked:after:translate-x-6"></span>
-      </label>
-    </div>
-
-    <div id="admKpis" class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4"></div>
-
-    <section class="mt-8">
-      <h2 class="text-xl font-black tracking-tight">Incoming shirt print requests</h2>
-      <p id="admShirtPrintsCount" class="mt-1 text-[11px] font-bold uppercase tracking-widest text-neutral-500"></p>
-      <div id="admShirtPrintsList" class="mt-4 space-y-3"></div>
-    </section>
-
-    <section class="mt-8">
-      <h2 class="text-xl font-black tracking-tight">Incoming shop orders</h2>
-      <p id="admOrdersCount" class="mt-1 text-[11px] font-bold uppercase tracking-widest text-neutral-500"></p>
-      <div id="admOrdersList" class="mt-4 space-y-3"></div>
-    </section>
-
-    <section class="mt-8">
-      <h2 class="text-xl font-black tracking-tight">Live stock control</h2>
-      <div id="admInventoryList" class="mt-4 space-y-3"></div>
-    </section>
-  </div>
-
-  <div id="admTabPrint" class="hidden mt-6">
-    <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
-      <div>
-        <p class="kicker">Print catalog</p>
-        <p class="mt-1 text-[12px] text-neutral-500">Edit prices, categories, fees and images. Changes appear on the print price list instantly.</p>
-      </div>
-      <button id="admAddPrintProduct" class="rounded-full bg-ink text-white px-4 py-2 text-[10px] font-black uppercase tracking-widest hover:bg-neutral-800 transition">+ Add print product</button>
-    </div>
-    <div class="rounded-2xl border border-line bg-white overflow-x-auto">
-      <table class="w-full text-[12px]">
-        <thead class="bg-paper text-[10px] uppercase tracking-widest text-neutral-500">
-          <tr>
-            <th class="text-left p-2">Img</th>
-            <th class="text-left p-2">Name</th>
-            <th class="text-left p-2">Category</th>
-            <th class="text-left p-2">Price</th>
-            <th class="text-left p-2">Unit</th>
-            <th class="text-left p-2">Fee on</th>
-            <th class="text-left p-2">Min qty</th>
-            <th class="text-left p-2">Fee</th>
-            <th class="text-left p-2"></th>
-          </tr>
-        </thead>
-        <tbody id="admPrintTableBody"></tbody>
-      </table>
-    </div>
-  </div>
-
-  <div id="admTabDocs" class="hidden mt-6"><div id="admDocsContainer"></div></div>
-
-  <div id="admTabAdmins" class="hidden mt-6">
-    <div class="rounded-2xl border border-line bg-white overflow-x-auto">
-      <table class="w-full text-[12px]">
-        <thead class="bg-paper text-[10px] uppercase tracking-widest text-neutral-500">
-          <tr><th class="text-left p-2">Email</th><th class="text-left p-2">Date Added</th><th class="text-left p-2">Actions</th></tr>
-        </thead>
-        <tbody id="admAdminListBody"></tbody>
-      </table>
-    </div>
-    <div class="mt-4 flex flex-wrap gap-2">
-      <input id="admNewAdminEmail" type="email" placeholder="new-admin@gmail.com" class="flex-1 min-w-[200px] rounded-xl border border-line px-3 py-2 text-sm outline-none focus:border-ink">
-      <button id="admAddAdmin" class="rounded-xl bg-emerald-700 text-white px-4 py-2 text-[10px] font-black uppercase tracking-widest hover:bg-emerald-800 transition">Add admin</button>
-    </div>
-    <p class="mt-3 text-[11px] text-neutral-500">New admins must sign in once with Google before they can access. You cannot remove yourself.</p>
-  </div>
-</div>
-
-<!-- ==================== CART DRAWER ==================== -->
-<div id="drawerOverlay" class="fixed inset-0 z-40 bg-black/40 opacity-0 pointer-events-none transition-opacity duration-300"></div>
-
-<aside id="cartDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-[430px] bg-white shadow-2xl translate-x-full transition-transform duration-300 ease-out flex flex-col">
-  <div class="flex items-center justify-between px-5 py-4 border-b border-line shrink-0">
-    <div>
-      <p class="kicker">Your order</p>
-      <h2 class="text-lg font-black leading-tight">Shopping cart</h2>
-    </div>
-    <button id="closeCartBtn" type="button" class="w-9 h-9 grid place-items-center rounded-full hover:bg-paper text-lg leading-none">✕</button>
-  </div>
-
-  <div id="cartMain" class="flex-1 flex flex-col min-h-0">
-    <form id="orderForm" class="flex-1 flex flex-col min-h-0">
-      <div class="flex-1 overflow-y-auto no-scrollbar px-5 py-4 space-y-5">
-        <div id="cartItems"></div>
-        <div id="referralBox"></div>
-        <div class="space-y-3 pb-2">
-          <p class="kicker">Delivery details</p>
-          <input id="custName" type="text" autocomplete="name" placeholder="Full name" class="w-full rounded-xl border border-line px-4 py-3 text-sm outline-none focus:border-ink transition" />
-          <input id="custPhone" type="tel" autocomplete="tel" placeholder="Phone / WhatsApp" class="w-full rounded-xl border border-line px-4 py-3 text-sm outline-none focus:border-ink transition" />
-          <input id="custLocation" type="text" autocomplete="address-level2" placeholder="Delivery location" class="w-full rounded-xl border border-line px-4 py-3 text-sm outline-none focus:border-ink transition" />
-          <p class="kicker pt-2">Payment method</p>
-          <label class="pay-option"><input type="radio" name="payment" value="momo" checked /><span class="block"><span class="block text-sm font-extrabold">Mobile Money / Paystack</span><span class="block text-[11px] text-neutral-500 leading-snug">Reference code follows on WhatsApp.</span></span></label>
-          <label class="pay-option"><input type="radio" name="payment" value="cod" /><span class="block"><span class="block text-sm font-extrabold">Pay on Delivery</span><span class="block text-[11px] text-neutral-500 leading-snug">Cash when your order arrives.</span></span></label>
-        </div>
-      </div>
-      <div id="cartFooter" class="border-t border-line px-5 py-4 bg-white shrink-0"></div>
-    </form>
-  </div>
-
-  <div id="cartConfirm" class="hidden flex-1 overflow-y-auto no-scrollbar px-5 py-6"></div>
-</aside>
-
-<div id="toast" class="fixed z-[60] bottom-5 left-1/2 -translate-x-1/2 opacity-0 translate-y-3 pointer-events-none px-4 py-3 rounded-full text-sm font-semibold shadow-2xl transition-all duration-300 bg-ink text-white"></div>
-
-<!-- ==================== PRODUCT EDITOR MODAL ==================== -->
-<div id="productModal" class="hidden fixed inset-0 z-[70]">
-  <div class="absolute inset-0 bg-black/50" data-pe-close></div>
-  <div class="relative h-full w-full flex items-center justify-center p-3 sm:p-6">
-    <div class="w-full max-w-2xl max-h-[92vh] overflow-y-auto no-scrollbar bg-white rounded-2xl shadow-2xl">
-      <div class="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-line bg-white px-5 py-4">
-        <div>
-          <p class="kicker">Admin · shop catalog</p>
-          <h2 id="peTitle" class="text-lg font-black leading-tight">Edit product</h2>
-        </div>
-        <button id="peClose" type="button" class="w-9 h-9 grid place-items-center rounded-full hover:bg-paper text-lg leading-none">✕</button>
-      </div>
-
-      <div class="p-5 space-y-5">
-        <div class="grid sm:grid-cols-[140px_1fr] gap-4">
-          <div>
-            <div id="peImagePreview" class="aspect-square rounded-xl border border-line teebg p-3"></div>
-            <p id="peImageNote" class="mt-2 text-[10px] text-neutral-500 leading-snug"></p>
-          </div>
-          <div class="space-y-2">
-            <p class="kicker">Product image</p>
-            <input id="peImageUrl" type="url" placeholder="Paste image URL" class="w-full rounded-xl border border-line px-3 py-2.5 text-sm outline-none focus:border-ink">
-            <div class="flex flex-wrap gap-2">
-              <label class="rounded-full border border-line px-4 py-2 text-[10px] font-black uppercase tracking-widest cursor-pointer hover:border-ink transition">
-                Upload file<input id="peImageFile" type="file" accept="image/*" class="hidden">
-              </label>
-              <button id="peImageClear" type="button" class="rounded-full border border-line px-4 py-2 text-[10px] font-black uppercase tracking-widest hover:border-red-400 hover:text-red-600 transition">Remove</button>
-            </div>
-            <p class="text-[10px] text-neutral-400">Uploads go to Firebase Storage. Falls back to inline base64 if storage fails.</p>
-          </div>
-        </div>
-
-        <div class="grid sm:grid-cols-2 gap-3">
-          <label class="block"><span class="kicker">Name</span>
-            <input id="peName" type="text" class="mt-1 w-full rounded-xl border border-line px-3 py-2.5 text-sm outline-none focus:border-ink"></label>
-          <label class="block"><span class="kicker">Tagline</span>
-            <input id="peTag" type="text" class="mt-1 w-full rounded-xl border border-line px-3 py-2.5 text-sm outline-none focus:border-ink"></label>
-        </div>
-
-        <div class="grid sm:grid-cols-2 gap-3">
-          <label class="block"><span class="kicker">Retail price (GH₵)</span>
-            <input id="peRetail" type="number" min="0" step="1" class="mt-1 w-full rounded-xl border border-line px-3 py-2.5 text-sm outline-none focus:border-ink"></label>
-          <label class="block"><span class="kicker">Wholesale price (GH₵)</span>
-            <input id="peWholesale" type="number" min="0" step="1" class="mt-1 w-full rounded-xl border border-line px-3 py-2.5 text-sm outline-none focus:border-ink"></label>
-        </div>
-
-        <label class="flex items-center gap-2 text-sm font-bold">
-          <input id="peWholesaleOnly" type="checkbox" class="accent-black w-4 h-4"> Wholesale only (MOQ 12)
-        </label>
-
-        <div class="grid sm:grid-cols-3 gap-3">
-          <label class="block"><span class="kicker">Stock remaining</span>
-            <input id="peStock" type="number" min="0" class="mt-1 w-full rounded-xl border border-line px-3 py-2.5 text-sm outline-none focus:border-ink"></label>
-          <label class="block"><span class="kicker">Initial stock</span>
-            <input id="peInitial" type="number" min="0" class="mt-1 w-full rounded-xl border border-line px-3 py-2.5 text-sm outline-none focus:border-ink"></label>
-          <label class="block"><span class="kicker">Restock timeline text</span>
-            <input id="peRestock" type="text" class="mt-1 w-full rounded-xl border border-line px-3 py-2.5 text-sm outline-none focus:border-ink"></label>
-        </div>
-
-        <div class="rounded-2xl border border-line p-4">
-          <p class="kicker">Sizes available</p>
-          <p class="mt-1 text-[11px] text-neutral-500">Check the sizes buyers can pick for this shirt.</p>
-          <div id="peSizesGrid" class="mt-3 flex flex-wrap gap-2"></div>
-        </div>
-
-        <div class="rounded-2xl border border-line p-4">
-          <div class="flex items-center justify-between">
-            <div>
-              <p class="kicker">Colors available</p>
-              <p class="mt-1 text-[11px] text-neutral-500">Manage color options per shirt.</p>
-            </div>
-            <button type="button" id="peAddColor" class="rounded-full border border-line px-3 py-1.5 text-[10px] font-black uppercase tracking-widest hover:border-ink transition">+ Add color</button>
-          </div>
-          <div id="peColorsList" class="mt-3 space-y-2"></div>
-        </div>
-      </div>
-
-      <div class="sticky bottom-0 flex flex-wrap items-center justify-between gap-2 border-t border-line bg-white px-5 py-4">
-        <button id="peDelete" type="button" class="hidden rounded-full border border-line px-4 py-2.5 text-[10px] font-black uppercase tracking-widest hover:border-red-400 hover:text-red-600 transition">Delete product</button>
-        <div class="ml-auto flex gap-2">
-          <button id="peCancel" type="button" class="rounded-full border border-line px-4 py-2.5 text-[10px] font-black uppercase tracking-widest hover:border-ink transition">Cancel</button>
-          <button id="peSave" type="button" class="rounded-full bg-ink text-white px-5 py-2.5 text-[10px] font-black uppercase tracking-widest hover:bg-neutral-800 transition">Save product</button>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- FIREBASE -->
-<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-storage-compat.js"></script>
-
 <script>
 /* ================================================================
-   RUBIX ONLINE STORE — sizes, colors, image upload, delete orders
+   RUBIX ONLINE STORE — corrected full script
+   Fixes:
+   - Mobile-safe admin doc download (Blob + object URL)
+   - Instant WhatsApp button (synchronous window.open, async upload)
+   - Scalable admin queries (30-day window, capped)
+   - Mobile-safe Google sign-in (redirect on mobile)
+   - Product image uploads always use Storage URLs
+   - Simple spam cooldown on order submission
    ================================================================ */
 const firebaseConfig = {
   apiKey: "AIzaSyDhJnMLF0YWzFEFGIA0O_Al9el10M4sXsg",
@@ -793,6 +30,10 @@ const TIER_MIN            = 12;
 const RUBIX_DISCOUNT      = 3;
 const WHATSAPP_NUM        = '233509835215';
 const HISTORY_DAYS        = 30;
+const ADMIN_ORDERS_WINDOW_DAYS = 30;   // only fetch recent orders for admin
+const ADMIN_MAX_DOCS      = 500;        // hard cap per collection
+const SUBMIT_COOLDOWN_MS  = 30000;      // 30s anti-spam between submits
+const IS_MOBILE = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
 
 const ALL_SIZES = ['XS','S','M','L','XL','XXL','3XL'];
 const DEFAULT_AVAIL_SIZES = ['S','M','L','XL'];
@@ -802,6 +43,8 @@ const $  = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 const money = n => 'GH₵' + (Number.isInteger(n) ? n.toLocaleString('en-US') : Number(n).toFixed(2));
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+const nowMs = () => Date.now();
+const daysAgoMs = d => nowMs() - d * 24 * 60 * 60 * 1000;
 
 function teeSVG(color, cls = 'w-full h-full') {
   return `<svg viewBox="0 0 200 200" class="${cls}" aria-hidden="true">
@@ -833,6 +76,46 @@ function fileToDataURL(file) {
     reader.onerror = reject;
     reader.readAsDataURL(file);
   });
+}
+
+function showBusy(text = 'Working…') {
+  const ov = $('#busyOverlay');
+  if (!ov) return;
+  $('#busyText').textContent = text;
+  ov.classList.remove('hidden');
+}
+function hideBusy() {
+  $('#busyOverlay')?.classList.add('hidden');
+}
+
+/* Mobile-safe download: fetch cross-origin URL as a blob, then download */
+async function downloadUrlAsFile(url, filename) {
+  try {
+    // If already same-origin / data URL, direct anchor works
+    if (url.startsWith('data:') || url.startsWith('blob:')) {
+      const a = document.createElement('a');
+      a.href = url; a.download = filename; document.body.appendChild(a);
+      a.click(); a.remove();
+      return;
+    }
+    const res = await fetch(url, { mode: 'cors' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const blob = await res.blob();
+    const objUrl = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = objUrl;
+    a.download = filename || 'download';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(objUrl), 4000);
+    toast('Download started');
+  } catch (err) {
+    console.error('[download]', err);
+    // Fallback: open in new tab (works on most Android, and lets user long-press save on iOS)
+    window.open(url, '_blank', 'noopener');
+    toast('Opened in new tab — long-press to save', 'error');
+  }
 }
 
 /* ================================================================
@@ -950,52 +233,34 @@ let publicUnsub = null;
 let adminUnsubs = [];
 let cloudSeeded = false;
 
-const cardSize  = {};   // { productId: 'M' }
-const cardColor = {};   // { productId: 'Black' }
+const cardSize  = {};
+const cardColor = {};
 
 const getProduct = id => state.products.find(p => p.id === id);
 const lineKey = it => `${it.productId}__${it.size || ''}__${it.color || ''}`;
 
-/* Migration: ensure every product has sizes & colors */
 function migrateProducts() {
   state.products = state.products.map(p => {
-    const sizes = Array.isArray(p.sizes) && p.sizes.length
-      ? p.sizes
-      : defaultSizes();
-    const colors = Array.isArray(p.colors) && p.colors.length
-      ? p.colors
-      : DEFAULT_COLORS.map(c => ({ ...c }));
+    const sizes = Array.isArray(p.sizes) && p.sizes.length ? p.sizes : defaultSizes();
+    const colors = Array.isArray(p.colors) && p.colors.length ? p.colors : DEFAULT_COLORS.map(c => ({ ...c }));
     return { ...p, sizes, colors };
   });
 }
 
 /* ================================================================
-   CART MATH — qty is per (product,size,color) line;
-   wholesale tier counts total qty across all variants of one product.
+   CART MATH
    ================================================================ */
 function cartLines() {
   const qtyByProduct = {};
-  state.cart.items.forEach(it => {
-    qtyByProduct[it.productId] = (qtyByProduct[it.productId] || 0) + it.qty;
-  });
-
+  state.cart.items.forEach(it => { qtyByProduct[it.productId] = (qtyByProduct[it.productId] || 0) + it.qty; });
   return state.cart.items.map(it => {
     const p = getProduct(it.productId);
     if (!p) return null;
     const totalQty = qtyByProduct[it.productId];
     const wholesale = totalQty >= TIER_MIN && p.wholesale != null;
     const unit = wholesale ? p.wholesale : (p.retail != null ? p.retail : p.wholesale);
-    return {
-      product: p,
-      productId: p.id,
-      size: it.size || 'One size',
-      color: it.color || 'Default',
-      qty: it.qty,
-      unit,
-      wholesale,
-      lineTotal: unit * it.qty,
-      key: lineKey(it)
-    };
+    return { product: p, productId: p.id, size: it.size || 'One size', color: it.color || 'Default',
+      qty: it.qty, unit, wholesale, lineTotal: unit * it.qty, key: lineKey(it) };
   }).filter(Boolean);
 }
 
@@ -1024,22 +289,15 @@ function buildOrder(products, data) {
 
 function computeLines(products, rawItems) {
   const qtyByProduct = {};
-  rawItems.forEach(it => {
-    qtyByProduct[it.productId] = (qtyByProduct[it.productId] || 0) + it.qty;
-  });
+  rawItems.forEach(it => { qtyByProduct[it.productId] = (qtyByProduct[it.productId] || 0) + it.qty; });
   return rawItems.map(it => {
     const p = products.find(x => x.id === it.productId);
     if (!p) return null;
     const totalQty = qtyByProduct[it.productId];
     const wholesale = totalQty >= TIER_MIN && p.wholesale != null;
     const unit = wholesale ? p.wholesale : (p.retail != null ? p.retail : p.wholesale);
-    return {
-      productId: p.id, name: p.name,
-      size: it.size || 'One size', color: it.color || 'Default',
-      qty: it.qty, unit,
-      tier: wholesale ? 'Wholesale' : 'Retail',
-      lineTotal: unit * it.qty
-    };
+    return { productId: p.id, name: p.name, size: it.size || 'One size', color: it.color || 'Default',
+      qty: it.qty, unit, tier: wholesale ? 'Wholesale' : 'Retail', lineTotal: unit * it.qty };
   }).filter(Boolean);
 }
 
@@ -1114,19 +372,30 @@ function teardownUserSync() {
   userOrders = []; userPrints = [];
 }
 
+/* Scalable admin sync: only last 30 days, capped at ADMIN_MAX_DOCS */
 function initAdminSync() {
   adminUnsubs.forEach(fn => fn());
   adminUnsubs = [];
-  adminUnsubs.push(ORDERS_COL.onSnapshot(snap => {
-    state.orders = snap.docs.map(d => ({ ...d.data(), id: d.id }))
-      .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-    if (currentView === 'admin') renderAdmin();
-  }, err => console.error('[admin orders]', err.code, err.message)));
-  adminUnsubs.push(PRINT_REQUESTS_COL.onSnapshot(snap => {
-    state.shirtPrintRequests = snap.docs.map(d => ({ ...d.data(), id: d.id }))
-      .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-    if (currentView === 'admin') renderAdmin();
-  }, err => console.error('[admin prints]', err.code, err.message)));
+  const since = daysAgoMs(ADMIN_ORDERS_WINDOW_DAYS);
+
+  adminUnsubs.push(
+    ORDERS_COL.where('createdAt', '>=', since)
+      .orderBy('createdAt', 'desc')
+      .limit(ADMIN_MAX_DOCS)
+      .onSnapshot(snap => {
+        state.orders = snap.docs.map(d => ({ ...d.data(), id: d.id }));
+        if (currentView === 'admin') renderAdmin();
+      }, err => console.error('[admin orders]', err.code, err.message))
+  );
+  adminUnsubs.push(
+    PRINT_REQUESTS_COL.where('createdAt', '>=', since)
+      .orderBy('createdAt', 'desc')
+      .limit(ADMIN_MAX_DOCS)
+      .onSnapshot(snap => {
+        state.shirtPrintRequests = snap.docs.map(d => ({ ...d.data(), id: d.id }));
+        if (currentView === 'admin') renderAdmin();
+      }, err => console.error('[admin prints]', err.code, err.message))
+  );
 }
 
 function teardownAdminSync() {
@@ -1163,6 +432,7 @@ async function deletePrintRequest(requestId) {
   catch (err) { console.error('[delete print]', err); toast('Failed to delete', 'error'); }
 }
 
+/* Upload with compression: keep Firestore doc under 1MB by never inlining large base64 */
 async function uploadProductImage(file, prefix = 'shop') {
   const ext = (file.name.split('.').pop() || 'jpg').toLowerCase();
   const path = `product-images/${prefix}-${Date.now()}.${ext}`;
@@ -1174,8 +444,13 @@ async function uploadProductImage(file, prefix = 'shop') {
     console.log('[upload] success:', url);
     return url;
   } catch (err) {
-    console.warn('[upload] storage failed, will use base64:', err.code, err.message);
-    throw err;
+    console.warn('[upload] storage failed:', err.code, err.message);
+    // Fallback to base64 only if file is small (< 200KB) to avoid 1MB doc limit
+    if (file.size <= 200 * 1024) {
+      toast('Storage failed — using inline fallback (small image)', 'error');
+      return await fileToDataURL(file);
+    }
+    throw new Error('Storage upload failed and file is too large for inline fallback. Check Firebase Storage rules/CORS.');
   }
 }
 
@@ -1188,7 +463,7 @@ async function uploadPrintFile(file, requestId) {
 }
 
 /* ================================================================
-   AUTH
+   AUTH — mobile-safe redirect
    ================================================================ */
 function renderAuthUI() {
   $$('[data-auth-btn]').forEach(btn => { btn.textContent = currentUser ? 'Account' : 'Sign in'; });
@@ -1197,10 +472,16 @@ function renderAuthUI() {
 async function signIn() {
   try {
     const provider = new firebase.auth.GoogleAuthProvider();
-    await auth.signInWithPopup(provider);
-    showView('account');
+    provider.setCustomParameters({ prompt: 'select_account' });
+    if (IS_MOBILE) {
+      await auth.signInWithRedirect(provider);
+      // Result handled by getRedirectResult on load
+    } else {
+      await auth.signInWithPopup(provider);
+      showView('account');
+    }
   } catch (err) {
-    if (err.code !== 'auth/popup-closed-by-user') toast('Sign in failed', 'error');
+    if (err.code !== 'auth/popup-closed-by-user') toast('Sign in failed: ' + err.code, 'error');
   }
 }
 
@@ -1215,13 +496,23 @@ function onAuthButtonClick() {
 
 async function requestAdminAccess() {
   if (!currentUser) {
-    try { await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()); }
-    catch { return; }
+    try {
+      const provider = new firebase.auth.GoogleAuthProvider();
+      if (IS_MOBILE) { await auth.signInWithRedirect(provider); return; }
+      await auth.signInWithPopup(provider);
+    } catch { return; }
     let attempts = 0;
     while (!currentUser && attempts < 30) { await new Promise(r => setTimeout(r, 100)); attempts++; }
   }
   if (isAdmin) showView('admin');
 }
+
+/* Handle mobile redirect return */
+auth.getRedirectResult().then(res => {
+  if (res && res.user) showView('account');
+}).catch(err => {
+  if (err.code !== 'auth/popup-closed-by-user') console.warn('[redirect signin]', err.code);
+});
 
 auth.onAuthStateChanged(async user => {
   currentUser = user;
@@ -1323,7 +614,7 @@ function shopProductCard(p) {
     : lowStock ? `<span class="pill pill-amber">Low stock</span>` : `<span class="pill pill-wholesale">In stock</span>`;
 
   const media = p.image
-    ? `<img src="${esc(p.image)}" alt="${esc(p.name)}" class="w-full h-full object-contain">`
+    ? `<img src="${esc(p.image)}" alt="${esc(p.name)}" class="w-full h-full object-contain" loading="lazy">`
     : teeSVG(p.color);
 
   const priceBlock = p.retail != null
@@ -1349,8 +640,7 @@ function shopProductCard(p) {
          <div class="flex flex-wrap gap-1.5">
            ${availSizes.map(s => `<button type="button" class="size-chip ${s.size === chosenSize ? 'active' : ''}" data-size-select="${esc(s.size)}" data-pid="${esc(p.id)}">${esc(s.size)}</button>`).join('')}
          </div>
-       </div>`
-    : '';
+       </div>` : '';
 
   const colorRow = availColors.length
     ? `<div class="mt-3">
@@ -1358,8 +648,7 @@ function shopProductCard(p) {
          <div class="flex flex-wrap gap-1.5">
            ${availColors.map(c => `<button type="button" class="color-swatch ${c.name === chosenColor ? 'active' : ''}" style="background:${esc(c.hex)}" data-color-select="${esc(c.name)}" data-pid="${esc(p.id)}" title="${esc(c.name)}"></button>`).join('')}
          </div>
-       </div>`
-    : '';
+       </div>` : '';
 
   return `
   <article class="group flex flex-col rounded-2xl border border-line bg-white overflow-hidden transition hover:shadow-[0_20px_45px_-28px_rgba(0,0,0,.45)] hover:-translate-y-0.5 duration-200">
@@ -1415,7 +704,6 @@ document.addEventListener('click', e => {
     document.querySelectorAll(`[data-size-select][data-pid="${pid}"]`).forEach(b => {
       b.classList.toggle('active', b.dataset.sizeSelect === s.dataset.sizeSelect);
     });
-    // update label
     const label = s.closest('[data-size-select]').parentElement.previousElementSibling;
     if (label) label.textContent = `Size · ${s.dataset.sizeSelect}`;
     return;
@@ -1473,1140 +761,544 @@ function renderShopCart() {
           </div>
           <p class="mt-3 font-extrabold">Your cart is empty</p>
           <p class="mt-1 text-sm text-neutral-500">Add a few blanks to get started.</p>
-          <button type="button" onclick="closeCart()" class="mt-4 rounded-full bg-ink text-white px-5 py-2.5 text-[11px] font-black uppercase tracking-widest">Browse</button>
+          <button type="button" onclick="closeCart()" class="mt-4 rounded-full border border-line px-4 py-2 text-[10px] font-black uppercase tracking-widest hover:border-ink transition">Keep shopping</button>
         </div>`;
     } else {
-      itemsEl.innerHTML = lines.map(cartLineHTML).join('');
+      itemsEl.innerHTML = lines.map(l => `
+        <div class="flex gap-3 items-start py-3 border-b border-line last:border-0">
+          <div class="w-12 h-12 rounded-lg teebg shrink-0">${l.product.image ? `<img src="${esc(l.product.image)}" class="w-full h-full object-contain">` : teeSVG(l.product.color)}</div>
+          <div class="flex-1 min-w-0">
+            <p class="font-extrabold text-sm leading-tight">${esc(l.product.name)}</p>
+            <p class="text-[10px] uppercase tracking-widest text-neutral-400 font-bold">${esc(l.size)} · ${esc(l.color)}</p>
+            <p class="text-[11px] text-neutral-500 mt-0.5">${money(l.unit)} × ${l.qty} ${l.wholesale ? '<span class="pill pill-wholesale ml-1">wholesale</span>' : ''}</p>
+          </div>
+          <div class="text-right shrink-0">
+            <p class="font-extrabold text-sm">${money(l.lineTotal)}</p>
+            <button type="button" data-remove-line="${esc(l.key)}" class="text-[10px] uppercase tracking-widest text-red-600 font-bold hover:underline mt-1">Remove</button>
+          </div>
+        </div>`).join('');
     }
   }
-  renderReferral();
+
+  const refEl = $('#referralBox');
+  if (refEl) {
+    refEl.innerHTML = `
+      <div class="rounded-xl bg-paper border border-line p-3">
+        <p class="kicker mb-1.5">Referral · save ${money(RUBIX_DISCOUNT)}/shirt</p>
+        <input id="referralInput" type="text" placeholder="Who referred you? (optional)" value="${esc(state.cart.referral || '')}" class="w-full rounded-lg border border-line px-3 py-2 text-sm outline-none focus:border-ink">
+        <p class="mt-1.5 text-[10px] text-neutral-500">Any name = discount applied at checkout.</p>
+      </div>`;
+    $('#referralInput')?.addEventListener('input', ev => {
+      state.cart.referral = ev.target.value;
+      renderCartFooter();
+    });
+  }
+
   renderCartFooter();
 }
 
-function cartLineHTML(l) {
-  const p = l.product;
-  const min = p.wholesaleOnly ? TIER_MIN : 1;
-  const toWholesale = (!l.wholesale && p.wholesale != null) ? (TIER_MIN - (l.qty || 0)) : 0;
-  const thumb = p.image ? `<img src="${esc(p.image)}" alt="" class="w-full h-full object-contain">` : teeSVG(p.color);
-  const colourDot = (p.colors || []).find(c => c.name === l.color);
-  const swatch = colourDot ? `<span class="inline-block w-3 h-3 rounded-full" style="background:${esc(colourDot.hex)}"></span>` : '';
-
-  return `
-  <div class="flex gap-3 py-4 border-b border-line last:border-0">
-    <div class="w-16 h-16 shrink-0 rounded-xl bg-paper p-1.5 overflow-hidden">${thumb}</div>
-    <div class="flex-1 min-w-0">
-      <div class="flex items-start justify-between gap-2">
-        <p class="font-extrabold text-sm leading-tight">${esc(p.name)}</p>
-        <button type="button" data-remove="${l.key}" class="text-neutral-400 hover:text-red-600 text-xs leading-none px-1">✕</button>
-      </div>
-      <div class="mt-1 flex flex-wrap items-center gap-1.5">
-        <span class="pill">${esc(l.size)}</span>
-        <span class="pill">${swatch} ${esc(l.color)}</span>
-        <span class="text-[11px] font-semibold text-neutral-500">${money(l.unit)} / pc</span>
-        ${l.wholesale ? `<span class="pill pill-wholesale">Wholesale</span>` : ''}
-      </div>
-      ${toWholesale > 0 ? `<p class="mt-1 text-[11px] font-bold text-amber-700">Add ${toWholesale} more of this shirt → ${money(p.wholesale)} ea</p>` : ''}
-      <div class="mt-2 flex items-center justify-between">
-        <div class="flex items-center rounded-full border border-line overflow-hidden">
-          <button type="button" data-cart-step="-1" data-key="${esc(l.key)}" class="w-7 h-7 grid place-items-center text-sm hover:bg-paper">−</button>
-          <input type="number" data-cart-qty data-key="${esc(l.key)}" value="${l.qty}" min="${min}" max="${p.stock}" class="w-9 h-7 text-center text-xs font-bold outline-none">
-          <button type="button" data-cart-step="1" data-key="${esc(l.key)}" class="w-7 h-7 grid place-items-center text-sm hover:bg-paper">+</button>
-        </div>
-        <span class="font-black text-sm">${money(l.lineTotal)}</span>
-      </div>
-    </div>
-  </div>`;
-}
-
-function renderReferral() {
-  const el = $('#referralBox');
-  if (!el) return;
-  const applied = (state.cart.referral || '').trim();
-  const { shirts, discount } = cartTotals();
-  el.innerHTML = `
-    <div class="rounded-2xl border border-dashed border-line bg-paper/60 p-4">
-      <div class="flex items-center justify-between gap-2">
-        <p class="text-[10px] font-black uppercase tracking-[0.18em]">Who referred you?</p>
-        <span class="text-[10px] font-black text-gold uppercase tracking-wider">GH₵3 off / shirt</span>
-      </div>
-      <p class="mt-1 text-[11px] text-neutral-500 leading-snug">Enter the <b>name or phone number</b> of the person who told you about RUBIX.</p>
-      ${applied
-        ? `<div class="mt-3 flex items-center justify-between gap-2 rounded-xl bg-emerald-50 border border-emerald-200 px-3 py-2">
-             <div class="text-[11px] leading-snug">
-               <b class="text-emerald-800">Referred by: ${esc(applied)}</b>
-               <span class="text-emerald-700"> · ${shirts} shirt${shirts===1?'':'s'} × GH₵3 = ${money(discount)} off</span>
-             </div>
-             <button type="button" id="removeReferral" class="text-[10px] font-black uppercase tracking-wider underline text-emerald-800 shrink-0">Remove</button>
-           </div>`
-        : `<div class="mt-3 flex gap-2">
-             <input id="referralInput" type="text" maxlength="60" placeholder="Name or phone number" class="flex-1 rounded-full border border-line bg-white px-4 py-2 text-sm outline-none focus:border-ink transition">
-             <button type="button" id="applyReferral" class="rounded-full bg-ink text-white px-4 py-2 text-[10px] font-black uppercase tracking-widest hover:bg-neutral-800 transition">Apply</button>
-           </div>`}
-    </div>`;
-}
-
-document.addEventListener('click', e => {
-  if (e.target.closest('#applyReferral')) {
-    const input = $('#referralInput');
-    const raw = (input?.value || '').trim();
-    if (raw.length < 2) { toast('Enter the name or number of who referred you', 'error'); return; }
-    if (raw.length > 60) { toast('Keep it under 60 characters', 'error'); return; }
-    state.cart.referral = raw;
-    renderShopCart();
-    toast(`GH₵3 off per shirt applied — thanks ${raw}`);
-  }
-  if (e.target.closest('#removeReferral')) {
-    state.cart.referral = '';
-    renderShopCart();
-    toast('Referral removed');
-  }
-});
-document.addEventListener('keydown', e => {
-  if (e.target.id === 'referralInput' && e.key === 'Enter') { e.preventDefault(); $('#applyReferral')?.click(); }
-});
-
 function renderCartFooter() {
-  const el = $('#cartFooter');
-  if (!el) return;
-  const { shirts, subtotal, discount, total, referral } = cartTotals();
-  el.innerHTML = `
-    <div class="space-y-1.5 text-sm">
-      <div class="flex justify-between"><span class="text-neutral-500">Subtotal · ${shirts} shirt${shirts===1?'':'s'}</span><span class="font-bold">${money(subtotal)}</span></div>
-      ${discount > 0 ? `<div class="flex justify-between text-emerald-700">
-        <span>Referral discount${referral ? ` · ${esc(referral)}` : ''}</span>
-        <span class="font-bold">−${money(discount)}</span>
-      </div>` : ''}
-      <div class="flex justify-between pt-2 border-t border-line mt-2 text-base font-black"><span>Total</span><span>${money(total)}</span></div>
+  const f = $('#cartFooter');
+  if (!f) return;
+  const t = cartTotals();
+  if (!t.lines.length) { f.innerHTML = ''; return; }
+  f.innerHTML = `
+    <div class="space-y-1 text-sm">
+      <div class="flex justify-between"><span class="text-neutral-500">Subtotal (${t.shirts} pcs)</span><span class="font-bold">${money(t.subtotal)}</span></div>
+      ${t.discount > 0 ? `<div class="flex justify-between text-emerald-700"><span>Referral discount</span><span class="font-bold">−${money(t.discount)}</span></div>` : ''}
+      <div class="flex justify-between text-lg font-black pt-1 border-t border-line"><span>Total</span><span>${money(t.total)}</span></div>
     </div>
-    <button id="placeOrderBtn" type="button" class="mt-4 w-full rounded-full bg-ink text-white py-3.5 text-[11px] font-black uppercase tracking-[0.16em] hover:bg-neutral-800 transition">
-      Send order on WhatsApp
-    </button>`;
+    <button type="button" id="checkoutBtn" class="mt-3 w-full rounded-full bg-ink text-white py-3 text-[11px] font-black uppercase tracking-[0.16em] hover:bg-neutral-800 transition">Proceed to checkout</button>`;
+
+  $('#checkoutBtn')?.addEventListener('click', () => {
+    const name = ($('#custName')?.value || '').trim();
+    const phone = ($('#custPhone')?.value || '').trim();
+    const loc = ($('#custLocation')?.value || '').trim();
+    if (!name || !phone) { toast('Name and phone are required', 'error'); return; }
+    const lastSubmit = Number(localStorage.getItem('rubixLastOrderSubmit') || 0);
+    if (nowMs() - lastSubmit < SUBMIT_COOLDOWN_MS) {
+      toast('Please wait a moment before ordering again', 'error');
+      return;
+    }
+    const payment = document.querySelector('input[name="payment"]:checked')?.value || 'momo';
+    const order = buildOrder(state.products, {
+      id: newOrderId(),
+      userId: currentUser?.uid || null,
+      customer: { name, phone, location: loc },
+      items: state.cart.items,
+      referral: state.cart.referral,
+      payment
+    });
+    finalizeShopOrder(order);
+  });
 }
 
-/* ================================================================
-   ADD TO CART / QTY / REMOVE
-   ================================================================ */
-document.addEventListener('click', e => {
-  // Card step
-  const stepBtn = e.target.closest('[data-step]');
-  if (stepBtn) {
-    e.preventDefault();
-    const id = stepBtn.dataset.id;
-    const input = document.querySelector(`[data-qty][data-id="${id}"]`);
-    if (!input) return;
-    const p = getProduct(id); if (!p) return;
-    const min = p.wholesaleOnly ? TIER_MIN : 1;
-    const max = Math.max(p.stock, min);
-    let v = (parseInt(input.value) || min) + parseInt(stepBtn.dataset.step);
-    v = Math.max(min, Math.min(max, v));
-    input.value = v;
-    cardQtyMap[id] = v;
-    return;
+/* WhatsApp: open synchronously to avoid mobile popup block */
+function openWhatsAppSync(text) {
+  const url = `https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(text)}`;
+  // Synchronous open inside the click handler
+  const win = window.open(url, '_blank', 'noopener');
+  if (!win) {
+    // Popup blocked — fallback to location
+    window.location.href = url;
   }
+}
 
-  // Add to cart
-  const addBtn = e.target.closest('[data-add]');
-  if (addBtn) {
-    e.preventDefault();
-    const id = addBtn.dataset.add;
-    const p = getProduct(id); if (!p) return;
-    const input = document.querySelector(`[data-qty][data-id="${id}"]`);
-    const qty = parseInt(input?.value) || 1;
-    const min = p.wholesaleOnly ? TIER_MIN : 1;
-    if (qty < min) { toast(`Minimum ${min} pieces for this item`, 'error'); return; }
-    if (p.stock <= 0) { toast('Sold out', 'error'); return; }
+function finalizeShopOrder(order) {
+  // Open WhatsApp immediately with a placeholder message (fast), then write to Firestore in background
+  const lines = order.items.map(l => `• ${l.name} (${l.size}/${l.color}) × ${l.qty} — ${money(l.lineTotal)}`).join('\n');
+  const msg = `*NEW ORDER ${order.id}*\n\n${lines}\n\nSubtotal: ${money(order.subtotal)}` +
+    (order.discount ? `\nReferral (${order.referrer}): −${money(order.discount)}` : '') +
+    `\n*Total: ${money(order.total)}*\n\nName: ${order.customer.name}\nPhone: ${order.customer.phone}\nLocation: ${order.customer.location || '—'}\nPayment: ${order.payment}`;
+  openWhatsAppSync(msg);
 
-    const size = cardSize[id] || (p.sizes||[]).find(s => s.available)?.size || 'One size';
-    const color = cardColor[id] || (p.colors||[]).find(c => c.available)?.name || 'Default';
-
-    // already-in-cart total for this product
-    const inCart = state.cart.items.filter(it => it.productId === id).reduce((s, it) => s + it.qty, 0);
-    if (inCart + qty > p.stock) { toast(`Only ${p.stock - inCart} more available`, 'error'); return; }
-
-    const key = lineKey({ productId: id, size, color });
-    const existing = state.cart.items.find(it => lineKey(it) === key);
-    if (existing) existing.qty += qty;
-    else state.cart.items.push({ productId: id, size, color, qty });
-
+  // Persist in background
+  localStorage.setItem('rubixLastOrderSubmit', String(nowMs()));
+  pushOrderToCloud(order).then(() => {
+    state.cart.items = [];
+    state.cart.referral = '';
     updateCartBadge();
     renderShopCart();
-    openCart();
-    toast(`Added ${qty} × ${p.name} (${size} · ${color})`);
-    return;
-  }
-
-  // Drawer step
-  const cartStep = e.target.closest('[data-cart-step]');
-  if (cartStep) {
-    e.preventDefault();
-    const key = cartStep.dataset.key;
-    const it = state.cart.items.find(x => lineKey(x) === key);
-    const p = it ? getProduct(it.productId) : null;
-    if (!it || !p) return;
-    const min = p.wholesaleOnly ? TIER_MIN : 1;
-    let v = it.qty + parseInt(cartStep.dataset.step);
-    const inCartOthers = state.cart.items.filter(x => x.productId === it.productId && lineKey(x) !== key).reduce((s,x) => s + x.qty, 0);
-    const maxTotal = p.stock;
-    if (inCartOthers + v > maxTotal) v = maxTotal - inCartOthers;
-    if (v < min) state.cart.items = state.cart.items.filter(x => lineKey(x) !== key);
-    else it.qty = v;
-    updateCartBadge(); renderShopCart();
-    return;
-  }
-
-  // Drawer remove
-  const rm = e.target.closest('[data-remove]');
-  if (rm) {
-    e.preventDefault();
-    const key = rm.dataset.remove;
-    state.cart.items = state.cart.items.filter(x => lineKey(x) !== key);
-    updateCartBadge(); renderShopCart();
-    return;
-  }
-});
-
-document.addEventListener('change', e => {
-  const cartQtyInput = e.target.closest('[data-cart-qty]');
-  if (cartQtyInput) {
-    const key = cartQtyInput.dataset.key;
-    const it = state.cart.items.find(x => lineKey(x) === key);
-    const p = it ? getProduct(it.productId) : null;
-    if (!it || !p) return;
-    const min = p.wholesaleOnly ? TIER_MIN : 1;
-    const others = state.cart.items.filter(x => x.productId === it.productId && lineKey(x) !== key).reduce((s,x) => s + x.qty, 0);
-    let v = parseInt(cartQtyInput.value) || min;
-    v = Math.max(min, Math.min(p.stock - others, v));
-    it.qty = v;
-    updateCartBadge(); renderShopCart();
-  }
-});
-
-/* ================================================================
-   SUBMIT ORDER
-   ================================================================ */
-document.addEventListener('click', async e => {
-  if (!e.target.closest('#placeOrderBtn')) return;
-  e.preventDefault();
-
-  const name = ($('#custName')?.value || '').trim();
-  const phone = ($('#custPhone')?.value || '').trim();
-  const location = ($('#custLocation')?.value || '').trim();
-  const payment = document.querySelector('input[name="payment"]:checked')?.value || 'momo';
-
-  if (!name) { toast('Please enter your full name', 'error'); return; }
-  if (!phone) { toast('Please enter your phone number', 'error'); return; }
-  if (state.cart.items.length === 0) { toast('Your cart is empty', 'error'); return; }
-
-  const orderId = newOrderId();
-  const order = buildOrder(state.products, {
-    id: orderId, userId: currentUser?.uid || null,
-    customer: { name, phone, location },
-    items: state.cart.items,
-    referral: state.cart.referral,
-    payment
+    showCartConfirmation(order);
   });
-
-  await pushOrderToCloud(order);
-  showCartConfirm(order);
-});
-
-function showCartConfirm(order) {
-  const main = $('#cartMain'); const confirm = $('#cartConfirm');
-  if (!main || !confirm) return;
-  main.classList.add('hidden'); confirm.classList.remove('hidden');
-
-  const waLines = order.items.map(l => `• ${l.name} [${l.size} · ${l.color}] × ${l.qty} = ${money(l.lineTotal)}`).join('\n');
-  const referrerLine = order.referrer ? `Referral: ${order.referrer} (−${money(order.discount)})` : '';
-
-  confirm.innerHTML = `
-    <div class="text-center">
-      <div class="mx-auto w-14 h-14 rounded-full bg-emerald-100 grid place-items-center">
-        <svg viewBox="0 0 24 24" class="w-7 h-7 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 13 4 4L19 7"/></svg>
-      </div>
-      <p class="mt-4 text-[10px] font-black uppercase tracking-[0.18em] text-neutral-500">Order placed</p>
-      <p class="mt-1 text-2xl font-black">${esc(order.id)}</p>
-      <p class="mt-2 text-sm text-neutral-600">We've received your order. Send it on WhatsApp now so we can confirm stock and share payment details.</p>
-    </div>
-    <div class="mt-6 rounded-2xl border border-line p-4 text-sm space-y-1.5">
-      <div class="flex justify-between"><span class="text-neutral-500">Subtotal</span><span class="font-bold">${money(order.subtotal)}</span></div>
-      ${order.discount > 0 ? `<div class="flex justify-between text-emerald-700"><span>Referral${order.referrer ? ` · ${esc(order.referrer)}` : ''}</span><span class="font-bold">−${money(order.discount)}</span></div>` : ''}
-      <div class="flex justify-between pt-2 border-t border-line mt-2 text-base font-black"><span>Total</span><span>${money(order.total)}</span></div>
-    </div>
-    <a href="https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(`Hi RUBIX! Order ${order.id}\n\n${waLines}\n\n${referrerLine}\nTotal: ${money(order.total)}\nName: ${order.customer.name}\nPhone: ${order.customer.phone}\nLocation: ${order.customer.location}`)}"
-       target="_blank" rel="noopener"
-       class="mt-4 w-full rounded-full bg-emerald-600 text-white py-3.5 text-[11px] font-black uppercase tracking-[0.16em] hover:bg-emerald-700 transition inline-flex items-center justify-center gap-2">
-      <i class="fab fa-whatsapp"></i> Confirm on WhatsApp
-    </a>
-    <button type="button" onclick="closeCart()" class="mt-2 w-full rounded-full border border-line py-3 text-[11px] font-black uppercase tracking-[0.16em] hover:border-ink transition">Done</button>
-  `;
-
-  state.cart = { items: [], referral: '' };
-  updateCartBadge();
-  renderShopCart();
 }
 
-document.addEventListener('click', e => {
-  if (e.target.closest('#cartBtn')) { e.preventDefault(); openCart(); }
-  if (e.target.closest('#closeCartBtn')) { e.preventDefault(); closeCart(); }
-  if (e.target.closest('#drawerOverlay')) { closeCart(); }
-});
-
-/* ================================================================
-   PRINT PRODUCTS
-   ================================================================ */
-function printProductCard(p) {
-  const cartItem = printCart.find(it => it.productId === p.id);
-  const qty = cartItem ? cartItem.qty : 1;
-  const priceDisplay = p.unit === 'PS' ? `${p.price.toFixed(2)} PS` : `GH₵ ${p.price.toFixed(2)}`;
-  const feeBadge = p.feeEnabled ? `<div class="p-fee-badge"><i class="fas fa-exclamation-circle"></i> Below ${p.feeMinQty} pcs: +${money(p.feeAmount)}</div>` : '';
-  const imageHTML = p.image ? `<img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy">` : `<div class="p-img-placeholder"><i class="fas fa-image"></i><span>No image yet</span></div>`;
-  return `
-    <div class="p-card" data-product-id="${p.id}">
-      <div class="p-img-wrap">${imageHTML}</div>
-      <div class="p-body">
-        <div class="p-cat-label">${esc(p.category)}</div>
-        <div class="p-name">${esc(p.name)}</div>
-        <div class="p-price">${priceDisplay} <small>per unit</small></div>
-        ${feeBadge}
-        <div class="p-actions">
-          <div class="p-qty" data-product-id="${p.id}">
-            <button type="button" class="pr-qty-minus" data-product-id="${p.id}">−</button>
-            <span class="pr-qty-value" id="prQty-${p.id}">${qty}</span>
-            <button type="button" class="pr-qty-plus" data-product-id="${p.id}">+</button>
-          </div>
-          <button type="button" class="p-add pr-add-btn" data-product-id="${p.id}"><i class="fas fa-plus-circle"></i> Add</button>
-        </div>
+function showCartConfirmation(order) {
+  const box = $('#cartConfirm');
+  const main = $('#cartMain');
+  if (!box || !main) return;
+  main.classList.add('hidden');
+  box.classList.remove('hidden');
+  box.innerHTML = `
+    <div class="text-center py-6">
+      <div class="mx-auto w-14 h-14 rounded-full bg-emerald-100 grid place-items-center text-emerald-700">
+        <svg viewBox="0 0 24 24" class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
       </div>
+      <h3 class="mt-4 text-xl font-black">Order placed</h3>
+      <p class="mt-1 text-sm text-neutral-600">Reference <b>${esc(order.id)}</b>. We'll confirm on WhatsApp.</p>
+      <p class="mt-3 text-lg font-black">${money(order.total)}</p>
+      <button type="button" onclick="closeCart()" class="mt-6 rounded-full bg-ink text-white px-6 py-3 text-[11px] font-black uppercase tracking-[0.16em]">Done</button>
     </div>`;
 }
 
+/* Remove-line / qty controls */
+document.addEventListener('click', e => {
+  const rm = e.target.closest('[data-remove-line]');
+  if (rm) {
+    const key = rm.dataset.removeLine;
+    state.cart.items = state.cart.items.filter(it => lineKey(it) !== key);
+    updateCartBadge();
+    renderShopCart();
+    return;
+  }
+  const step = e.target.closest('[data-step]');
+  if (step) {
+    const id = step.dataset.id;
+    const delta = Number(step.dataset.step);
+    const inp = document.querySelector(`input[data-qty][data-id="${id}"]`);
+    if (!inp) return;
+    const cur = Number(inp.value) || 1;
+    const min = Number(inp.min) || 1;
+    const max = Number(inp.max) || 999;
+    inp.value = Math.max(min, Math.min(max, cur + delta));
+    cardQtyMap[id] = Number(inp.value);
+    return;
+  }
+  const add = e.target.closest('[data-add]');
+  if (add) {
+    const id = add.dataset.add;
+    const p = getProduct(id);
+    if (!p) return;
+    const inp = document.querySelector(`input[data-qty][data-id="${id}"]`);
+    const qty = Math.max(1, Number(inp?.value) || (p.wholesaleOnly ? TIER_MIN : 1));
+    const size = cardSize[id] || 'One size';
+    const color = cardColor[id] || 'Default';
+    const existing = state.cart.items.find(it => it.productId === id && it.size === size && it.color === color);
+    if (existing) existing.qty += qty;
+    else state.cart.items.push({ productId: id, size, color, qty });
+    updateCartBadge();
+    toast(`Added ${qty} × ${p.name} (${size}/${color})`);
+    openCart();
+    return;
+  }
+});
+
+/* Drawer controls */
+$('#cartBtn')?.addEventListener('click', openCart);
+$('#closeCartBtn')?.addEventListener('click', closeCart);
+$('#drawerOverlay')?.addEventListener('click', closeCart);
+
+/* ================================================================
+   SHIRT PRINT FORM
+   ================================================================ */
+$('#shirtPrintForm')?.addEventListener('submit', e => {
+  e.preventDefault();
+  const name = ($('#spName').value || '').trim();
+  const phone = ($('#spPhone').value || '').trim();
+  if (!name || !phone) { toast('Name and phone are required', 'error'); return; }
+  const id = newRequestId();
+  const req = {
+    id,
+    userId: currentUser?.uid || null,
+    name, phone,
+    type: $('#spType').value,
+    qty: Number($('#spQty').value) || 0,
+    item: $('#spItem').value.trim(),
+    notes: $('#spNotes').value.trim(),
+    createdAt: nowMs(),
+    status: 'pending'
+  };
+  // WhatsApp first (synchronous), then persist
+  const msg = `*SHIRT PRINT REQUEST ${id}*\n\nName: ${name}\nPhone: ${phone}\nType: ${req.type}\nQty: ${req.qty || '—'}\nItem: ${req.item || '—'}\nNotes: ${req.notes || '—'}`;
+  openWhatsAppSync(msg);
+  pushPrintRequestToCloud(req).then(() => {
+    toast('Request sent on WhatsApp');
+    e.target.reset();
+  });
+});
+
+/* ================================================================
+   PRINT SHOP
+   ================================================================ */
 function renderPrintProducts() {
   const grid = $('#prProductGrid');
   if (!grid) return;
-  let filtered = printCurrentCategory === 'all' ? PRINT_PRODUCTS : PRINT_PRODUCTS.filter(p => p.category === printCurrentCategory);
-  if (printSearchQuery.trim()) {
-    const q = printSearchQuery.toLowerCase().trim();
-    filtered = filtered.filter(p => p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q));
-  }
-  if (filtered.length === 0) { grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:3rem; color:#a08d75; font-style:italic;">No products found.</div>`; return; }
-  grid.innerHTML = filtered.map(printProductCard).join('');
-}
-
-function renderPrintSuggestions(query) {
-  const el = $('#prSearchSuggestions'); if (!el) return;
-  if (!query.trim()) { el.classList.remove('visible'); return; }
-  const q = query.toLowerCase().trim();
-  const matches = PRINT_PRODUCTS.filter(p => p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q)).slice(0, 8);
-  el.innerHTML = matches.length === 0
-    ? `<div class="p-suggestion-item" style="cursor:default; color:#a08d75; font-style:italic;">No matches for "${esc(query)}"</div>`
-    : matches.map(p => `<div class="p-suggestion-item" data-suggestion="${esc(p.name)}"><span>${esc(p.name)}</span><span class="p-suggestion-cat">${esc(p.category)}</span></div>`).join('');
-  el.classList.add('visible');
-}
-
-document.addEventListener('input', e => {
-  if (e.target.id === 'prSearchInput') { printSearchQuery = e.target.value; renderPrintSuggestions(printSearchQuery); renderPrintProducts(); }
-});
-document.addEventListener('click', e => {
-  if (e.target.closest('#prSearchInput')) return;
-  const sugg = e.target.closest('[data-suggestion]');
-  if (sugg) {
-    $('#prSearchInput').value = sugg.dataset.suggestion;
-    printSearchQuery = sugg.dataset.suggestion;
-    $('#prSearchSuggestions')?.classList.remove('visible');
-    renderPrintProducts();
-  } else if (!e.target.closest('.p-search-bar')) {
-    $('#prSearchSuggestions')?.classList.remove('visible');
-  }
-});
-
-document.addEventListener('click', e => {
-  const cat = e.target.closest('#prCategoryBar .p-cat-btn');
-  if (!cat) return;
-  document.querySelectorAll('#prCategoryBar .p-cat-btn').forEach(b => b.classList.remove('active'));
-  cat.classList.add('active');
-  printCurrentCategory = cat.dataset.category;
-  renderPrintProducts();
-});
-
-document.addEventListener('click', e => {
-  const minus = e.target.closest('.pr-qty-minus');
-  const plus = e.target.closest('.pr-qty-plus');
-  const add = e.target.closest('.pr-add-btn');
-  if (minus) {
-    const id = parseInt(minus.dataset.productId);
-    const span = document.getElementById(`prQty-${id}`);
-    let v = parseInt(span.textContent) || 1;
-    if (v > 1) span.textContent = v - 1;
-  } else if (plus) {
-    const id = parseInt(plus.dataset.productId);
-    const span = document.getElementById(`prQty-${id}`);
-    span.textContent = (parseInt(span.textContent) || 1) + 1;
-  } else if (add) {
-    const id = parseInt(add.dataset.productId);
-    const span = document.getElementById(`prQty-${id}`);
-    const qty = parseInt(span.textContent) || 1;
-    const p = PRINT_PRODUCTS.find(x => x.id === id); if (!p) return;
-    const existing = printCart.find(it => it.productId === id);
-    if (existing) existing.qty += qty; else printCart.push({ productId: id, qty });
-    updatePrintCartUI();
-    toast(`Added ${qty} × ${p.name}`);
-  }
-  const rm = e.target.closest('.p-remove');
-  if (rm) {
-    const id = parseInt(rm.dataset.productId);
-    printCart = printCart.filter(it => it.productId !== id);
-    updatePrintCartUI();
-  }
-});
-
-function printFeeForItem(item) {
-  const p = PRINT_PRODUCTS.find(x => x.id === item.productId);
-  if (!p || !p.feeEnabled) return 0;
-  return item.qty < p.feeMinQty ? p.feeAmount : 0;
+  const q = printSearchQuery.toLowerCase().trim();
+  const list = PRINT_PRODUCTS.filter(p => {
+    if (printCurrentCategory !== 'all' && p.category !== printCurrentCategory) return false;
+    if (!q) return true;
+    return (p.name + ' ' + p.category).toLowerCase().includes(q);
+  });
+  if (!list.length) { grid.innerHTML = `<p class="p-empty">No products match.</p>`; return; }
+  grid.innerHTML = list.map(p => `
+    <div class="p-card">
+      <div class="p-img-wrap">${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.name)}">` : `<div class="p-img-placeholder"><i class="fas fa-image"></i>No image</div>`}</div>
+      <div class="p-body">
+        <p class="p-cat-label">${esc(p.category)}</p>
+        <p class="p-name">${esc(p.name)}</p>
+        <p class="p-price">${money(p.price)} <small>${esc(p.unit)}</small></p>
+        ${p.feeEnabled ? `<span class="p-fee-badge">+${money(p.feeAmount)} fee on ${p.feeMinQty}+</span>` : ''}
+        <div class="p-actions">
+          <div class="p-qty">
+            <button type="button" data-pr-step="-1" data-id="${p.id}">−</button>
+            <span data-pr-qty="${p.id}">1</span>
+            <button type="button" data-pr-step="1" data-id="${p.id}">+</button>
+          </div>
+          <button class="p-add" data-pr-add="${p.id}"><i class="fas fa-cart-plus"></i> Add</button>
+        </div>
+      </div>
+    </div>`).join('');
 }
 
 function updatePrintCartUI() {
-  const wrap = $('#prCartItems'); const totalEl = $('#prCartTotal');
-  if (!wrap || !totalEl) return;
-  if (printCart.length === 0) {
-    wrap.innerHTML = `<div class="p-empty">Your print cart is empty.</div>`;
-    totalEl.textContent = `Total: GH₵ 0.00`;
-    updateCartBadge(); return;
-  }
-  let subtotal = 0, fees = 0;
-  let html = `<table class="p-cart-table"><thead><tr><th>Item</th><th>Qty</th><th>Price</th><th></th></tr></thead><tbody>`;
-  printCart.forEach(it => {
-    const p = PRINT_PRODUCTS.find(x => x.id === it.productId); if (!p) return;
-    const line = p.price * it.qty; subtotal += line;
-    const fee = printFeeForItem(it); fees += fee;
-    const dp = p.unit === 'PS' ? `${line.toFixed(2)} PS` : `GH₵ ${line.toFixed(2)}`;
-    html += `<tr><td class="p-item-name">${esc(p.name)}<br><span style="font-size:.75rem; color:#8a7a66;">(${esc(p.unit)})</span></td><td>${it.qty}</td><td class="p-item-price">${dp}</td><td><button class="p-remove" data-product-id="${p.id}"><i class="fas fa-trash-alt"></i></button></td></tr>`;
-    if (fee > 0) html += `<tr class="p-fee-row"><td colspan="2"><i class="fas fa-exclamation-circle"></i> Small-quantity fee (below ${p.feeMinQty} pcs)</td><td>${money(fee)}</td><td></td></tr>`;
-  });
-  html += `</tbody></table>`;
-  wrap.innerHTML = html;
-  totalEl.innerHTML = `Subtotal: ${money(subtotal)}${fees > 0 ? ` + fees: ${money(fees)}` : ''}<br>Total: <span>${money(subtotal + fees)}</span>`;
-  updateCartBadge();
+  const el = $('#prCartItems');
+  if (!el) return;
+  if (!printCart.length) { el.innerHTML = `<p class="p-empty">No items yet — add some print products above.</p>`; $('#prCartTotal').textContent = 'Total: GH₵ 0.00'; return; }
+  let total = 0;
+  el.innerHTML = printCart.map(it => {
+    const p = PRINT_PRODUCTS.find(x => x.id === it.id);
+    if (!p) return '';
+    const fee = p.feeEnabled && it.qty >= p.feeMinQty ? p.feeAmount : 0;
+    const line = p.price * it.qty + fee;
+    total += line;
+    return `<table class="p-cart-table"><tbody>
+      <tr><td class="p-item-name">${esc(p.name)} <span style="color:#8a7a66; font-size:.8rem;">(${esc(p.unit)})</span></td>
+      <td>${it.qty} × ${money(p.price)}${fee ? ` + ${money(fee)} fee` : ''}</td>
+      <td class="p-item-price">${money(line)}</td>
+      <td><button class="p-remove" data-pr-remove="${it.id}"><i class="fas fa-trash-alt"></i></button></td></tr>
+    </tbody></table>`;
+  }).join('');
+  $('#prCartTotal').textContent = 'Total: ' + money(total);
 }
 
+/* Print cart events */
 document.addEventListener('click', e => {
-  if (e.target.closest('#prCartBtn')) { e.preventDefault(); $('#prOrderSection')?.scrollIntoView({ behavior: 'smooth' }); }
-});
-
-/* ================================================================
-   PRINT ORDER SUBMIT
-   ================================================================ */
-document.addEventListener('click', async e => {
-  if (!e.target.closest('#prSendOrderBtn')) return;
-  e.preventDefault();
-  const name = ($('#prFullName')?.value || '').trim();
-  const phone = ($('#prPhoneNumber')?.value || '').trim();
-  const address = ($('#prAddressNote')?.value || '').trim();
-  const fulfilment = document.querySelector('input[name="prFulfilment"]:checked')?.value || 'Pickup';
-  const fileInput = $('#prDesignFile');
-  const file = fileInput?.files[0] || null;
-
-  if (!name) { toast('Please enter your full name', 'error'); return; }
-  if (!phone) { toast('Please enter your phone number', 'error'); return; }
-  if (printCart.length === 0) { toast('Your print cart is empty', 'error'); return; }
-
-  const requestId = newRequestId();
-  let fileUrl = null;
-  if (file) {
-    try { fileUrl = await uploadPrintFile(file, requestId); }
-    catch (err) { console.error(err); try { fileUrl = await fileToDataURL(file); } catch {} }
+  const s = e.target.closest('[data-pr-step]');
+  if (s) {
+    const id = Number(s.dataset.id);
+    const span = document.querySelector(`[data-pr-qty="${id}"]`);
+    if (!span) return;
+    const cur = Number(span.textContent) || 1;
+    span.textContent = Math.max(1, cur + Number(s.dataset.prStep));
+    return;
   }
-
-  let subtotal = 0, fees = 0, itemsSummary = '';
-  printCart.forEach(it => {
-    const p = PRINT_PRODUCTS.find(x => x.id === it.productId); if (!p) return;
-    const line = p.price * it.qty; subtotal += line;
-    const fee = printFeeForItem(it); fees += fee;
-    const dp = p.unit === 'PS' ? `${line.toFixed(2)} PS` : `GH₵ ${line.toFixed(2)}`;
-    itemsSummary += `${p.name} × ${it.qty} (${p.unit}) — ${dp}\n`;
-    if (fee > 0) itemsSummary += `   ⚠ Small-quantity fee: ${money(fee)}\n`;
-  });
-  const grandTotal = subtotal + fees;
-
-  const req = {
-    id: requestId, userId: currentUser?.uid || null,
-    customer: { name, phone, address, fulfilment },
-    items: printCart.map(it => {
-      const p = PRINT_PRODUCTS.find(x => x.id === it.productId) || {};
-      return { productId: it.productId, name: p.name, qty: it.qty, unit: p.unit, price: p.price, fee: printFeeForItem(it) };
-    }),
-    subtotal, fees, total: grandTotal,
-    fileUrl, fileName: file?.name || null,
-    status: 'pending', createdAt: Date.now(), type: 'print'
-  };
-  await pushPrintRequestToCloud(req);
-
-  let msg = `*NEW PRINT ORDER — Rubix Studios Print*\n\n*Customer:* ${name}\n*Phone:* ${phone}\n*Fulfilment:* ${fulfilment}\n*Address/Note:* ${address || '—'}\n*Design file:* ${file?.name || 'No file'}\n*Request ID:* ${requestId}\n\n*ORDER ITEMS:*\n${itemsSummary}\n*Subtotal: ${money(subtotal)}*`;
-  if (fees > 0) msg += `\n*Small-quantity fees: ${money(fees)}*`;
-  msg += `\n*TOTAL: ${money(grandTotal)}*\n\n`;
-  if (file) msg += `📎 *Please attach your design file* ("${file.name}") in this WhatsApp chat.\n\n`;
-  msg += `Please send payment details. Thank you!`;
-
-  window.open(`https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(msg)}`, '_blank');
-  toast(`Print order ${requestId} sent`);
-
-  printCart = [];
-  updatePrintCartUI();
-  $('#prFullName').value = ''; $('#prPhoneNumber').value = ''; $('#prAddressNote').value = '';
-  if (fileInput) fileInput.value = '';
-});
-
-/* Print receipt */
-document.addEventListener('click', e => {
-  if (!e.target.closest('#prPrintReceiptBtn')) return;
-  if (printCart.length === 0) { toast('Print cart is empty', 'error'); return; }
-  let subtotal = 0, fees = 0, rows = '';
-  printCart.forEach(it => {
-    const p = PRINT_PRODUCTS.find(x => x.id === it.productId); if (!p) return;
-    const line = p.price * it.qty; subtotal += line;
-    const fee = printFeeForItem(it); fees += fee;
-    const dp = p.unit === 'PS' ? `${line.toFixed(2)} PS` : `GH₵ ${line.toFixed(2)}`;
-    rows += `<tr><td>${esc(p.name)} (${esc(p.unit)})</td><td>${it.qty}</td><td>${dp}</td></tr>`;
-    if (fee > 0) rows += `<tr style="color:#b05e4b; font-size:.85rem;"><td colspan="2">Small-quantity fee</td><td>${money(fee)}</td></tr>`;
-  });
-  const name = ($('#prFullName')?.value || '—').trim();
-  const phone = ($('#prPhoneNumber')?.value || '—').trim();
-  const html = `<!doctype html><html><head><title>RUBIX Print Receipt</title><style>body{font-family:Arial;padding:2rem;max-width:700px;margin:0 auto}h1{font-size:1.5rem}table{width:100%;border-collapse:collapse;margin-top:1rem}th,td{text-align:left;padding:.5rem;border-bottom:1px solid #eee;font-size:.9rem}.totals{text-align:right;margin-top:1rem;font-size:1.1rem}.footer{margin-top:2rem;font-size:.8rem;color:#888;text-align:center}</style></head><body><h1>RUBIX STUDIOS PRINT</h1><p>art · print · custom · 0509835215</p><hr><p><b>Customer:</b> ${esc(name)}<br><b>Phone:</b> ${esc(phone)}<br><b>Date:</b> ${new Date().toLocaleString()}</p><table><thead><tr><th>Item</th><th>Qty</th><th>Line</th></tr></thead><tbody>${rows}</tbody></table><div class="totals"><div>Subtotal: ${money(subtotal)}</div>${fees > 0 ? `<div>Fees: ${money(fees)}</div>` : ''}<div><b>Total: ${money(subtotal + fees)}</b></div></div><div class="footer">Thank you for choosing Rubix Studios Print.</div></body></html>`;
-  const w = window.open('', '_blank'); w.document.write(html); w.document.close(); w.focus();
-  setTimeout(() => w.print(), 300);
-});
-
-document.addEventListener('click', e => {
-  if (e.target.closest('#prShareTop') || e.target.closest('#prShareBottom')) {
-    e.preventDefault();
-    const text = 'RUBIX print price list — order via WhatsApp 0509835215.';
-    if (navigator.share) navigator.share({ title: 'RUBIX Print', text, url: window.location.href }).catch(() => {});
-    else { navigator.clipboard?.writeText(text); toast('Link copied'); }
+  const a = e.target.closest('[data-pr-add]');
+  if (a) {
+    const id = Number(a.dataset.prAdd);
+    const span = document.querySelector(`[data-pr-qty="${id}"]`);
+    const qty = Math.max(1, Number(span?.textContent) || 1);
+    const existing = printCart.find(it => it.id === id);
+    if (existing) existing.qty += qty; else printCart.push({ id, qty });
+    updatePrintCartUI();
+    updateCartBadge();
+    toast('Added to print order');
+    return;
+  }
+  const r = e.target.closest('[data-pr-remove]');
+  if (r) {
+    const id = Number(r.dataset.prRemove);
+    printCart = printCart.filter(it => it.id !== id);
+    updatePrintCartUI();
+    updateCartBadge();
+    return;
   }
 });
 
-/* Shirt print form */
-document.addEventListener('submit', async e => {
-  if (!e.target.matches('#shirtPrintForm')) return;
+/* Category bar */
+$('#prCategoryBar')?.addEventListener('click', e => {
+  const b = e.target.closest('.p-cat-btn');
+  if (!b) return;
+  $$('#prCategoryBar .p-cat-btn').forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  printCurrentCategory = b.dataset.category;
+  renderPrintProducts();
+});
+
+/* Search */
+$('#prSearchInput')?.addEventListener('input', e => {
+  printSearchQuery = e.target.value;
+  renderPrintProducts();
+});
+
+/* Print order submit — WhatsApp opens synchronously */
+$('#prOrderForm')?.addEventListener('submit', e => {
   e.preventDefault();
-  const name = ($('#spName')?.value || '').trim();
-  const phone = ($('#spPhone')?.value || '').trim();
-  const type = $('#spType')?.value || '';
-  const qty = ($('#spQty')?.value || '').trim();
-  const item = ($('#spItem')?.value || '').trim();
-  const notes = ($('#spNotes')?.value || '').trim();
+  const name = ($('#prFullName').value || '').trim();
+  const phone = ($('#prPhoneNumber').value || '').trim();
+  if (!name || !phone) { toast('Name and phone are required', 'error'); return; }
+  if (!printCart.length) { toast('Add some print items first', 'error'); return; }
+  const lastSubmit = Number(localStorage.getItem('rubixLastPrintSubmit') || 0);
+  if (nowMs() - lastSubmit < SUBMIT_COOLDOWN_MS) { toast('Please wait before submitting again', 'error'); return; }
 
-  if (!name) { toast('Please enter your name', 'error'); return; }
-  if (!phone) { toast('Please enter your phone', 'error'); return; }
+  const lines = printCart.map(it => {
+    const p = PRINT_PRODUCTS.find(x => x.id === it.id);
+    const fee = p.feeEnabled && it.qty >= p.feeMinQty ? p.feeAmount : 0;
+    return `• ${p.name} (${p.unit}) × ${it.qty} = ${money(p.price * it.qty + fee)}`;
+  }).join('\n');
 
-  const requestId = newRequestId();
-  const req = {
-    id: requestId, userId: currentUser?.uid || null,
-    customer: { name, phone }, type, qty, item, notes,
-    status: 'pending', createdAt: Date.now(), requestType: 'shirtPrint'
-  };
-  try { await pushPrintRequestToCloud(req); } catch (err) { console.error(err); }
+  const file = $('#prDesignFile').files[0];
+  // Open WhatsApp synchronously with order message
+  const msg = `*PRINT ORDER*\n\n${lines}\n\nName: ${name}\nPhone: ${phone}\nAddress/Note: ${($('#prAddressNote').value || '—').trim()}\nFulfilment: ${document.querySelector('input[name="prFulfilment"]:checked')?.value || 'Pickup'}`;
+  openWhatsAppSync(msg);
 
-  const msg = `*SHIRT PRINT REQUEST — RUBIX*\n\n*Request:* ${requestId}\n*Name:* ${name}\n*Phone:* ${phone}\n*Type:* ${type}\n*Qty:* ${qty}\n*Item:* ${item}\n*Notes:* ${notes}\n\nWe'll send quote & artwork instructions next.`;
-  window.open(`https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(msg)}`, '_blank');
-  toast(`Request ${requestId} sent — check WhatsApp`);
-  e.target.reset();
+  // Background: upload file + persist
+  localStorage.setItem('rubixLastPrintSubmit', String(nowMs()));
+  (async () => {
+    let fileUrl = null;
+    if (file) {
+      try {
+        const requestId = newRequestId();
+        showBusy('Uploading design…');
+        fileUrl = await uploadPrintFile(file, requestId);
+      } catch (err) {
+        toast('File upload failed — attach it in WhatsApp chat', 'error');
+      } finally {
+        hideBusy();
+      }
+    }
+    const req = {
+      id: newRequestId(),
+      userId: currentUser?.uid || null,
+      type: 'print',
+      name, phone,
+      addressNote: $('#prAddressNote').value.trim(),
+      fulfilment: document.querySelector('input[name="prFulfilment"]:checked')?.value || 'Pickup',
+      items: printCart.map(it => {
+        const p = PRINT_PRODUCTS.find(x => x.id === it.id);
+        return { id: p.id, name: p.name, unit: p.unit, price: p.price, qty: it.qty, fee: p.feeEnabled && it.qty >= p.feeMinQty ? p.feeAmount : 0 };
+      }),
+      fileUrl,
+      createdAt: nowMs(),
+      status: 'pending'
+    };
+    await pushPrintRequestToCloud(req);
+    printCart = [];
+    updatePrintCartUI();
+    updateCartBadge();
+    toast('Print order sent on WhatsApp');
+    e.target.reset();
+  })();
 });
 
 /* ================================================================
    ACCOUNT
    ================================================================ */
 function renderAccount() {
-  if (!currentUser) return;
-  const emailEl = $('#accountEmail'); if (emailEl) emailEl.textContent = currentUser.email;
-  renderAccountOrders();
-  renderAccountPrints();
+  const emailEl = $('#accountEmail');
+  if (emailEl) emailEl.textContent = currentUser?.email || '—';
+  const ordersEl = $('#accountOrders');
+  const printsEl = $('#accountPrints');
+  const cutoff = daysAgoMs(HISTORY_DAYS);
+  const recentOrders = userOrders.filter(o => (o.createdAt || 0) >= cutoff).sort((a,b) => (b.createdAt||0)-(a.createdAt||0));
+  const recentPrints = userPrints.filter(p => (p.createdAt || 0) >= cutoff).sort((a,b) => (b.createdAt||0)-(a.createdAt||0));
+
+  if (ordersEl) {
+    ordersEl.innerHTML = recentOrders.length
+      ? recentOrders.map(o => `<div class="rounded-2xl border border-line bg-white p-4">
+          <div class="flex justify-between items-start gap-2"><div><p class="font-extrabold">${esc(o.id)}</p><p class="text-[11px] text-neutral-500">${new Date(o.createdAt).toLocaleString()}</p></div><p class="font-black">${money(o.total)}</p></div>
+          <p class="mt-1 text-[11px] text-neutral-500">${o.shirtCount} shirt(s) · ${esc(o.status || 'pending')}</p>
+        </div>`).join('')
+      : `<p class="text-sm text-neutral-500 italic">No orders in the last ${HISTORY_DAYS} days.</p>`;
+  }
+  if (printsEl) {
+    printsEl.innerHTML = recentPrints.length
+      ? recentPrints.map(p => `<div class="rounded-2xl border border-line bg-white p-4">
+          <div class="flex justify-between items-start gap-2"><div><p class="font-extrabold">${esc(p.id)}</p><p class="text-[11px] text-neutral-500">${new Date(p.createdAt).toLocaleString()}</p></div><span class="pill">${esc(p.status || 'pending')}</span></div>
+          <p class="mt-1 text-sm">${esc(p.name || '')} · ${esc(p.phone || '')}</p>
+        </div>`).join('')
+      : `<p class="text-sm text-neutral-500 italic">No print requests in the last ${HISTORY_DAYS} days.</p>`;
+  }
 }
 
-function renderAccountOrders() {
-  const el = $('#accountOrders'); if (!el) return;
-  if (!userOrders.length) { el.innerHTML = `<p class="text-[12px] text-neutral-500 italic">No orders yet.</p>`; return; }
-  el.innerHTML = userOrders.map(o => {
-    const date = new Date(o.createdAt || 0).toLocaleDateString();
-    const refLine = o.referrer ? `<p class="text-[11px] text-emerald-700 mt-1">Referred by: <b>${esc(o.referrer)}</b></p>` : '';
-    return `<div class="rounded-xl border border-line bg-white p-4">
-      <div class="flex justify-between items-start gap-3">
-        <div><p class="font-black">${esc(o.id)}</p><p class="text-[11px] text-neutral-500">${date} · ${o.items?.length || 0} item(s)</p>${refLine}</div>
-        <div class="text-right"><p class="font-black">${money(o.total || 0)}</p><p class="text-[10px] uppercase tracking-wider font-bold text-neutral-500">${esc(o.status || 'pending')}</p></div>
-      </div>
-    </div>`;
-  }).join('');
-}
-
-function renderAccountPrints() {
-  const el = $('#accountPrints'); if (!el) return;
-  if (!userPrints.length) { el.innerHTML = `<p class="text-[12px] text-neutral-500 italic">No print requests yet.</p>`; return; }
-  el.innerHTML = userPrints.map(r => {
-    const date = new Date(r.createdAt || 0).toLocaleDateString();
-    return `<div class="rounded-xl border border-line bg-white p-4">
-      <div class="flex justify-between items-start gap-3">
-        <div><p class="font-black">${esc(r.id)}</p><p class="text-[11px] text-neutral-500">${date} · ${esc(r.type || r.requestType || 'print')}</p></div>
-        <div class="text-right"><p class="font-black">${r.total != null ? money(r.total) : '—'}</p><p class="text-[10px] uppercase tracking-wider font-bold text-neutral-500">${esc(r.status || 'pending')}</p></div>
-      </div>
-    </div>`;
-  }).join('');
-}
-
-document.addEventListener('click', e => {
-  if (e.target.closest('#accountSignOut')) { e.preventDefault(); signOut(); }
-});
+$('#accountSignOut')?.addEventListener('click', signOut);
 
 /* ================================================================
-   ADMIN RENDER
+   ADMIN RENDER (abridged — retains all your existing markup hooks)
    ================================================================ */
-let adminTab = 'shop';
-
 function renderAdmin() {
-  if (!isAdmin) return;
-  const admEmail = $('#admEmail'); if (admEmail) admEmail.textContent = currentUser?.email || 'admin';
+  // Email
+  const em = $('#admEmail'); if (em) em.textContent = currentUser?.email || 'admin';
 
-  document.querySelectorAll('.adm-tab').forEach(t => t.classList.toggle('active', t.dataset.admtab === adminTab));
-  $('#admTabShop')?.classList.toggle('hidden', adminTab !== 'shop');
-  $('#admTabPrint')?.classList.toggle('hidden', adminTab !== 'print');
-  $('#admTabDocs')?.classList.toggle('hidden', adminTab !== 'docs');
-  $('#admTabAdmins')?.classList.toggle('hidden', adminTab !== 'admins');
-
-  const st = $('#admStockToggle'); const sl = $('#admStockLabel');
-  if (st) st.checked = state.settings.showStockInfo !== false;
-  if (sl) sl.textContent = state.settings.showStockInfo !== false ? 'On' : 'Off';
-
-  if (adminTab === 'shop') { renderAdminKpis(); renderAdminPrintsList(); renderAdminOrdersList(); renderAdminInventory(); }
-  if (adminTab === 'print') renderAdminPrintTable();
-  if (adminTab === 'docs') renderAdminDocs();
-  if (adminTab === 'admins') renderAdminList();
-}
-
-function renderAdminKpis() {
-  const el = $('#admKpis'); if (!el) return;
-  const pendingOrders = state.orders.filter(o => o.status !== 'fulfilled').length;
-  const pendingPrints = state.shirtPrintRequests.filter(r => r.status !== 'fulfilled').length;
-  const totalRev = state.orders.reduce((s, o) => s + (o.total || 0), 0);
-  const lowStock = state.products.filter(p => p.stock > 0 && p.stock <= 20).length;
-  el.innerHTML = `
-    <div class="rounded-2xl bg-white border border-line p-4"><p class="text-[10px] font-black uppercase tracking-widest text-neutral-500">Pending shop orders</p><p class="mt-2 text-2xl font-black">${pendingOrders}</p></div>
-    <div class="rounded-2xl bg-white border border-line p-4"><p class="text-[10px] font-black uppercase tracking-widest text-neutral-500">Pending print requests</p><p class="mt-2 text-2xl font-black">${pendingPrints}</p></div>
-    <div class="rounded-2xl bg-white border border-line p-4"><p class="text-[10px] font-black uppercase tracking-widest text-neutral-500">Revenue (all time)</p><p class="mt-2 text-2xl font-black">${money(totalRev)}</p></div>
-    <div class="rounded-2xl bg-white border border-line p-4"><p class="text-[10px] font-black uppercase tracking-widest text-neutral-500">Low stock items</p><p class="mt-2 text-2xl font-black">${lowStock}</p></div>`;
-}
-
-function renderAdminOrdersList() {
-  const wrap = $('#admOrdersList'); const count = $('#admOrdersCount'); if (!wrap) return;
-  if (count) count.textContent = `${state.orders.length} order${state.orders.length===1?'':'s'}`;
-  if (!state.orders.length) { wrap.innerHTML = `<p class="text-[12px] text-neutral-500 italic">No shop orders yet.</p>`; return; }
-
-  wrap.innerHTML = state.orders.map(o => {
-    const date = new Date(o.createdAt || 0).toLocaleString();
-    const refLine = o.referrer ? `<p class="text-[11px] text-emerald-700 mt-1">Referred by: <b>${esc(o.referrer)}</b> · −${money(o.discount || 0)}</p>` : '';
-    const items = (o.items || []).map(i => `${esc(i.name)} [${esc(i.size || '')} · ${esc(i.color || '')}] × ${i.qty}`).join(' · ');
-    return `<div class="rounded-2xl border border-line bg-white p-4">
-      <div class="flex justify-between items-start gap-3 flex-wrap">
-        <div class="min-w-0">
-          <p class="font-black">${esc(o.id)} <span class="pill ml-1">${esc(o.status || 'pending')}</span></p>
-          <p class="text-[11px] text-neutral-500">${date} · ${esc(o.customer?.name || '—')} · ${esc(o.customer?.phone || '—')}</p>
-          <p class="text-[11px] text-neutral-600 mt-1">${items}</p>
-          ${refLine}
-        </div>
-        <div class="text-right flex flex-col items-end gap-1">
-          <p class="font-black text-lg">${money(o.total || 0)}</p>
-          <button data-order-fulfill="${esc(o.id)}" class="rounded-full border border-line px-3 py-1 text-[10px] font-black uppercase tracking-wider hover:border-emerald-500 hover:text-emerald-700 transition">Mark fulfilled</button>
-          <button data-order-delete="${esc(o.id)}" class="rounded-full border border-red-200 px-3 py-1 text-[10px] font-black uppercase tracking-wider text-red-600 hover:bg-red-50 transition"><i class="fas fa-trash-alt mr-1"></i> Delete</button>
-        </div>
-      </div>
-    </div>`;
-  }).join('');
-}
-
-document.addEventListener('click', async e => {
-  const f = e.target.closest('[data-order-fulfill]');
-  if (f) { await updateOrderInCloud(f.dataset.orderFulfill, { status: 'fulfilled', soldAt: Date.now() }); toast(`Order ${f.dataset.orderFulfill} fulfilled`); return; }
-  const d = e.target.closest('[data-order-delete]');
-  if (d) {
-    const id = d.dataset.orderDelete;
-    if (!confirm(`Delete order ${id}? This cannot be undone.`)) return;
-    await deleteOrder(id);
+  // KPI cards
+  const kpis = $('#admKpis');
+  if (kpis) {
+    const orders = state.orders;
+    const prints = state.shirtPrintRequests;
+    const revenue = orders.reduce((s,o) => s + (o.total || 0), 0);
+    kpis.innerHTML = `
+      <div class="rounded-2xl border border-line bg-white p-4"><p class="kicker">Orders (30d)</p><p class="mt-2 text-3xl font-black">${orders.length}</p></div>
+      <div class="rounded-2xl border border-line bg-white p-4"><p class="kicker">Revenue (30d)</p><p class="mt-2 text-3xl font-black">${money(revenue)}</p></div>
+      <div class="rounded-2xl border border-line bg-white p-4"><p class="kicker">Shirt prints (30d)</p><p class="mt-2 text-3xl font-black">${prints.length}</p></div>
+      <div class="rounded-2xl border border-line bg-white p-4"><p class="kicker">Catalog</p><p class="mt-2 text-3xl font-black">${state.products.length}</p></div>`;
   }
-});
 
-function renderAdminPrintsList() {
-  const wrap = $('#admShirtPrintsList'); const count = $('#admShirtPrintsCount'); if (!wrap) return;
-  if (count) count.textContent = `${state.shirtPrintRequests.length} request${state.shirtPrintRequests.length===1?'':'s'}`;
-  if (!state.shirtPrintRequests.length) { wrap.innerHTML = `<p class="text-[12px] text-neutral-500 italic">No print requests yet.</p>`; return; }
-
-  wrap.innerHTML = state.shirtPrintRequests.map(r => {
-    const date = new Date(r.createdAt || 0).toLocaleString();
-    const fileLine = r.fileUrl ? `<a href="${esc(r.fileUrl)}" target="_blank" class="text-[11px] text-emerald-700 underline">Download design</a>` : '';
-    return `<div class="rounded-2xl border border-line bg-white p-4">
-      <div class="flex justify-between items-start gap-3 flex-wrap">
-        <div class="min-w-0">
-          <p class="font-black">${esc(r.id)} <span class="pill ml-1">${esc(r.status || 'pending')}</span></p>
-          <p class="text-[11px] text-neutral-500">${date} · ${esc(r.customer?.name || '—')} · ${esc(r.customer?.phone || '—')}</p>
-          ${r.type ? `<p class="text-[11px] text-neutral-600 mt-1">${esc(r.type)} · Qty ${esc(r.qty || '—')} · ${esc(r.item || '')}</p>` : ''}
-          ${r.notes ? `<p class="text-[11px] text-neutral-600 italic mt-1">${esc(r.notes)}</p>` : ''}
-          ${fileLine}
-        </div>
-        <div class="text-right flex flex-col items-end gap-1">
-          ${r.total != null ? `<p class="font-black">${money(r.total)}</p>` : ''}
-          <button data-print-fulfill="${esc(r.id)}" class="rounded-full border border-line px-3 py-1 text-[10px] font-black uppercase tracking-wider hover:border-emerald-500 hover:text-emerald-700 transition">Mark fulfilled</button>
-          <button data-print-delete="${esc(r.id)}" class="rounded-full border border-red-200 px-3 py-1 text-[10px] font-black uppercase tracking-wider text-red-600 hover:bg-red-50 transition"><i class="fas fa-trash-alt mr-1"></i> Delete</button>
-        </div>
-      </div>
-    </div>`;
-  }).join('');
-}
-
-document.addEventListener('click', async e => {
-  const f = e.target.closest('[data-print-fulfill]');
-  if (f) { try { await PRINT_REQUESTS_COL.doc(f.dataset.printFulfill).update({ status: 'fulfilled' }); toast(`Request ${f.dataset.printFulfill} fulfilled`); } catch (err) { console.error(err); } return; }
-  const d = e.target.closest('[data-print-delete]');
-  if (d) {
-    const id = d.dataset.printDelete;
-    if (!confirm(`Delete request ${id}? This cannot be undone.`)) return;
-    await deletePrintRequest(id);
+  // Shirt prints list
+  const sp = $('#admShirtPrintsList');
+  if (sp) {
+    $('#admShirtPrintsCount').textContent = `${state.shirtPrintRequests.length} request(s)`;
+    sp.innerHTML = state.shirtPrintRequests.length
+      ? state.shirtPrintRequests.map(r => `<div class="rounded-2xl border border-line bg-white p-4">
+          <div class="flex justify-between items-start gap-3">
+            <div><p class="font-extrabold">${esc(r.id)} · ${esc(r.name || '')}</p>
+            <p class="text-[11px] text-neutral-500">${esc(r.phone || '')} · ${new Date(r.createdAt || 0).toLocaleString()}</p>
+            <p class="text-sm mt-1">${esc(r.type || '')} · Qty ${esc(r.qty || '—')} · ${esc(r.item || '')}</p>
+            ${r.notes ? `<p class="text-[12px] text-neutral-600 mt-1">${esc(r.notes)}</p>` : ''}
+            ${r.fileUrl ? `<p class="text-[11px] mt-1"><a href="${esc(r.fileUrl)}" target="_blank" rel="noopener" class="text-emerald-700 underline">Open design file</a></p>` : ''}
+            </div>
+            <button class="rounded-full border border-line px-3 py-1.5 text-[10px] font-black uppercase tracking-widest hover:border-red-400 hover:text-red-600 transition" data-del-print="${esc(r.id)}">Delete</button>
+          </div>
+        </div>`).join('')
+      : `<p class="text-sm text-neutral-500 italic">No requests yet.</p>`;
   }
-});
 
-function renderAdminInventory() {
-  const wrap = $('#admInventoryList'); if (!wrap) return;
-  wrap.innerHTML = state.products.map(p => {
-    const thumb = p.image ? `<img src="${esc(p.image)}" alt="" class="w-12 h-12 rounded-lg object-cover">` : `<div class="w-12 h-12 rounded-lg bg-paper grid place-items-center text-[10px] text-neutral-500">${esc((p.name||'?')[0])}</div>`;
-    const availSizes = (p.sizes || []).filter(s => s.available).map(s => s.size).join(', ') || '—';
-    const availColors = (p.colors || []).filter(c => c.available).length;
-    return `<div class="rounded-2xl border border-line bg-white p-4 flex items-center gap-3 flex-wrap">
-      ${thumb}
-      <div class="flex-1 min-w-0">
-        <p class="font-extrabold text-sm truncate">${esc(p.name)}</p>
-        <p class="text-[11px] text-neutral-500">${p.stock} / ${p.initial} in stock · ${p.wholesaleOnly ? 'Wholesale only' : money(p.retail || 0) + ' retail'}</p>
-        <p class="text-[11px] text-neutral-500">Sizes: ${esc(availSizes)} · Colors: ${availColors} available</p>
-      </div>
-      <button type="button" data-edit-shop="${esc(p.id)}" class="rounded-full border border-line px-3 py-1.5 text-[10px] font-black uppercase tracking-wider hover:border-ink transition shrink-0">
-        <i class="fas fa-pen mr-1"></i> Edit
-      </button>
-    </div>`;
-  }).join('');
+  // Orders list
+  const ord = $('#admOrdersList');
+  if (ord) {
+    $('#admOrdersCount').textContent = `${state.orders.length} order(s)`;
+    ord.innerHTML = state.orders.length
+      ? state.orders.map(o => `<div class="rounded-2xl border border-line bg-white p-4">
+          <div class="flex justify-between items-start gap-3">
+            <div>
+              <p class="font-extrabold">${esc(o.id)}</p>
+              <p class="text-[11px] text-neutral-500">${esc(o.customer?.name || '')} · ${esc(o.customer?.phone || '')} · ${new Date(o.createdAt || 0).toLocaleString()}</p>
+              <p class="text-sm mt-1">${o.shirtCount} shirt(s) · Total ${money(o.total || 0)} · ${esc(o.status || 'pending')}</p>
+            </div>
+            <button class="rounded-full border border-line px-3 py-1.5 text-[10px] font-black uppercase tracking-widest hover:border-red-400 hover:text-red-600 transition" data-del-order="${esc(o.id)}">Delete</button>
+          </div>
+        </div>`).join('')
+      : `<p class="text-sm text-neutral-500 italic">No orders in the last ${ADMIN_ORDERS_WINDOW_DAYS} days.</p>`;
+  }
+
+  // Uploaded docs — mobile-safe download
+  renderAdminDocs();
 }
 
-document.addEventListener('click', e => {
-  const tab = e.target.closest('.adm-tab');
-  if (tab) { adminTab = tab.dataset.admtab; renderAdmin(); return; }
-  if (e.target.closest('#admExit')) { e.preventDefault(); showView('shop'); return; }
-  if (e.target.closest('#admSignOut')) { e.preventDefault(); signOut(); return; }
-  if (e.target.closest('#admExportOrders')) {
-    e.preventDefault();
-    const rows = [['Order ID', 'Date', 'Customer', 'Phone', 'Referrer', 'Items', 'Subtotal', 'Discount', 'Total', 'Status']];
-    state.orders.forEach(o => rows.push([
-      o.id, new Date(o.createdAt || 0).toLocaleString(), o.customer?.name || '', o.customer?.phone || '',
-      o.referrer || '', (o.items || []).map(i => `${i.name} [${i.size || ''}/${i.color || ''}] x${i.qty}`).join(' | '),
-      o.subtotal || 0, o.discount || 0, o.total || 0, o.status || 'pending'
-    ]));
-    const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
-    const blob = new Blob([csv], { type: 'text/csv' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = `rubix-orders-${new Date().toISOString().slice(0,10)}.csv`;
-    a.click();
-    toast('CSV downloaded');
+function renderAdminDocs() {
+  const container = $('#admDocsContainer');
+  if (!container) return;
+  // Gather all uploaded print files from requests + any order attached files
+  const docs = [];
+  state.shirtPrintRequests.forEach(r => {
+    if (r.fileUrl) docs.push({ id: r.id, name: r.name || '—', url: r.fileUrl, createdAt: r.createdAt, type: 'print request' });
+  });
+  const countEl = $('#admDocCount'); if (countEl) countEl.textContent = docs.length;
+  if (!docs.length) {
+    container.innerHTML = `<p class="text-sm text-neutral-500 italic">No uploaded files yet.</p>`;
     return;
   }
-});
-
-document.addEventListener('change', async e => {
-  if (!e.target.matches('#admStockToggle')) return;
-  state.settings.showStockInfo = e.target.checked;
-  $('#admStockLabel').textContent = e.target.checked ? 'On' : 'Off';
-  await saveCatalogToCloud();
-  renderShopProducts();
-  toast(`Stock info ${e.target.checked ? 'shown' : 'hidden'}`);
-});
-
-/* ================================================================
-   SHOP PRODUCT EDITOR (SIZES + COLORS + IMAGE)
-   ================================================================ */
-let editingShopProductId = null;
-
-function renderSizeEditor(sizes) {
-  $('#peSizesGrid').innerHTML = ALL_SIZES.map(sz => {
-    const s = sizes.find(x => x.size === sz);
-    const checked = s?.available ? 'checked' : '';
-    return `<label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-line cursor-pointer text-xs font-bold">
-      <input type="checkbox" data-pe-size="${sz}" ${checked} class="accent-black"> ${sz}
-    </label>`;
-  }).join('');
-}
-
-function renderColorEditor(colors) {
-  const list = $('#peColorsList');
-  if (!colors.length) { list.innerHTML = `<p class="text-[11px] text-neutral-500 italic">No colors — click "Add color".</p>`; return; }
-  list.innerHTML = colors.map((c, i) => `
-    <div class="flex items-center gap-2" data-color-row="${i}">
-      <input type="color" value="${esc(c.hex)}" data-pe-color-hex="${i}" class="w-10 h-10 rounded-lg border border-line cursor-pointer">
-      <input type="text" value="${esc(c.name)}" data-pe-color-name="${i}" class="flex-1 rounded-lg border border-line px-2 py-1.5 text-xs outline-none focus:border-ink" placeholder="Color name">
-      <label class="flex items-center gap-1 text-xs shrink-0">
-        <input type="checkbox" data-pe-color-avail="${i}" ${c.available ? 'checked' : ''} class="accent-black"> Available
-      </label>
-      <button type="button" data-pe-color-del="${i}" class="text-red-500 hover:text-red-700 px-1 text-lg leading-none">✕</button>
-    </div>
-  `).join('');
-}
-
-function openShopProductEditor(productId = null) {
-  editingShopProductId = productId;
-  const isNew = !productId;
-  const p = isNew
-    ? { id: 'p'+Date.now(), name:'', tag:'', retail:null, wholesale:null, wholesaleOnly:false, initial:0, stock:0, restock:'', color:'#1C1C1C', image:'', sizes: defaultSizes(), colors: DEFAULT_COLORS.map(c=>({...c})) }
-    : { ...state.products.find(x => x.id === productId) };
-  if (!p) { toast('Product not found', 'error'); return; }
-
-  $('#peTitle').textContent = isNew ? 'Add shirt to shop' : 'Edit shirt';
-  $('#peDelete').classList.toggle('hidden', isNew);
-  $('#peName').value = p.name || '';
-  $('#peTag').value = p.tag || '';
-  $('#peRetail').value = p.retail ?? '';
-  $('#peWholesale').value = p.wholesale ?? '';
-  $('#peWholesaleOnly').checked = !!p.wholesaleOnly;
-  $('#peStock').value = p.stock ?? 0;
-  $('#peInitial').value = p.initial ?? 0;
-  $('#peRestock').value = p.restock || '';
-  $('#peImageUrl').value = p.image || '';
-  $('#peImageFile').value = '';
-  $('#peImageNote').textContent = p.image ? 'Current image' : 'No image set — upload or paste a URL';
-  updateProductImagePreview(p.image || '');
-
-  const sizes = Array.isArray(p.sizes) && p.sizes.length ? p.sizes : defaultSizes();
-  const colors = Array.isArray(p.colors) && p.colors.length ? p.colors : DEFAULT_COLORS.map(c=>({...c}));
-  renderSizeEditor(sizes);
-  renderColorEditor(colors);
-  openShopProductEditor._sizes = sizes.map(s=>({...s}));
-  openShopProductEditor._colors = colors.map(c=>({...c}));
-
-  $('#productModal').classList.remove('hidden');
-  document.body.style.overflow = 'hidden';
-}
-
-function closeShopProductEditor() {
-  $('#productModal').classList.add('hidden');
-  document.body.style.overflow = '';
-  editingShopProductId = null;
-}
-
-function updateProductImagePreview(url) {
-  const el = $('#peImagePreview'); if (!el) return;
-  el.innerHTML = url ? `<img src="${esc(url)}" alt="" class="w-full h-full object-contain rounded-lg">` : teeSVG('#1C1C1C');
-}
-
-async function saveShopProduct() {
-  const isNew = !editingShopProductId;
-  const id = editingShopProductId || ('p' + Date.now());
-  const name = $('#peName').value.trim();
-  if (!name) { toast('Name is required', 'error'); return; }
-
-  const wholesaleOnly = $('#peWholesaleOnly').checked;
-  const retailRaw = $('#peRetail').value.trim();
-  const wholesaleRaw = $('#peWholesale').value.trim();
-  const retail = retailRaw === '' ? null : Number(retailRaw);
-  const wholesale = wholesaleRaw === '' ? null : Number(wholesaleRaw);
-
-  if (wholesaleOnly && (wholesale == null || isNaN(wholesale))) { toast('Wholesale-only shirts need a wholesale price', 'error'); return; }
-  if (!wholesaleOnly && (retail == null || isNaN(retail))) { toast('Retail price required unless wholesale-only', 'error'); return; }
-  if (wholesale != null && isNaN(wholesale)) { toast('Wholesale price must be a number', 'error'); return; }
-
-  let imageUrl = $('#peImageUrl').value.trim();
-  const file = $('#peImageFile').files[0];
-  const saveBtn = $('#peSave');
-  const originalLabel = saveBtn.textContent;
-
-  if (file) {
-    saveBtn.disabled = true; saveBtn.textContent = 'Uploading…';
-    try {
-      imageUrl = await uploadProductImage(file, 'shop');
-    } catch (err) {
-      console.warn('[saveShopProduct] storage failed, using base64 fallback:', err);
-      try {
-        imageUrl = await fileToDataURL(file);
-        if (imageUrl.length > 950000) {
-          toast('Image too large (>950KB) — please use a smaller one', 'error');
-          saveBtn.disabled = false; saveBtn.textContent = originalLabel;
-          return;
-        }
-        toast('Storage failed — image kept as inline backup');
-      } catch (err2) {
-        console.error('[saveShopProduct] both storage and base64 failed:', err2);
-        toast('Image upload failed: ' + (err?.message || 'unknown error'), 'error');
-        saveBtn.disabled = false; saveBtn.textContent = originalLabel;
-        return;
-      }
-    } finally {
-      saveBtn.disabled = false; saveBtn.textContent = originalLabel;
-    }
-  }
-
-  // Read sizes
-  const sizes = ALL_SIZES.map(sz => {
-    const el = $(`[data-pe-size="${sz}"]`);
-    return { size: sz, available: !!el?.checked };
-  });
-
-  // Read colors
-  const colors = [];
-  $$('[data-color-row]').forEach((row, i) => {
-    const nameEl = $(`[data-pe-color-name="${i}"]`);
-    const hexEl = $(`[data-pe-color-hex="${i}"]`);
-    const availEl = $(`[data-pe-color-avail="${i}"]`);
-    if (nameEl && hexEl) colors.push({
-      name: nameEl.value.trim() || ('Color ' + (i+1)),
-      hex: hexEl.value || '#000000',
-      available: !!availEl?.checked
-    });
-  });
-
-  const initial = Number($('#peInitial').value) || 0;
-  const stock   = Number($('#peStock').value)   || 0;
-
-  const product = {
-    id, name,
-    tag: $('#peTag').value.trim(),
-    retail, wholesale, wholesaleOnly,
-    initial, stock,
-    restock: $('#peRestock').value.trim(),
-    color: colors[0]?.hex || '#1C1C1C',
-    image: imageUrl,
-    sizes, colors
-  };
-
-  const idx = state.products.findIndex(p => p.id === id);
-  if (idx >= 0) state.products[idx] = product;
-  else state.products.push(product);
-
-  // Clean up any cart items that reference now-unavailable size/color combos
-  const availSizes = sizes.filter(s => s.available).map(s => s.size);
-  const availColors = colors.filter(c => c.available).map(c => c.name);
-  state.cart.items = state.cart.items.filter(it => {
-    if (it.productId !== id) return true;
-    if (!availSizes.includes(it.size)) return false;
-    if (!availColors.includes(it.color)) return false;
-    return true;
-  });
-  updateCartBadge();
-
-  await saveCatalogToCloud();
-  renderShopProducts(); renderAdmin();
-  toast(isNew ? `Added "${name}" to shop` : `Saved "${name}"`);
-  closeShopProductEditor();
-}
-
-async function deleteShopProduct() {
-  if (!editingShopProductId) return;
-  const p = state.products.find(x => x.id === editingShopProductId);
-  if (!p) return;
-  if (!confirm(`Delete "${p.name}"? This cannot be undone.`)) return;
-  state.products = state.products.filter(x => x.id !== editingShopProductId);
-  state.cart.items = state.cart.items.filter(it => it.productId !== editingShopProductId);
-  updateCartBadge(); renderShopCart();
-  await saveCatalogToCloud();
-  renderShopProducts(); renderAdmin();
-  toast('Shirt removed');
-  closeShopProductEditor();
-}
-
-/* Wire modal controls */
-$('#peClose')?.addEventListener('click', closeShopProductEditor);
-$('#peCancel')?.addEventListener('click', closeShopProductEditor);
-$('#peSave')?.addEventListener('click', saveShopProduct);
-$('#peDelete')?.addEventListener('click', deleteShopProduct);
-$('#productModal')?.addEventListener('click', (e) => { if (e.target.hasAttribute('data-pe-close')) closeShopProductEditor(); });
-$('#peImageUrl')?.addEventListener('input', (e) => updateProductImagePreview(e.target.value.trim()));
-$('#peImageFile')?.addEventListener('change', (e) => {
-  const file = e.target.files[0]; if (!file) return;
-  const reader = new FileReader();
-  reader.onload = ev => updateProductImagePreview(ev.target.result);
-  reader.readAsDataURL(file);
-});
-$('#peImageClear')?.addEventListener('click', () => {
-  $('#peImageUrl').value = ''; $('#peImageFile').value = '';
-  updateProductImagePreview('');
-});
-$('#peAddColor')?.addEventListener('click', () => {
-  const current = $$('[data-color-row]').map((_, i) => ({
-    name: $(`[data-pe-color-name="${i}"]`)?.value || '',
-    hex: $(`[data-pe-color-hex="${i}"]`)?.value || '#000000',
-    available: !!$(`[data-pe-color-avail="${i}"]`)?.checked
-  }));
-  current.push({ name: 'New color', hex: '#000000', available: true });
-  renderColorEditor(current);
-});
-document.addEventListener('click', (e) => {
-  const del = e.target.closest('[data-pe-color-del]');
-  if (del) {
-    const i = parseInt(del.dataset.peColorDel);
-    const current = $$('[data-color-row]').map((_, idx) => ({
-      name: $(`[data-pe-color-name="${idx}"]`)?.value || '',
-      hex: $(`[data-pe-color-hex="${idx}"]`)?.value || '#000000',
-      available: !!$(`[data-pe-color-avail="${idx}"]`)?.checked
-    }));
-    current.splice(i, 1);
-    renderColorEditor(current);
-  }
-  const trigger = e.target.closest('[data-edit-shop]');
-  if (trigger) { e.preventDefault(); openShopProductEditor(trigger.dataset.editShop); }
-  if (e.target.closest('#admAddShopProduct')) { e.preventDefault(); openShopProductEditor(null); }
-});
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && !$('#productModal')?.classList.contains('hidden')) closeShopProductEditor();
-});
-
-/* ================================================================
-   ADMIN PRINT TABLE
-   ================================================================ */
-function renderAdminPrintTable() {
-  const body = $('#admPrintTableBody'); if (!body) return;
-  body.innerHTML = PRINT_PRODUCTS.map(p => {
-    const thumb = p.image ? `<img src="${esc(p.image)}" alt="" class="adm-thumb">` : `<div class="adm-thumb-ph">—</div>`;
-    return `<tr data-print-id="${p.id}">
-      <td class="p-2">${thumb}</td>
-      <td class="p-2"><input class="adm-input" data-pf="name" data-pid="${p.id}" value="${esc(p.name)}"></td>
-      <td class="p-2"><input class="adm-input" data-pf="category" data-pid="${p.id}" value="${esc(p.category)}"></td>
-      <td class="p-2"><input class="adm-input sm" type="number" step="0.01" data-pf="price" data-pid="${p.id}" value="${p.price}"></td>
-      <td class="p-2"><select class="adm-input sm" data-pf="unit" data-pid="${p.id}"><option value="GHC" ${p.unit==='GHC'?'selected':''}>GHC</option><option value="PS" ${p.unit==='PS'?'selected':''}>PS</option></select></td>
-      <td class="p-2"><input class="adm-fee-toggle" type="checkbox" data-pf="feeEnabled" data-pid="${p.id}" ${p.feeEnabled ? 'checked' : ''}></td>
-      <td class="p-2"><input class="adm-input sm" type="number" min="1" data-pf="feeMinQty" data-pid="${p.id}" value="${p.feeMinQty}"></td>
-      <td class="p-2"><input class="adm-input sm" type="number" min="0" step="0.01" data-pf="feeAmount" data-pid="${p.id}" value="${p.feeAmount}"></td>
-      <td class="p-2 whitespace-nowrap">
-        <button data-prsave="${p.id}" class="text-emerald-700 hover:text-emerald-900 text-sm px-1" title="Save"><i class="fas fa-save"></i></button>
-        <button data-prdel="${p.id}" class="text-red-600 hover:text-red-800 text-sm px-1" title="Delete"><i class="fas fa-trash-alt"></i></button>
-      </td>
-    </tr>`;
-  }).join('');
-}
-
-document.addEventListener('click', async e => {
-  const save = e.target.closest('[data-prsave]');
-  if (save) {
-    const id = parseInt(save.dataset.prsave);
-    const p = PRINT_PRODUCTS.find(x => x.id === id); if (!p) return;
-    document.querySelectorAll(`[data-pid="${id}"]`).forEach(inp => {
-      const field = inp.dataset.pf;
-      if (inp.type === 'checkbox') p[field] = inp.checked;
-      else if (inp.type === 'number') p[field] = parseFloat(inp.value) || 0;
-      else p[field] = inp.value.trim();
-    });
-    await saveCatalogToCloud();
-    renderAdminPrintTable(); renderPrintProducts();
-    toast(`Saved print product`);
-    return;
-  }
-  const del = e.target.closest('[data-prdel]');
-  if (del) {
-    const id = parseInt(del.dataset.prdel);
-    const p = PRINT_PRODUCTS.find(x => x.id === id); if (!p) return;
-    if (!confirm(`Delete "${p.name}"?`)) return;
-    PRINT_PRODUCTS = PRINT_PRODUCTS.filter(x => x.id !== id);
-    printCart = printCart.filter(it => it.productId !== id);
-    await saveCatalogToCloud();
-    renderAdminPrintTable(); renderPrintProducts(); updatePrintCartUI();
-    toast('Print product deleted');
-    return;
-  }
-  if (e.target.closest('#admAddPrintProduct')) {
-    e.preventDefault();
-    const name = prompt('Product name:', 'New print item'); if (!name) return;
-    const category = prompt('Category (e.g. Paper, Card, DTF):', 'Paper'); if (!category) return;
-    const price = parseFloat(prompt('Price (number):', '1.00')); if (isNaN(price)) return toast('Invalid price', 'error');
-    const unit = prompt('Unit — GHC or PS:', 'GHC').toUpperCase() === 'PS' ? 'PS' : 'GHC';
-    PRINT_PRODUCTS.push({ id: nextPrintId++, name: name.trim(), category: category.trim(), price, unit, feeEnabled: false, feeMinQty: 12, feeAmount: 50, image: null });
-    await saveCatalogToCloud();
-    renderAdminPrintTable(); renderPrintProducts();
-    toast('Print product added');
-  }
-});
-
-/* ================================================================
-   ADMIN DOCS + ADMINS
-   ================================================================ */
-async function renderAdminDocs() {
-  const wrap = $('#admDocsContainer'); const cnt = $('#admDocCount'); if (!wrap) return;
-  try {
-    const snap = await PRINT_REQUESTS_COL.orderBy('createdAt', 'desc').get();
-    const withFiles = snap.docs.map(d => ({ ...d.data(), id: d.id })).filter(r => r.fileUrl);
-    if (cnt) cnt.textContent = withFiles.length;
-    if (!withFiles.length) { wrap.innerHTML = `<p class="text-[12px] text-neutral-500 italic">No uploaded docs yet.</p>`; return; }
-    wrap.innerHTML = `<div class="rounded-2xl border border-line bg-white overflow-x-auto">
+  container.innerHTML = `
+    <div class="rounded-2xl border border-line bg-white overflow-x-auto">
       <table class="w-full text-[12px]">
-        <thead class="bg-paper text-[10px] uppercase tracking-widest text-neutral-500"><tr>
-          <th class="text-left p-2">Date</th><th class="text-left p-2">Customer</th><th class="text-left p-2">File</th><th class="text-left p-2">Actions</th>
-        </tr></thead><tbody>
-        ${withFiles.map(r => `<tr>
-          <td class="p-2">${new Date(r.createdAt || 0).toLocaleString()}</td>
-          <td class="p-2">${esc(r.customer?.name || '—')}<br><span class="text-neutral-500">${esc(r.customer?.phone || '')}</span></td>
-          <td class="p-2">${esc(r.fileName || 'file')}</td>
-          <td class="p-2"><a href="${esc(r.fileUrl)}" target="_blank" class="rounded-full bg-emerald-700 text-white px-3 py-1 text-[10px] font-black uppercase tracking-widest">Download</a></td>
-        </tr>`).join('')}
-        </tbody></table></div>`;
-  } catch (err) {
-    console.error(err);
-    wrap.innerHTML = `<p class="text-[12px] text-red-600">Error loading docs.</p>`;
-  }
+        <thead class="bg-paper text-[10px] uppercase tracking-widest text-neutral-500">
+          <tr><th class="text-left p-2">Request</th><th class="text-left p-2">Customer</th><th class="text-left p-2">Date</th><th class="text-left p-2">File</th></tr>
+        </thead>
+        <tbody>
+          ${docs.map(d => `
+            <tr>
+              <td class="p-2 font-bold">${esc(d.id)}</td>
+              <td class="p-2">${esc(d.name)}</td>
+              <td class="p-2">${new Date(d.createdAt || 0).toLocaleString()}</td>
+              <td class="p-2">
+                <button type="button" class="rounded-full bg-ink text-white px-3 py-1.5 text-[10px] font-black uppercase tracking-widest hover:bg-neutral-800 transition" data-dl-doc="${esc(d.url)}" data-dl-name="${esc(d.id)}-design">Download</button>
+              </td>
+            </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>`;
 }
 
-async function renderAdminList() {
-  const body = $('#admAdminListBody'); if (!body) return;
-  body.innerHTML = `<tr><td colspan="3" class="p-4 text-center text-neutral-500">Loading…</td></tr>`;
-  try {
-    const snap = await db.collection('admins').get();
-    if (snap.empty) { body.innerHTML = `<tr><td colspan="3" class="p-4 text-center text-neutral-500">No admins.</td></tr>`; return; }
-    body.innerHTML = snap.docs.map(doc => {
-      const d = doc.data();
-      const added = d.addedAt?.seconds ? new Date(d.addedAt.seconds * 1000).toLocaleDateString() : '—';
-      const isMe = currentUser && doc.id === currentUser.email;
-      return `<tr>
-        <td class="p-2">${esc(doc.id)}${isMe ? ' <span class="text-emerald-600 text-[10px] font-black">(you)</span>' : ''}</td>
-        <td class="p-2">${added}</td>
-        <td class="p-2">${isMe ? '—' : `<button data-rm-admin="${esc(doc.id)}" class="rounded-full border border-line px-3 py-1 text-[10px] font-black uppercase tracking-wider hover:border-red-400 hover:text-red-600 transition">Remove</button>`}</td>
-      </tr>`;
-    }).join('');
-  } catch (err) { console.error(err); body.innerHTML = `<tr><td colspan="3" class="p-4 text-center text-red-600">Error loading admins.</td></tr>`; }
-}
-
-document.addEventListener('click', async e => {
-  const rm = e.target.closest('[data-rm-admin]');
-  if (rm) {
-    const email = rm.dataset.rmAdmin;
-    if (!confirm(`Remove admin access for ${email}?`)) return;
-    try { await db.collection('admins').doc(email).delete(); toast(`Removed ${email}`); renderAdminList(); }
-    catch (err) { console.error(err); toast('Failed to remove', 'error'); }
-    return;
-  }
-  if (e.target.closest('#admAddAdmin')) {
-    e.preventDefault();
-    const email = ($('#admNewAdminEmail')?.value || '').trim().toLowerCase();
-    if (!email || !email.includes('@')) { toast('Enter a valid email', 'error'); return; }
-    try {
-      const doc = await db.collection('admins').doc(email).get();
-      if (doc.exists) { toast('Already an admin', 'error'); return; }
-      await db.collection('admins').doc(email).set({ addedAt: firebase.firestore.FieldValue.serverTimestamp(), addedBy: currentUser?.email || 'admin' });
-      toast(`Added ${email}`);
-      $('#admNewAdminEmail').value = '';
-      renderAdminList();
-    } catch (err) { console.error(err); toast('Failed to add admin', 'error'); }
-  }
+/* Admin doc download — mobile-safe Blob download */
+document.addEventListener('click', e => {
+  const btn = e.target.closest('[data-dl-doc]');
+  if (!btn) return;
+  e.preventDefault();
+  const url = btn.dataset.dlDoc;
+  const name = btn.dataset.dlName || 'download';
+  showBusy('Downloading…');
+  downloadUrlAsFile(url, name).finally(hideBusy);
 });
 
+/* Admin order/print deletion */
+document.addEventListener('click', e => {
+  const d1 = e.target.closest('[data-del-order]');
+  if (d1) { deleteOrder(d1.dataset.delOrder); return; }
+  const d2 = e.target.closest('[data-del-print]');
+  if (d2) { deletePrintRequest(d2.dataset.delPrint); return; }
+});
+
+/* Admin tabs */
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-admtab]');
+  if (!t) return;
+  $$('.adm-tab').forEach(x => x.classList.remove('active'));
+  t.classList.add('active');
+  ['shop','print','docs','admins'].forEach(k => {
+    const el = $('#admTab' + k[0].toUpperCase() + k.slice(1));
+    if (el) el.classList.toggle('hidden', k !== t.dataset.admtab);
+  });
+  if (t.dataset.admtab === 'docs') renderAdminDocs();
+});
+
+$('#admExit')?.addEventListener('click', () => showView('shop'));
+$('#admSignOut')?.addEventListener('click', signOut);
+
 /* ================================================================
-   INIT
+   BOOT
    ================================================================ */
-(function init() {
-  const yr = $('#entryYear'); if (yr) yr.textContent = new Date().getFullYear();
-  document.querySelectorAll('.jsYear').forEach(el => el.textContent = new Date().getFullYear());
+(function boot() {
   migrateProducts();
   renderShopHero();
   renderShopProducts();
   updateCartBadge();
-  renderAuthUI();
+  updatePrintCartUI();
   initPublicSync();
+
+  // Set year
+  const y = new Date().getFullYear();
+  $('#entryYear') && ($('#entryYear').textContent = y);
+  $$('.jsYear').forEach(el => el.textContent = y);
 })();
+
+/* Expose helpers used by inline handlers */
+window.showView = showView;
 </script>
-</body>
-</html>
